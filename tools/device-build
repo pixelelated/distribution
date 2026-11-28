@@ -48,12 +48,13 @@ launches to get right. In order, each step stopping the command when it fails:
 --host runs the same steps on another machine, the build machine of
 D-INFRA-041/054 (#1419). Before anything is sent it checks that the machine
 answers, that its checkout at the same path is on next with no tracked
-change, and that serval's next fast-forwards it. Then it pushes next and the
+change, and that serval's next fast-forwards it. Then it sends next and the
 commit, fast-forwards that checkout, copies the EmulationStation tar and any
 --plan-log to the same paths, and runs this tool there with the other
 options, so step 0 reads that machine's builds and guests, not this one's. A
 dry run sends nothing and stops (exit 2) when the commit or the tar is not
-there yet. --fetch copies a finished worktree's target/ from the build
+there yet. Git objects travel as a bundle of what that machine lacks, not a
+push, so no pre-push scan of the whole history runs for a new machine. --fetch copies a finished worktree's target/ from the build
 machine to --to/<host>-<worktree>/target and checks every file's sha256
 against the build machine's own hash. Every remote step goes through one
 command, ssh unless DEVICE_BUILD_SSH names another; DEVICE_BUILD_RSYNC_EXTRA
@@ -266,6 +267,7 @@ def plan_logs(device, owner_root):
 # --- another build machine (#1419, D-INFRA-041/054) ---------------------------
 ARTIFACTS = Path('/workspace/artifacts/rocknix-images')
 TRANSPORT = 'ssh -o BatchMode=yes -o ConnectTimeout=10'
+BUNDLES = Path('/workspace/tmp/device-build-bundles')   # on disk at the same path on both machines, never /tmp
 
 
 def transport():
@@ -346,20 +348,42 @@ def run_remote(a, argv):
     tar_there = bool(remote_tar) and remote_tar[0] == want
     me = socket.gethostname()
     if dry:
-        say(f'DRY RUN: would push next ({nxt[:10]}) as refs/remotes/{me}/next and {full[:10]} as '
-            f'refs/device-build/{a.set_name}, then fast-forward {host}:{a.primary}')
+        say(f'DRY RUN: would send ' + ', '.join((['next'] if there != nxt else []) + ([full[:10]] if not has_commit else []) or ['nothing new'])
+            + f' as a bundle of what {host} lacks, then fast-forward {host}:{a.primary} to {nxt[:10]}')
         say(f'DRY RUN: the ES tar is ' + ('already there with the recipe\'s sha256' if tar_there else 'not there; would copy it'))
         if not (has_commit and tar_there):
             raise Stop(f'the dry run on {host} needs {full[:10]} and the ES tar there first, and a dry run sends '
                        'nothing; a real run sends them', 2)
     else:
-        env = dict(os.environ, GIT_SSH_COMMAND=shlex.join(transport()))
-        sh(['git', '-C', str(a.primary), 'push', '--quiet', f'{host}:{a.primary}',
-            f'+{nxt}:refs/remotes/{me}/next', f'+{full}:refs/device-build/{a.set_name}'], env=env)
-        ff = on_host(host, f'git -C {P} merge --ff-only --quiet refs/remotes/{shlex.quote(me)}/next')
-        if ff.returncode != 0:
-            raise Stop(f'{host}:{a.primary} did not fast-forward to {nxt[:10]}: {ff.stderr.strip()[-300:]}')
-        say(f'pushed next and {full[:10]}; {host}:{a.primary} is at {nxt[:10]}')
+        # A bundle, not a push: a push runs .githooks/pre-push, which scans the whole history for a
+        # remote that has none of it and wrote past the user's /tmp quota doing so (the #1419 packet,
+        # run f1). A bundle carries only what the build machine lacks (^ its HEAD) and runs no hook.
+        ref = f'refs/device-build/{a.set_name}'
+        sh(['git', '-C', str(a.primary), 'update-ref', ref, full])
+        wants = ([] if there == nxt else ['refs/heads/next']) + ([] if has_commit else [ref])
+        if wants:
+            bundle = BUNDLES / f'{a.set_name}-{full[:10]}.bundle'
+            BUNDLES.mkdir(parents=True, exist_ok=True)
+            sh(['git', '-C', str(a.primary), 'bundle', 'create', str(bundle)] + wants + [f'^{there}'])
+            mk = on_host(host, f'mkdir -p {shlex.quote(str(BUNDLES))}')
+            if mk.returncode != 0:
+                raise Stop(f'could not make {BUNDLES} on {host}: {mk.stderr.strip()[-300:]}')
+            rsync_to(host, [bundle], BUNDLES)
+            specs = ' '.join(shlex.quote(f'{w}:{w if w == ref else f"refs/remotes/{me}/next"}') for w in wants)
+            fe = on_host(host, f'git -C {P} fetch --quiet {shlex.quote(str(bundle))} {specs}; rc=$?; '
+                               f'rm -f {shlex.quote(str(bundle))}; exit $rc', timeout=1800)
+            bundle.unlink(missing_ok=True)
+            if fe.returncode != 0:
+                raise Stop(f'{host} could not fetch the bundle: {fe.stderr.strip()[-300:]}')
+            say(f'sent {", ".join(wants)} as a bundle of what {host} lacked (^{there[:10]})')
+        if there != nxt:
+            ff = on_host(host, f'git -C {P} merge --ff-only --quiet refs/remotes/{shlex.quote(me)}/next')
+            if ff.returncode != 0:
+                raise Stop(f'{host}:{a.primary} did not fast-forward to {nxt[:10]}: {ff.stderr.strip()[-300:]}')
+        have = on_host(host, f'git -C {P} rev-parse HEAD && git -C {P} cat-file -e {full}^{{commit}}')
+        if have.returncode != 0 or have.stdout.split()[:1] != [nxt]:
+            raise Stop(f'{host}:{a.primary} is not at next ({nxt[:10]}) with {full[:10]} present: {have.stderr.strip()[-300:]}')
+        say(f'{host}:{a.primary} is at next ({nxt[:10]}) and has {full[:10]}')
         sends = [] if tar_there else [local_tar]
         for log in a.plan_log:
             sends.append(log)
