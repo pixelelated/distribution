@@ -56,16 +56,22 @@
 # A suite that drives the guest and fails leaves <suite>-guest/ beside its log
 # (#1506): the journal since it began, the unit states and the files it changed,
 # masked, with the guest's disk named. The report's row names the folder.
+# Then each failed suite runs again and the report classifies it: intermittent,
+# this image, or the test or the host -- a guest suite on a fresh guest of this
+# image and then on the last image it passed on (--last-good <img.gz>, else the
+# newest earlier report that passed it); --no-rerun skips this. `--only probe`
+# with VM_QA_PROBE (a host command; VMQA_PORT, VMQA_KEY) is a proof's constructed suite.
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-IMAGE=""; SKIP_UP=0; LINK=0; RA_OFFLINE=0; GUEST=a; WALKS=""
+IMAGE=""; SKIP_UP=0; LINK=0; RA_OFFLINE=0; GUEST=a; WALKS=""; LAST_GOOD=""; RERUN=1
 # The default run is every suite in SUITES except the two that are opt-in
 # (link needs a second backend, ra-offline spends a QA achievement). It used
 # to be a second, hand-typed list here -- and menumap, added to SUITES on
 # 2026-09-19, never ran because this copy was not updated. One list.
 ONLY=""
-SUITES="scripts lifetime wrapper vocabulary register french quoting menumap pair-identity fresh round-trip exit time-to-play link ra-offline walks frame-diff"
-[ -n "$ONLY" ] || ONLY=$(printf '%s' "$SUITES" | tr ' ' '\n' | grep -vxE 'link|ra-offline' | paste -sd, -)
+SUITES="scripts lifetime wrapper vocabulary register french quoting menumap pair-identity fresh round-trip exit time-to-play link ra-offline walks frame-diff probe"
+# probe is a proof's constructed suite (#1506), never part of the default run either.
+[ -n "$ONLY" ] || ONLY=$(printf '%s' "$SUITES" | tr ' ' '\n' | grep -vxE 'link|ra-offline|probe' | paste -sd, -)
 # Which of the five QA clouds every suite here talks to (#133). It is one
 # variable and not a per-suite flag on purpose: the backend the endpoint is
 # brought up on, the stanza the walks seed, and the endpoint the round trip
@@ -81,6 +87,8 @@ while [ $# -gt 0 ]; do
     --backend) BACKEND=$2; shift 2 ;;
     --link) LINK=1; shift ;;
     --ra-offline) RA_OFFLINE=1; shift ;;
+    --last-good) LAST_GOOD=${2:?an image path}; shift 2 ;;  # the image a failed guest suite is re-run on second (#1506)
+    --no-rerun) RERUN=0; shift ;;
     --list) printf '%s\n' $SUITES; exit 0 ;;
     -h|--help) sed -n '5,38p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) IMAGE=$1; shift ;;
@@ -89,6 +97,8 @@ done
 # VM_QA_WALK_SUITE names another composition file, for a constructed failure
 # of the walks' own branches (#1506); the default is the tree's.
 WALK_SUITE="${VM_QA_WALK_SUITE:-$ROOT/tools/vm-walks/suite.txt}"
+case ",$ONLY," in *,probe,*) [ -n "${VM_QA_PROBE:-}" ] || { echo 'vm-qa: --only probe needs VM_QA_PROBE, a host shell command' >&2; exit 2; } ;; esac
+[ -z "$LAST_GOOD" ] || [ -f "$LAST_GOOD" ] || { echo "vm-qa: --last-good $LAST_GOOD is not a file" >&2; exit 2; }
 if [ -n "$WALKS" ]; then
   case ",$ONLY," in *,walks,*) ;; *) echo 'vm-qa: --walk requires the walks suite' >&2; exit 2 ;; esac
   for selected_walk in ${WALKS//,/ }; do
@@ -155,6 +165,14 @@ case ",$ONLY," in *,lifetime,*|*,vocabulary,*|*,french,*|*,quoting,*|*,menumap,*
   export ES_SRC ;;
 esac
 
+# A failed guest's disk is kept until the next run on that guest (#1506): the re-runs
+# below move it here, outside the RAM-backed /tmp, and this run removes the last one's.
+PAIR_DIR="${VM_PAIR_DIR:-/tmp/rocknix-vm-pair}"
+KEPT="${ROCKNIX_ARTIFACTS:-/workspace/artifacts}/rocknix-images/vm-qa-kept-disks"
+for kept_disk in "${KEPT:?}/$GUEST"-*.qcow2; do
+  [ -f "$kept_disk" ] || continue
+  rm -f -- "$kept_disk" && echo "vm-qa: removed the last run's kept disk $kept_disk"
+done
 export CLOUD_QA_BACKEND="$BACKEND"
 "$ROOT/tools/cloud-test-backend" up >/dev/null 2>&1 || { echo "vm-qa: the $BACKEND QA cloud backend did not come up" >&2; exit 1; }
 if [ "$SKIP_UP" = 0 ]; then
@@ -180,6 +198,7 @@ DISPLAY_MODE=$(ps -o args= -p "$(cat "$PIDF" 2>/dev/null)" 2>/dev/null | grep -o
 { echo "# vm-qa on $BUILD"; echo; echo "started $(date -u '+%Y-%m-%d %H:%M UTC'), guest $GUEST at :$PORT, cloud $BACKEND (port $("$ROOT/tools/cloud-test-backend" port), $("$ROOT/tools/cloud-test-backend" caps)), image ${IMAGE:-(already up)}, display: $DISPLAY_MODE${ES_PIN:+, EmulationStation for the host suites $ES_PIN at $ES_SRC}"; echo; echo "| suite | result | time | log |"; echo "| --- | --- | --- | --- |"; } > "$REPORT"
 FAILS=0
 SKIPS=0  # a suite that could not run (rc 3) is shown as such, never folded into PASS
+FAILED_NAMES=(); declare -A RERUN_CMD  # each failed suite and its command, for the re-runs (#1506)
 # A failed suite keeps the guest's side before anything else touches the guest
 # (#1506 criterion 2): run 17's lifecycle FAIL could not be told from a misfire
 # because the guest went down with the work folder and the journal unread. The
@@ -251,6 +270,7 @@ run_suite() {  # name, log, command...
   local res=PASS
   if [ "$rc" = 3 ]; then res="SKIP"; SKIPS=$((SKIPS+1)); elif [ "$rc" != 0 ]; then res="FAIL ($rc)"; FAILS=$((FAILS+1))
     if guest_suite "$name"; then keep_guest_evidence "$name" "$gt0" "$dt"; ev=", \`$name-guest/\`"; fi
+    FAILED_NAMES+=("$name"); RERUN_CMD[$name]=$(printf '%q ' "$@")
   fi
   printf '| %s | %s | %ds | `%s`%s |\n' "$name" "$res" "$dt" "$(basename "$log")" "$ev" >> "$REPORT"
   echo "$name: $res in ${dt}s"
@@ -647,6 +667,9 @@ frame_diff_suite() {
   "$ROOT/tools/frame-diff" compare "$base" "$OUT/walks" --masks "$ROOT/tools/vm-walks/masks.txt" --claims "$ROOT/tools/vm-walks/claims.txt" --report "$OUT/frame-diff.md"
 }
 case ",$ONLY," in *,frame-diff,*) run_suite frame-diff "$OUT/frame-diff.log" frame_diff_suite ;; esac
+# A suite a proof constructs (#1506 criterion 3): VM_QA_PROBE runs on the host with the
+# guest's port and key in VMQA_PORT and VMQA_KEY, and its exit is the suite's.
+case ",$ONLY," in *,probe,*) run_suite probe "$OUT/probe.log" env VMQA_PORT="$PORT" VMQA_KEY="$KEY" bash -c "$VM_QA_PROBE" ;; esac
 { echo; if [ "$FAILS" = 0 ] && [ "$SKIPS" = 0 ]; then echo "**PASSED** -- every suite that ran passed."; elif [ "$FAILS" = 0 ]; then echo "**PASSED with $SKIPS suite(s) SKIPPED** -- a skipped suite could not run (its log says why) and has not passed."; else echo "**FAILED** -- $FAILS suite(s) failed; see the logs beside this file."; fi; echo; echo "finished $(date -u '+%Y-%m-%d %H:%M UTC')"; } >> "$REPORT"
 # The time-to-play numbers go BELOW the footer, not into the suite table: the
 # table is one row per suite and this cell reports four of its own. No budget
@@ -659,6 +682,85 @@ if [ -f "$OUT/time-to-play/time-to-play.md" ]; then
 fi
 RENDERER=$(SSH 'grep -h -m1 "\[GL\].*Renderer:" /var/log/exec.log 2>/dev/null' 2>/dev/null | sed 's/.*Renderer: //' | tr -d '\r')
 { echo; echo "renderer: ${RENDERER:-(no RetroArch launch log on the guest)} -- the guest's Mesa, from the launch log; display: $DISPLAY_MODE"; } >> "$REPORT"
+# Each failed suite is run again and classified (#1506 criterion 3). Max, 2026-11-27: "If you
+# can't tell me whether the fix broke or the check misfired, we need to figure out how we can
+# solve that problem." A host suite runs again on the same tree. A guest suite runs again on a
+# fresh guest of this image and, failing there too, on the last image it passed on: --last-good,
+# else the newest earlier report whose row for it is PASS and whose image file is still on disk.
+# The re-runs come after everything above, because they replace the guests.
+last_good_image() {  # suite
+  local r img b
+  if [ -n "$LAST_GOOD" ]; then echo "$LAST_GOOD"; return 0; fi
+  for r in $(ls -t "${ROCKNIX_ARTIFACTS:-/workspace/artifacts}"/rocknix-images/qa-*/report.md 2>/dev/null); do
+    [ "$r" = "$REPORT" ] && continue
+    grep -q "^| $1 | PASS |" "$r" || continue
+    b=$(sed -n '1s/^# vm-qa on //p' "$r"); [ "$b" = "$BUILD" ] && continue
+    img=$(sed -n 's/.*, image \(\/[^ ,]*\.img\.gz\), display.*/\1/p' "$r" | head -n 1)
+    [ -n "$img" ] && [ -f "$img" ] || continue
+    echo "$img"; return 0
+  done
+  return 1
+}
+fresh_guest() {  # image -> a freshly started pair from it; the run's own failed disk is kept the first time
+  local i
+  "$ROOT/tools/vm-pair" down > /dev/null 2>&1
+  if [ -z "$KEPT_DISK" ] && [ -f "$PAIR_DIR/vm-$GUEST.qcow2" ]; then
+    KEPT_DISK="$KEPT/$GUEST-$(basename "$OUT0").qcow2"
+    mkdir -p "$KEPT" && mv -- "$PAIR_DIR/vm-$GUEST.qcow2" "$KEPT_DISK" || KEPT_DISK="(the move to $KEPT failed)"
+  fi
+  "$ROOT/tools/vm-pair" up "$1" > "$OUT0/rerun-pair-up.log" 2>&1
+  for i in $(seq 1 40); do SSH true 2>/dev/null && return 0; sleep 3; done
+  return 1
+}
+rerun_suite() {  # name, label -> the suite's command again, its output under <name>-<label>/
+  local name=$1 label=$2 cmd rc t0 gt0=
+  OUT="$OUT0/$name-$label"; mkdir -p "$OUT/walks"
+  cmd=${RERUN_CMD[$name]//"$OUT0/"/"$OUT/"}
+  guest_suite "$name" && gt0=$(SSH 'date +%s' 2>/dev/null)
+  t0=$(date +%s)
+  eval "$cmd" > "$OUT/$name.log" 2>&1; rc=$?
+  [ "$rc" != 0 ] && [ "$rc" != 3 ] && guest_suite "$name" && keep_guest_evidence "$name" "$gt0" $(( $(date +%s) - t0 )) > /dev/null
+  OUT=$OUT0
+  return "$rc"
+}
+OUT0=$OUT; KEPT_DISK=""
+if [ "${#FAILED_NAMES[@]}" -gt 0 ] && [ "$RERUN" = 1 ]; then
+  { echo; echo "## Re-runs of the failed suites (#1506)"; echo; } >> "$REPORT"
+  for name in "${FAILED_NAMES[@]}"; do
+    echo "re-running $name"
+    if ! guest_suite "$name"; then
+      rerun_suite "$name" rerun; rc=$?
+      if [ "$rc" = 0 ]; then verdict="**intermittent**: it passed when run again on the same tree"
+      else verdict="**the test or the host**: it failed again on the same tree (exit $rc); a host suite reads no image"; fi
+      logs="\`$name-rerun/\`"
+    elif [ -z "$IMAGE" ] || [ "$GUEST" = d ]; then
+      verdict="**not classified**: no fresh guest could be started, because the run was given no image (--skip-up) or ran on guest d, which vm-pair does not start"
+      logs="none"
+    elif ! fresh_guest "$IMAGE"; then
+      verdict="**not classified**: a fresh guest of this image did not answer (\`rerun-pair-up.log\`)"; logs="none"
+    else
+      rerun_suite "$name" rerun; rc=$?
+      logs="\`$name-rerun/\`"
+      if [ "$rc" = 0 ]; then verdict="**intermittent**: it passed on a fresh guest of this image"
+      elif ! last=$(last_good_image "$name"); then
+        verdict="**this image, or the test or the host**: it failed again on a fresh guest of this image (exit $rc), and no earlier image with a PASS of $name is on disk or given with --last-good to tell them apart"
+      elif ! fresh_guest "$last"; then
+        verdict="**not classified past this image**: it failed again on a fresh guest of this image (exit $rc), and a guest of $last did not answer"
+      else
+        lb=$(SSH 'sed -n "s/^BUILD_ID=//p" /etc/os-release' 2>/dev/null | tr -d '"' | cut -c1-10)
+        rerun_suite "$name" last-good; rc2=$?
+        logs="$logs, \`$name-last-good/\`"
+        if [ "$rc2" = 0 ]; then verdict="**this image**: it failed again on a fresh guest of this image (exit $rc) and passed on ${lb:-?} ($last)"
+        else verdict="**the test or the host**: it failed again on a fresh guest of this image (exit $rc) and on ${lb:-?} ($last, exit $rc2), where it had passed before"; fi
+      fi
+    fi
+    printf -- '- `%s`: %s. Logs: %s.\n' "$name" "$verdict" "$logs" >> "$REPORT"
+    echo "$name: $verdict" | sed 's/\*\*//g'
+  done
+  if [ -n "$KEPT_DISK" ]; then
+    { echo; echo "The run's own guest disk was moved to $KEPT_DISK before the re-runs, and the next vm-qa run on guest $GUEST removes it. The guests now run the re-runs' images, not this run's."; } >> "$REPORT"
+  fi
+fi
 echo; cat "$REPORT"; echo; echo "report: $REPORT"
 # A failed run writes its own friction line (#1508); the run's exit status is unchanged.
 # A stub that could not be written says so, rather than vanishing (#1506).
