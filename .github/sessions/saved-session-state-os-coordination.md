@@ -8,6 +8,18 @@ Read the [M7 milestone](https://github.com/pixelelated/distribution/milestone/7)
 
 ## Current focus
 
+**000000000000000000000000000000000000000. Newest (2026-11-28T18:01Z): #1515 is filed from Max's message about the one-on-one's chatter; the audit's Phase 0 is done at the final heads; nothing is running.**
+- **#1515** (from the steward's relay at 17:51 UTC): Max's words are quoted whole, with the names of his other workspace and projects in brackets. Friction line 915 now reads `issue: #1515` (`e4ac74e1c5`). It is a suggestion and an offer, and no lane changes on it.
+- **Read the rules from `next`.** This lane starts in `conflict-resolution`, whose rules differ from `next` in 16 files (`git diff --stat next -- .claude CLAUDE.md AGENTS.md`). Read a rule with `git -C /workspace/repos/rocknix show next:<path>` before acting on it.
+  - Every inbox note's first line is `NEEDS MAX`, `STOPPED WORK` or `INFORMATION` (`engineering-practices.md` on `next`, D-WORKFLOW-205). Before 17:57 UTC this lane's notes lacked that line.
+- **Notes to the steward:** `20261128T1757Z-reply-1515-and-runnable-work.md` and `…-antigravity-lane-needs.md`. Both are `INFORMATION`.
+- **Audit Phase 0:** `docs/audits/2026_11_28-milestone-m7-upstream-candidate/` holds `00-running-log.md`, `scope-manifest.json` and `inputs/audit-m7-scope.py`.
+  - The full scope is 15 code packets per pass, the narrow one 5. The packets are in `/workspace/tmp/rocknix-session/audit-m7/` and regenerate identically.
+  - OpenRouter credit was about 1,334 at 18:00 UTC.
+  - Phases 1 to 4 follow step 3's artifact, and the seat calls follow Max's size. The folder uses the underscore date on purpose: `tools/ceremony-check` counts a `yyyy-mm-dd` folder as a completed audit.
+- **Next runnable:** #1506 criterion 2 on `next`, a failed suite leaving `<suite>-guest/`, proven on the VM. No build or guest is running.
+- **Codex:** the weekly allowance read 95% used at 17:41 UTC and resets 2026-12-04 07:57 UTC. Dispatch still waits for Max.
+
 **00000000000000000000000000000000000000. Newest (2026-11-28T11:00Z): SM8550 build 28 is accepted, so the round's set is complete. PC 26, H700 27 and SM8550 28 all come from `6169621a4b` with one BUILD_ID.**
 - **Build 28:** run `m7-round-sm8550-20261128/.build-runs/20261128T064843Z-a7b15e8b`, rc 0/0/0, 06:48:43 to 10:47:41. `ACCEPTANCE-28.json` written, admission `ad5f72d5…` consumed. Records: `docs/qa-logs/2026-11-26-1445-device-build/build28/` (`2f4d2e2215`).
 - **#1459 closed.** #1422 has the image read posted; listening stays an open item to test. #1448 has the confirmation posted; c5 is `next` dropping `0006`. #555's SM8550 checkbox is ticked from `build28-raw-update.py` (GPT, raw/update, OpenABL 1.2, ARM handoff, FEX). Its other open checkboxes are the artifact links in M7 and #344, retention, and the physical holds.
