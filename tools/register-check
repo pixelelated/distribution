@@ -24,9 +24,74 @@
 # than passing over it (engineering-practices.md, guards fail closed). Runs on
 # the host as tools/vm-qa's `register` suite, beside `vocabulary`.
 # Exit 0 when clean, 1 with every problem listed.
+#
+# --against <ref>:<path> | <file>  compares another register with this one
+# instead (#1463): a worktree's, a branch's, the candidate line's. Each of
+# its decided rows is looked up here by content -- the text after the ID,
+# with every decision number made a placeholder -- because a clerical rekey
+# changes the ID cell and the cross-references and nothing else. A row found
+# under another ID is reported MOVED; a row found nowhere is ABSENT, or
+# DIFFERS when its ID is here with other text. Exit 1 on either. --register
+# <ref>:<path> | <file> names the base instead of this tree's register.
+#   tools/register-check --against build/m7-h700-0a3e979e-20261125:docs/decision-register.md
 set -u
 ROOT="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
 REG="${ROOT}/docs/decision-register.md"
+AGAINST=""; BASE=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --against) AGAINST=${2:?register-check: --against needs <ref>:<path> or a file}; shift 2 ;;
+        --register) BASE=${2:?register-check: --register needs <ref>:<path> or a file}; shift 2 ;;
+        -h|--help) sed -n '2,40p' "$0"; exit 0 ;;
+        *) echo "register-check: unknown argument $1" >&2; exit 2 ;;
+    esac
+done
+if [ -n "${AGAINST}" ]; then
+    read_register() {  # spec, out -- a file as it is, else <ref>:<path> from this repository
+        if [ -f "$1" ]; then cat -- "$1" > "$2"; else git -C "${ROOT}" show "$1" > "$2" 2>/dev/null; fi
+    }
+    tmp=$(mktemp -d); trap 'rm -rf -- "${tmp:?}"' EXIT
+    read_register "${BASE:-${REG}}" "${tmp}/base" || { echo "register-check: cannot read ${BASE:-${REG}}" >&2; exit 2; }
+    read_register "${AGAINST}" "${tmp}/other" || { echo "register-check: cannot read ${AGAINST}" >&2; exit 2; }
+    python3 - "${tmp}/base" "${tmp}/other" "${BASE:-${REG#${ROOT}/}}" "${AGAINST}" <<'COMPARE'
+import re, sys
+base_f, other_f, base_name, other_name = sys.argv[1:5]
+def rows(path):
+    out = []
+    for line in open(path, encoding='utf-8'):
+        m = re.match(r'\| (D-[A-Z]+-\d+) \| (\d{4}-\d{2}-\d{2}) \|(.*)$', line.rstrip('\n'))
+        if m:
+            out.append((m.group(1), m.group(2), m.group(2) + '|' + m.group(3)))
+    return out
+# The same text, whatever its decision numbers or a quote's escaping.
+norm = lambda body: re.sub(r'\s+', ' ', re.sub(r'D-[A-Z]+-\d+(?:/\d+)*', 'D-#', body.replace('\\"', '"'))).strip()
+base, other = rows(base_f), rows(other_f)
+if not base or not other:
+    print(f"register-check: {'the base' if not base else other_name} has no decided rows -- nothing was compared")
+    sys.exit(2)
+ids_here = {r[0] for r in base}
+by_body = {}
+for rid, _, body in base:
+    by_body.setdefault(norm(body), set()).add(rid)
+bad = 0
+for rid, date, body in other:
+    hits = by_body.get(norm(body), set())
+    if rid in hits:
+        continue
+    if hits:
+        print(f"MOVED {rid} ({date}): here as {', '.join(sorted(hits))}")
+    elif rid in ids_here:
+        print(f"DIFFERS {rid} ({date}): {base_name} has {rid} with other text, and this text under no ID")
+        bad += 1
+    else:
+        print(f"ABSENT {rid} ({date}): not in {base_name}, by ID or by content")
+        bad += 1
+print(f"register-check: {len(other)} rows of {other_name} against {len(base)} of {base_name}: "
+      + ("every row is here" if not bad else f"{bad} row(s) absent or different"))
+sys.exit(1 if bad else 0)
+COMPARE
+    exit $?
+fi
 [ -r "${REG}" ] || { echo "register-check: no ${REG}" >&2; exit 2; }
 FAIL=0
 CITE='D-[A-Z]+-[0-9]+\b'
@@ -83,6 +148,19 @@ done < <(grep -rn -o -E "${CITE}" "${LIVE[@]}" 2>/dev/null \
 while IFS= read -r cite; do
     grep -qx "${cite}" <<< "${ids}" || { echo "MISSING ${cite}: cited inside the register"; missing=$((missing + 1)); }
 done < <(grep -o -E "${CITE}" "${REG}" | sort -u)
+# 2b. a slash shorthand cites every ID it names, and the pattern above reads
+# only its first: three of #1463's rekeyed cross-references were second or
+# third IDs (the shape M6 filed as #947). Each later number takes the first
+# ID's area; one written with another width than the register's is a
+# citation of no row, and is named like any other.
+while IFS=: read -r file line short; do
+    [ -n "${short}" ] || continue
+    area=${short%%/*}; area=${area%-*}
+    rest=${short#*/}
+    for n in ${rest//\// }; do
+        grep -qx "${area}-${n}" <<< "${ids}" || { echo "MISSING ${area}-${n}: ${file#${ROOT}/}:${line} (in ${short})"; missing=$((missing + 1)); }
+    done
+done < <(grep -rn -o -E 'D-[A-Z]+-[0-9]+(/[0-9]+)+' "${LIVE[@]}" 2>/dev/null | sort -u)
 # 3. a placeholder that was never filled in: an ID ending in "0" and two
 # letters shipped in the image-cache helper's header for six days, because
 # letters after the digit are not [0-9]+\b and the citation pattern walked

@@ -20,6 +20,9 @@ so they get re-derived, contradicted, or quietly re-decided.
   ID cell alone, the text untouched, with a row recording the fix and the live
   citations cleaned up in the same change. `tools/register-check` refuses a
   duplicate ID and a citation that names no row; run it after every edit here.
+  `tools/register-check --against <ref>:<path>` compares another register
+  (a worktree's, the round's) with this one by content, so a row left off
+  `next` is found and a clerically rekeyed one is not mistaken for it (#1463).
 - **One row per decision**: date, stable ID (`D-<AREA>-<n>`), the decision in a
   sentence or two with the operative choice in bold, and refs — the issue,
   commit, or comment where it was made or is evidenced.

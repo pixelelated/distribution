@@ -212,7 +212,7 @@ both lists and to this table, or it is invisible.**
 | `signin-memory` | what the cloud sign-in window costs in memory on a QA guest: the window's and WebKit's peak RSS while a page loads | `generic-x64-vm-testing.md` |
 | `vocabulary-check` | back up / backup, and the rest of the player vocabulary | `es-player-text.md` |
 | `forbidden-terms-check` | does a tree, or a set of lines, carry a word from the list kept outside every tree (D-WORKFLOW-061); the fork CI runs it | `fork-workflow.md` |
-| `register-check` | every decision ID once, every citation naming a real row | `decision-register.md` |
+| `register-check` | every decision ID once, every citation naming a real row (each ID of a slash shorthand too); `--against` another register's rows found here by content (#1463) | `decision-register.md` |
 | `lint-audit-artifacts` | the audit artifacts are well formed | `issue-tracking.md` |
 | `rules-check` | rule front matter and indexes, the `AGENTS.md` budget, the `CLAUDE.md` import and the shared skill symlink (D-WORKFLOW-045) | `instruction-files.md` |
 | `box-check` | is every open acceptance checkbox on the fork agent-verifiable -- names its artifact, and a physical fact when it asks for a device (D-QA-044; the checkbox checker, D-QA-045) | `issue-tracking.md` |
