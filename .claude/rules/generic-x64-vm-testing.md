@@ -894,6 +894,28 @@ one of that account's cheap achievements per PASS -- see § Games with
 RetroAchievements sets below. `--guest d` drives the 640x480 guest beside
 the pair (`--skip-up` with it: `up` is written around the pair only).
 
+**A failed suite says why, and is classified (#1506).** A suite that drives
+the guest and fails leaves `<suite>-guest/` beside its log before the next
+suite runs: the journal since it began, the unit states and the files it
+changed, every line masked, with key, secret, sign-in and archive files
+listed and never copied. Then each failed suite runs again, and the report's
+"Re-runs" section reads **intermittent**, **this image** or **the test or
+the host**:
+
+- **A guest suite** runs again on a fresh guest of the image. If it fails
+  there, it runs on the last image it passed on: `--last-good <img.gz>`, or
+  else the newest earlier report that passed it.
+- **A host suite** runs again on the same tree.
+- **The run's failed disk** is kept in
+  `/workspace/artifacts/rocknix-images/vm-qa-kept-disks/` until the next run
+  on that guest.
+
+`--no-rerun` skips the re-runs. A `--skip-up` run has no image to start a
+fresh guest from, so it says *not classified*. `--only probe` with
+`VM_QA_PROBE` is a proof's constructed suite and is never in the default
+run. Proofs: `docs/qa-logs/2026-11-28-1506-guest-evidence/` and
+`-1506-rerun-classify/`.
+
 Two runs fit on one host at once — `--guest a` against one backend and
 `--guest b` against another, which is how the matrix is walked:
 
