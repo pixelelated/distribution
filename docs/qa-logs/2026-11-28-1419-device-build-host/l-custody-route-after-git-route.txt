@@ -1,0 +1,30 @@
+$ python3 tools/device-build --device GENERIC_X64 --commit 6169621a4b --set host-proof-20261128 --name host-proof-x64-20261128 --es-supplier /workspace/repos/rocknix.worktrees/conflict-resolution/.build-runs/m7-rc-round-20261128-16-es/inputs/es --owner-root /workspace/tmp/rocknix-session/host-proof/owner --plan-log /workspace/repos/rocknix.worktrees/conflict-resolution/.build-runs/m7-round-x64-26-owner/submit-01/console.log --dry-run
+22:05:10  DRY RUN: nothing else is running (no make docker-*, no QEMU guest, no vm-qa)
+22:05:10  DRY RUN: set host-proof-20261128 head 6169621a4b (/workspace/tmp/rocknix-session/host-proof/owner/build-sets/host-proof-20261128.json)
+22:05:10  DRY RUN: worktree /workspace/repos/rocknix.worktrees/host-proof-x64-20261128 on build/host-proof-x64-20261128 at 6169621a4b (fork-worktree add-build)
+22:05:10  DRY RUN: ES supplier /workspace/repos/rocknix.worktrees/conflict-resolution/.build-runs/m7-rc-round-20261128-16-es/inputs/es/emulationstation-m7-20261128-85ff17e3b848.tar sha256 matches the recipe (ebca37904e73bf58...)
+22:05:45  DRY RUN: source-check: GENERIC_X64 at 6169621a4b -- every source is cached or can be fetched
+22:05:45  DRY RUN: export DOCKER_WORK_DIR=/workspace/repos/rocknix.worktrees/conflict-resolution/.build-runs/m7-candidate-build-20261118-01/checkout
+22:05:45  DRY RUN: export DOCKER_EXTRA_OPTS=-v /workspace/repos/rocknix/.git:/workspace/repos/rocknix/.git -v /workspace/cache/rocknix-sources:/workspace/repos/rocknix.worktrees/conflict-resolution/.build-runs/m7-candidate-build-20261118-01/checkout/sources -v /workspace/repos/rocknix.worktrees/conflict-resolution/.build-runs/m7-rc-round-20261128-16-es/inputs/es:/tmp/pix-m7-es-source-delivery-20261128-16:ro -e TMPDIR=/tmp
+22:05:45  DRY RUN: replay plan: the union of 1 build log(s): /workspace/repos/rocknix.worktrees/conflict-resolution/.build-runs/m7-round-x64-26-owner/submit-01/console.log
+22:05:57  DRY RUN: remove /workspace/repos/rocknix.worktrees/m7-round-sm8550-20261128/build.pixelelated-SM8550.aarch64 (143.4 GiB)
+22:06:00  DRY RUN: remove /workspace/repos/rocknix.worktrees/m7-round-sm8550-20261128/build.pixelelated-SM8550.arm (16.8 GiB)
+22:06:00  DRY RUN: keep /workspace/repos/rocknix.worktrees/m7-h700-0a3e979e-20261125/target (3.7 GiB): images not on GitHub; released when they are (D-INFRA-037)
+22:06:00  DRY RUN: keep /workspace/repos/rocknix.worktrees/m7-h700-0a3e979e-20261125/kept (0.2 GiB): images not on GitHub; released when they are (D-INFRA-037)
+22:06:00  DRY RUN: keep /workspace/repos/rocknix.worktrees/m7-pc-0a3e979e-20261124/target (4.0 GiB): images not on GitHub; released when they are (D-INFRA-037)
+22:06:00  DRY RUN: keep /workspace/repos/rocknix.worktrees/m7-pc-0a3e979e-20261124/kept (0.2 GiB): images not on GitHub; released when they are (D-INFRA-037)
+22:06:00  DRY RUN: keep /workspace/repos/rocknix.worktrees/m7-pc-43d0bc3b-20261125/target (3.9 GiB): images not on GitHub; released when they are (D-INFRA-037)
+22:06:00  DRY RUN: keep /workspace/repos/rocknix.worktrees/m7-round-h700-20261128/target (3.7 GiB): images not on GitHub; released when they are (D-INFRA-037)
+22:06:00  DRY RUN: keep /workspace/repos/rocknix.worktrees/m7-round-h700-20261128/.build-runs/kept (0.2 GiB): images not on GitHub; released when they are (D-INFRA-037)
+22:06:00  DRY RUN: keep /workspace/repos/rocknix.worktrees/m7-round-sm8550-20261128/target (3.1 GiB): images not on GitHub; released when they are (D-INFRA-037)
+22:06:00  DRY RUN: keep /workspace/repos/rocknix.worktrees/m7-round-x64-20261125/target (4.0 GiB): images not on GitHub; released when they are (D-INFRA-037)
+22:06:00  DRY RUN: keep /workspace/repos/rocknix.worktrees/m7-round-x64-20261125/.build-runs/kept (0.2 GiB): images not on GitHub; released when they are (D-INFRA-037)
+22:06:00  DRY RUN: keep /workspace/repos/rocknix.worktrees/m7-sm8550-0a3e979e-20261124/target (3.0 GiB): images not on GitHub; released when they are (D-INFRA-037)
+22:06:00  DRY RUN: keep /workspace/repos/rocknix.worktrees/m7-sm8550-0a3e979e-20261124/kept (0.2 GiB): images not on GitHub; released when they are (D-INFRA-037)
+22:06:00  DRY RUN: owner folder /workspace/tmp/rocknix-session/host-proof/owner/host-proof-x64-20261128-owner
+22:06:01  DRY RUN: /tmp holds 13.7 GiB (tmpfs pages refill swap after a reclaim)
+22:06:01  DRY RUN: WARNING: /tmp is over 2 GiB; its pages will refill swap within minutes of the reclaim
+22:06:01  DRY RUN: would run tools/patch-replay for x86_64
+22:06:01  DRY RUN: would write the plans, run the retention report and the admission, then make the removals above, then the swap preflight, then submit `make docker-GENERIC_X64` from /workspace/repos/rocknix.worktrees/host-proof-x64-20261128
+22:06:01  DRY RUN: nothing was created or changed
+exit 0

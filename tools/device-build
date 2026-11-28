@@ -3,7 +3,7 @@
 # Copyright (C) 2026-present ROCKNIX (https://github.com/ROCKNIX)
 """device-build -- launch one device build through the admitted Docker route (#1445).
 
-  tools/device-build --device SM8550 --commit <rev> --es-supplier <dir> --set <name>
+  tools/device-build --device SM8550 --commit <rev> [--es-supplier <dir>] --set <name>
       [--name <run-name>] [--worktree <existing build worktree>] [--warm]
       [--move-set] [--plan-log <console.log> ...] [--owner-root <dir>]
       [--sources <cache>] [--protect <path> ...] [--dry-run]
@@ -20,7 +20,8 @@ launches to get right. In order, each step stopping the command when it fails:
      or --worktree fast-forwarded); an existing build root is refused unless
      --warm (the stale-root failure of run 1bfb5a21)
   3  the inputs: the ES supplier holds the tar the recipe's PKG_URL names, with
-     its PKG_SHA256; the source cache and the primary .git exist; and every
+     its PKG_SHA256 (a recipe that clones ES from git at a pinned commit, as the
+     October builds did, needs no supplier and no mount: #1455); the source cache and the primary .git exist; and every
      source the build would fetch can be fetched (tools/source-check, #1509:
      the 2026-11-28 H700 build stopped an hour in on a file upstream withdrew)
   4  every package's patches replayed for each arch the device builds
@@ -173,6 +174,17 @@ def recipe_route(mk):
         raise Stop('the emulationstation recipe has no file:// PKG_URL, PKG_SHA256 or expected_root '
                    '(not the local custody route this command encodes)', 2)
     return url.group(1), url.group(2), want.group(1), root.group(1)
+
+
+def es_git_route(mk):
+    """A recipe that fetches EmulationStation from git at a pinned commit (the October builds,
+    bcc866f1 among them, #1455): no custody tar and no mount. Returns (site, pin) or None."""
+    if 'file://' in mk:
+        return None
+    pin = re.search(r'^PKG_VERSION="([0-9a-f]{40})"', mk, re.M)
+    site = re.search(r'^PKG_SITE="(https://[^"]+)"', mk, re.M)
+    url = re.search(r'^PKG_URL="\$\{PKG_SITE\}\.git"', mk, re.M)
+    return (site.group(1), pin.group(1)) if (pin and site and url) else None
 
 
 def m7_build_worktrees(primary):
@@ -339,18 +351,25 @@ def run_remote(a, argv):
         raise Stop(f'{host}:{a.primary} is at {there[:10]}, which this machine\'s next ({nxt[:10]}) does not '
                    f'fast-forward; nothing was sent', 2)
     say(f'{tag}{host}:{a.primary} on next at {there[:10]}; this machine\'s next is {nxt[:10]}')
-    _, tar, want, _ = recipe_route(sh(['git', '-C', str(a.primary), 'show', f'{full}:{ES_RECIPE}']).stdout)
-    local_tar = a.es_supplier / tar
-    if not local_tar.is_file():
-        raise Stop(f'the ES supplier {a.es_supplier} has no {tar} here, so there is nothing to send; nothing was sent', 2)
+    mk = sh(['git', '-C', str(a.primary), 'show', f'{full}:{ES_RECIPE}']).stdout
     has_commit = on_host(host, f'git -C {P} cat-file -e {full}^{{commit}}').returncode == 0
-    remote_tar = on_host(host, f'sha256sum {shlex.quote(str(local_tar))} 2>/dev/null', timeout=600).stdout.split()
-    tar_there = bool(remote_tar) and remote_tar[0] == want
+    if es_git_route(mk):
+        local_tar, want, tar_there = None, None, True    # the build machine's build clones it itself
+    else:
+        if a.es_supplier is None:
+            raise Stop('--es-supplier is needed: this recipe takes EmulationStation from a custody tar; nothing was sent', 2)
+        _, tar, want, _ = recipe_route(mk)
+        local_tar = a.es_supplier / tar
+        if not local_tar.is_file():
+            raise Stop(f'the ES supplier {a.es_supplier} has no {tar} here, so there is nothing to send; nothing was sent', 2)
+        remote_tar = on_host(host, f'sha256sum {shlex.quote(str(local_tar))} 2>/dev/null', timeout=600).stdout.split()
+        tar_there = bool(remote_tar) and remote_tar[0] == want
     me = socket.gethostname()
     if dry:
         say(f'DRY RUN: would send ' + ', '.join((['next'] if there != nxt else []) + ([full[:10]] if not has_commit else []) or ['nothing new'])
             + f' as a bundle of what {host} lacks, then fast-forward {host}:{a.primary} to {nxt[:10]}')
-        say(f'DRY RUN: the ES tar is ' + ('already there with the recipe\'s sha256' if tar_there else 'not there; would copy it'))
+        say(f'DRY RUN: the ES tar is ' + ('not needed (the recipe clones it)' if local_tar is None else
+            'already there with the recipe\'s sha256' if tar_there else 'not there; would copy it'))
         if not (has_commit and tar_there):
             raise Stop(f'the dry run on {host} needs {full[:10]} and the ES tar there first, and a dry run sends '
                        'nothing; a real run sends them', 2)
@@ -393,7 +412,7 @@ def run_remote(a, argv):
                 raise Stop(f'could not make {f.parent} on {host}: {mk.stderr.strip()[-300:]}')
             rsync_to(host, [f], f.parent)
             say(f'copied {f} to {host}')
-        got = on_host(host, f'sha256sum {shlex.quote(str(local_tar))}', timeout=600).stdout.split()
+        got = [want] if local_tar is None else on_host(host, f'sha256sum {shlex.quote(str(local_tar))}', timeout=600).stdout.split()
         if not got or got[0] != want:
             raise Stop(f'the ES tar on {host} is {(got or ["missing"])[0][:16]}, the recipe wants {want[:16]}')
     cmd = f'python3 -I {P}/tools/device-build ' + shlex.join(without_host(argv))
@@ -446,7 +465,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--device', required=True, choices=sorted(BUDGET))
     ap.add_argument('--commit', required=True)
-    ap.add_argument('--es-supplier', required=True, type=Path)
+    ap.add_argument('--es-supplier', type=Path,
+                    help='the custody tar\'s folder; not used when the recipe fetches EmulationStation from git')
     ap.add_argument('--set', required=True, dest='set_name')
     ap.add_argument('--name')
     ap.add_argument('--worktree', type=Path)
@@ -522,21 +542,34 @@ def main():
         say(f'{tag}--warm: building on {", ".join(Path(r).name for r in roots)}')
 
     # 3. inputs (read from the commit's recipe, so a dry run before the worktree exists checks the same bytes)
-    mount, tar, want, alias = recipe_route(sh(['git', '-C', str(a.primary), 'show', f'{full}:{ES_RECIPE}']).stdout)
-    supplier_tar = a.es_supplier / tar
-    if not supplier_tar.is_file():
-        raise Stop(f'the ES supplier {a.es_supplier} has no {tar} (the recipe mounts it at {mount})', 2)
-    got = sha256(supplier_tar)
-    if got != want:
-        raise Stop(f'{supplier_tar} is {got[:16]}..., the recipe wants {want[:16]}...', 2)
+    mk = sh(['git', '-C', str(a.primary), 'show', f'{full}:{ES_RECIPE}']).stdout
+    git_route = es_git_route(mk)
     for need in (a.sources,):
         if not need.is_dir():
             raise Stop(f'{need} is missing', 2)
-    mounts = [f'-v {a.primary}/.git:{a.primary}/.git', f'-v {a.sources}:{alias}/sources', f'-v {a.es_supplier}:{mount}:ro', '-e TMPDIR=/tmp']
-    exports = {'DOCKER_WORK_DIR': alias, 'DOCKER_EXTRA_OPTS': ' '.join(mounts)}
+    if git_route:
+        # The recipe clones EmulationStation itself (source-check below judges the fetch). The
+        # container works in the checkout's own path, the Makefile's default, so nothing is aliased.
+        alias = str(wt)
+        mounts = [f'-v {a.primary}/.git:{a.primary}/.git', f'-v {a.sources}:{alias}/sources', '-e TMPDIR=/tmp']
+        exports = {'DOCKER_EXTRA_OPTS': ' '.join(mounts)}
+        say(f'{tag}ES from git: {git_route[0]} at {git_route[1][:12]}, the recipe\'s own fetch; no custody mount'
+            + (', --es-supplier not used' if a.es_supplier else ''))
+    else:
+        if a.es_supplier is None:
+            raise Stop('--es-supplier is needed: this recipe takes EmulationStation from a custody tar', 2)
+        mount, tar, want, alias = recipe_route(mk)
+        supplier_tar = a.es_supplier / tar
+        if not supplier_tar.is_file():
+            raise Stop(f'the ES supplier {a.es_supplier} has no {tar} (the recipe mounts it at {mount})', 2)
+        got = sha256(supplier_tar)
+        if got != want:
+            raise Stop(f'{supplier_tar} is {got[:16]}..., the recipe wants {want[:16]}...', 2)
+        mounts = [f'-v {a.primary}/.git:{a.primary}/.git', f'-v {a.sources}:{alias}/sources', f'-v {a.es_supplier}:{mount}:ro', '-e TMPDIR=/tmp']
+        exports = {'DOCKER_WORK_DIR': alias, 'DOCKER_EXTRA_OPTS': ' '.join(mounts)}
+        say(f'{tag}ES supplier {supplier_tar} sha256 matches the recipe ({want[:16]}...)')
     if len(ARCHES[a.device]) > 1:
         exports.update({'PROJECT': 'ROCKNIX', 'DEVICE': a.device, 'ARCH': ARCHES[a.device][0]})
-    say(f'{tag}ES supplier {supplier_tar} sha256 matches the recipe ({want[:16]}...)')
     # Every source the plan would fetch, judged by the build's own rules (#1509). Minutes, where the
     # build that met a withdrawn file took an hour to find out; a check that cannot run is no pass.
     try:
@@ -636,7 +669,7 @@ def main():
     out_b, img_b, margin_b = BUDGET[a.device]
     scan = owner / 'empty-retention-scan'
     scan.mkdir(exist_ok=True)
-    protected = [str(a.es_supplier), str(a.sources)] + [str(k) for k in keeps] + [str(p) for p in a.protect]
+    protected = ([str(a.es_supplier)] if a.es_supplier else []) + [str(a.sources)] + [str(k) for k in keeps] + [str(p) for p in a.protect]
     retention = {
         'volume': '/workspace', 'scan_roots': [str(scan)], 'reference_stores': [], 'candidates': [],
         'protected': protected,
