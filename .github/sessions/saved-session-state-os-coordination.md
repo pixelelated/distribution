@@ -8,7 +8,7 @@ Read the [M7 milestone](https://github.com/pixelelated/distribution/milestone/7)
 
 ## Current focus
 
-**0000000000000000000000000000000000000000. Newest (2026-11-28T21:40Z): Catamount is D-INFRA-041's build machine. Max's words are on #1419 with the set-up plan, D-INFRA-054 records them, and #1515's criteria 1–3 are ticked. Nothing is running.**
+**0000000000000000000000000000000000000000. Newest (2026-11-28T22:00Z): Catamount is D-INFRA-041's build machine. Max's words are on #1419 with the set-up plan, D-INFRA-054 records them, and #1515's criteria 1–3 are ticked. Nothing is running.**
 - **Catamount** (the steward's relay at 21:26 UTC): Max named the new server Catamount. With the new template it has a 2 TB cache drive beside the 4 TB one, and a direct 5 Gbps link (USB-A adapters) will join it to serval.
   - It is the P3 Tiny of D-INFRA-041, so the roles were already settled: Catamount builds, serval develops. Do not put that question to Max.
   - Recorded: #1419's body and title, D-INFRA-054, a friction line and the 21:36 work-log entry, all in `3cd8f44b71`, pushed. The plan is comment 7246128668: same paths, the 2 TB drive at `/workspace/cache`, builds launched from serval by `tools/device-build --host`, and images back with their sha256.
@@ -16,7 +16,10 @@ Read the [M7 milestone](https://github.com/pixelelated/distribution/milestone/7)
   - Nothing has been done on Catamount, and nothing may be before his word.
 - **#1515:** criteria 1–3 are ticked (comment 7246153024). The evidence is `docs/qa-logs/2026-11-28-1515-inbox-watch/`. Criteria 4 and 5 wait on the lane layout.
 - **Note to the steward:** `20261128T2137Z-catamount-plan.md`, an `INFORMATION` note.
-- **Next, selected and not started:** `tools/device-build --host`, under #1419. Write and prove it on serval, with serval standing in for Catamount (a dry run and an unreachable-host refusal), and leave the default route unchanged. It must not touch Catamount.
+- **`tools/device-build --host` and `--fetch` are done, proven with serval standing in** (`40580897a4`, `c87ffe919a`; packet `docs/qa-logs/2026-11-28-1419-device-build-host/`, `10f5481ae5`; #1419 comment 7246405952). The #1419 checkbox stays open until the first real run on Catamount.
+  - Git objects travel as a bundle under `/workspace/tmp/device-build-bundles`. A push ran `.githooks/pre-push`'s whole-history scan past the user's /tmp quota.
+  - /tmp is a 31 GB tmpfs with a per-user quota that every project running as this user shares. It read 20.6 GB used at 21:49 UTC; OS removed the stopped pair's 4.56 GB of disks.
+- **A PC rebuild of `6169621a4b` refuses today:** the cache holds the arm64 DuckStation file under the x64 name. Put the retained x64 copy in first (#1511 comment 7246406219).
 - **The release still waits on Max's two answers:** the audit's size and the RG35XX SP's build.
 
 **000000000000000000000000000000000000000. Newest (2026-11-28T18:01Z): #1515 is filed from Max's message about the one-on-one's chatter; the audit's Phase 0 is done at the final heads; nothing is running.**
