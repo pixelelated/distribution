@@ -26,7 +26,8 @@
 # Markers, all in the record, none in anybody's memory:
 #   retro     docs/retros/<yyyy-mm-dd>-*.md, or a work-log entry whose heading says retro
 #   futro     docs/futros/<yyyy-mm-dd>-*.md, or a work-log entry whose heading says futro
-#   audit     an issue whose title starts "Audit" or "Code audit" (gh), or docs/audits/<yyyy-mm-dd>-*/
+#   audit     an issue whose title starts "Audit" or "Code audit" (gh), or docs/audits/<scope>/audit-completion.json
+#             passing the resolution lint; a folder alone is an audit begun, not done (#1516)
 #   friction  docs/friction-log.md entries: `- <yyyy-mm-dd> HH:MM -- ... -- issue: #N|none`
 #   weekly    docs/work-logs/<yyyy_mm>-work_logs/<yyyy>-W<ww>-summary.md
 #   monthly   docs/work-logs/<yyyy_mm>-work_logs/SUMMARY.md
@@ -404,11 +405,8 @@ def main():
                 if re.match(r'(Audit|Code audit)\b', it['title']):
                     d = dt.date.fromisoformat(it['createdAt'][:10])
                     last_audit = d if last_audit is None or d > last_audit else last_audit
-            for path in glob.glob(os.path.join(ROOT, 'docs/audits/*')):
-                m = re.match(r'(\d{4})-(\d\d)-(\d\d)', os.path.basename(path))
-                if m:
-                    d = dt.date(*map(int, m.groups()))
-                    last_audit = d if last_audit is None or d > last_audit else last_audit
+            # A docs/audits folder is made when an audit begins, so its name is
+            # not a done audit; only audit-completion.json, below, is (#1516).
             start = max(SINCE, last_audit) if last_audit else SINCE
             cutoff = dt.datetime.combine(start, dt.time.min, tzinfo=dt.timezone.utc)
             completed_by = None

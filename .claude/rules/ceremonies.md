@@ -33,7 +33,7 @@ are mandatory, as opposed to things that are just optional?"* Yes.
 | Test drives | `tools/test-drive-check`: a fork commit on `next` after the tool's adoption that touches a product path in `docs/qa/test-drives.txt` changes its test, or carries a `Test-drive:` or `vm-qa: <BUILD_ID> PASS` trailer (D-QA-066, #1468) | every new fork commit, including merges | refuses a push |
 | Issue ownership citation | fork commits on `next` after `bf121ce876` cite `#N` in the message or in `docs/issue-citations.txt` (#1444); upstream and pre-adoption history excluded (D-WORKFLOW-132) | every new fork commit, including merges | refuses a push |
 | Blindspot guard | an entry from 52 on names a `tools/…`, `.githooks/…` or `.claude/rules/…` that exists | with the entry | refuses a push |
-| Code audit (epic/milestone tier) | an issue titled `Audit:` / `Code audit`, or `docs/audits/<date>-*/` | after 12 completed closures or 14 days | **CI red**, the push goes through |
+| Code audit (epic/milestone tier) | an issue titled `Audit:` / `Code audit`, or `docs/audits/<scope>/audit-completion.json` passing the resolution lint (a folder alone is an audit begun, #1516) | after 12 completed closures or 14 days | **CI red**, the push goes through |
 | Futro | `docs/futros/<date>-<scope>.md`, or a work-log heading that says futro | within 3 days of a new `epic` issue | CI red |
 | Open checkboxes agent-verifiable | `tools/box-check`: no open `- [ ]` names a person or a device without a physical fact (D-QA-044) | always | CI red -- the fix is a tracker edit, as with issue hygiene |
 
