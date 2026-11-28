@@ -8,6 +8,21 @@ Read the [M7 milestone](https://github.com/pixelelated/distribution/milestone/7)
 
 ## Current focus
 
+**00000000000000000000000000000000000000000. Newest (2026-11-28T22:25Z): the RG35XX SP runs `bcc866f1f3` (read 21:59:41 UTC); its cold PC build is running for #1455's rehearsal.**
+- **The read:** Max switched the device on for one read. The result is `BUILD_ID` `bcc866f1f3`, BUILD_DATE 2026-10-25T07:03:56Z, branch `build/m7-signin-h700-20261025-01`, clean. It went to the steward as NEEDS MAX at 21:59. #1455 criterion 1 is ticked, and the start is now `bcc866f1f3` (packet `docs/qa-logs/2026-11-28-1455-rg35xxsp-read/`).
+- **The build:** a cold GENERIC_X64 build of `bcc866f1f3` (set `rg35xxsp-start-bcc866f1`).
+  - Worktree `m7-generic-x64-bcc866f1f3-20261128`, run `.build-runs/20261128T222142Z-2d7f826c`, submitted at 22:21:42 UTC.
+  - Pids: job 2913571, make 2913624, watcher 2913572; container `b55b0f76f3c2`. The preflight read READY.
+  - Expect about 3 h. The harness waiter `b3osuwd3x` ends on `build.rc` or when the job pid goes.
+  - The one-build rule removed the round's SM8550 roots (+171.9 GiB). Every `target/` is kept.
+- **`tools/device-build` now takes a recipe that clones EmulationStation from git** (`32b31356f6`). The custody route is unchanged (#1419 packet run l).
+- **The shared cache's `duckstation-sa-0.1-10998.AppImage` is the x64 copy since 22:05 UTC** (#1511). The arm64 copy is in `rocknix-sources-retained/duckstation-sa/`. Swap it back before an H700 or SM8550 build; `source-check` refuses otherwise.
+- **Next, after the build:**
+  1. `tools/image-acceptance` is not for PC. Instead, read the image's `/etc/os-release` and `BUILD_DIRTY`, and keep the image as #1455's named keep item.
+  2. Criterion 3's delta list. Since `43d0bc3bf4`, the migration leftovers are gone. Saved connections exist at `bcc866f1`; the candidate adds `folder-profiles.json`, which `bcc866f1` never wrote.
+  3. Criterion 4: `tools/vm-upgrade-rehearsal <bcc866f1 img.gz> <candidate PC tar> 6169621a4b…`. Use the copy the 11:02 run used.
+- **Still with Max:** only the audit's size.
+
 **0000000000000000000000000000000000000000. Newest (2026-11-28T22:00Z): Catamount is D-INFRA-041's build machine. Max's words are on #1419 with the set-up plan, D-INFRA-054 records them, and #1515's criteria 1–3 are ticked. Nothing is running.**
 - **Catamount** (the steward's relay at 21:26 UTC): Max named the new server Catamount. With the new template it has a 2 TB cache drive beside the 4 TB one, and a direct 5 Gbps link (USB-A adapters) will join it to serval.
   - It is the P3 Tiny of D-INFRA-041, so the roles were already settled: Catamount builds, serval develops. Do not put that question to Max.
