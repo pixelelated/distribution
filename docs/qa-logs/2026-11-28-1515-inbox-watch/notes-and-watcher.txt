@@ -1,0 +1,12 @@
+read 2026-11-28T21:33:23Z: OS notes in /workspace/tmp/rocknix-session/steward-inbox/ written at or after 2026-11-28 17:54 UTC (#1515 filed), with mode and first line
+2026-11-28T17:57:56Z  20261128T1757Z-reply-1515-and-runnable-work.md  mode 600  first line: INFORMATION
+2026-11-28T17:58:22Z  20261128T1758Z-antigravity-lane-needs.md  mode 600  first line: INFORMATION
+2026-11-28T18:16:38Z  20261128T1816Z-1506-c2-done.md  mode 600  first line: INFORMATION
+2026-11-28T18:47:44Z  20261128T1847Z-1506-1463-progress.md  mode 600  first line: INFORMATION
+
+watcher process at 2026-11-28T21:33:23Z (pgrep -af 'inbox-watc[h]', the watcher's own line):
+1445596 bash /workspace/tmp/rocknix-session/steward-notes/inbox-watch.sh /workspace/tmp/rocknix-session/steward-inbox 2880 30
+
+sha256 of the copied script: 80bfe96b680827720840c9798542e9f59ad28ef5795596bb5a3ad7f642d4e8d3
+
+watcher start (ps -o lstart, UTC): Sat Nov 28 18:00:30 2026; its read marker: 2026-11-28 18:00:31 UTC
