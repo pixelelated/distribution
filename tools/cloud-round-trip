@@ -751,9 +751,12 @@ def run_steps(dev, root, remote, args, settings, prev_paths):
     rc_sb, out_sb = run_rc(dev, "cloud_backup --yes --system-only")
     listing = backend("ls")
     uploaded_archive = ARCHIVE_NAME in listing
+    listed = [ln.strip() for ln in listing.splitlines() if ln.strip()]
     failures += not check(uploaded_archive,
                           "the settings backup archive reached the cloud",
-                          "the archive was not uploaded")
+                          f"want {ARCHIVE_NAME} in the cloud's listing, found {len(listed)} "
+                          f"entr{'y' if len(listed) == 1 else 'ies'}: {', '.join(listed[:8]) or '(empty)'}"
+                          f"{' …' if len(listed) > 8 else ''} (#1506)")
     # And the run says so: its exit and its own last line are the settings
     # phase's outcome, not the skipped saves phase's (audit #307 PL-028,
     # whose 9-beside-a-failure case is tools/last-good-scripts-test A6).

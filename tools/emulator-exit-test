@@ -144,24 +144,28 @@ launch() {  # start the game, wait for RetroArch, give the cartridge time to wri
 wait_exit() {  # until runemu.sh has returned
   local i; for i in $(seq 1 30); do S 'test -f /tmp/exit-rc' && return 0; sleep 1; done; return 1
 }
-srm_ok() { S "test -f $SRM && [ \"\$(head -c1 $SRM | od -An -tx1 | tr -d ' ')\" = 55 ]"; }
+# What the save holds, said either way (#1506): absent, its first byte, or that it could not be read.
+srm_state() { S "if [ -f $SRM ]; then echo \"first byte \$(head -c1 $SRM | od -An -tx1 | tr -d ' ')\"; else echo absent; fi" 2>/dev/null || echo "not read (ssh failed)"; }
+# The launch failed: the reason is the device's launch log, which the next launch replaces, so it is printed here.
+launch_failed() { echo "  FAIL  launch: want RetroArch running within 45 polls 2 s apart, found it not running; the launch log's last lines:"; FAILS=$((FAILS+1))
+  S 'tail -n 15 /tmp/exit-launch.log 2>/dev/null || echo "(no /tmp/exit-launch.log)"' 2>&1 | sed -E 's/((token|key|passw[a-z]*|psk|user)[=:])[^ ]*/\1***/Ig; s/^/        /'; }
 
 case "$ONLY" in *A*)
 echo "A  one press ends the game cleanly and the save is written"
 if launch; then
   S '/tmp/exit-press 1'; wait_exit; rc=$(S 'cat /tmp/exit-rc 2>/dev/null')
   check "$([ "$rc" = 0 ]; echo $?)" "runemu.sh exit code is 0 (got ${rc:-none})"
-  check "$(srm_ok; echo $?)" ".srm exists and its first byte is 55"
+  st=$(srm_state); check "$([ "$st" = "first byte 55" ]; echo $?)" ".srm: want first byte 55, found $st"
   check "$(S 'test ! -e /tmp/.process-kill-requested'; echo $?)" "the exit-hotkey marker was consumed"
-else check 1 "launch"; fi ;; esac
+else launch_failed; fi ;; esac
 
 case "$ONLY" in *B*)
 echo "B  a held combo: three presses back to back end the game once, save intact"
 if launch; then
   S '/tmp/exit-press 3 0'; wait_exit; rc=$(S 'cat /tmp/exit-rc 2>/dev/null')
   check "$([ "$rc" = 0 ]; echo $?)" "runemu.sh exit code is 0 (got ${rc:-none})"
-  check "$(srm_ok; echo $?)" ".srm exists and its first byte is 55 -- without the debounce there is no .srm"
-else check 1 "launch"; fi ;; esac
+  st=$(srm_state); check "$([ "$st" = "first byte 55" ]; echo $?)" ".srm: want first byte 55, found $st -- without the debounce there is no .srm"
+else launch_failed; fi ;; esac
 
 case "$ONLY" in *C*)
 echo "C  the window closes: a press 4 s after the first goes through"

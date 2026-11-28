@@ -401,20 +401,35 @@ case ",$ONLY," in *,pair-identity,*) run_suite pair-identity "$OUT/pair-identity
 # device carries a copy while an updated one carries a link. es_savestates.cfg
 # shipped that way for two weeks (audit #258 PL-001). Guest a is booted from
 # the image by this runner, so it is exactly the fresh device in question.
+# Each path is read as what it is -- a link and its target, a file, absent -- or as
+# a guest that did not answer, and every FAIL says what it wanted and what it found:
+# an ssh failure once printed "(not a link)" and blamed userconfig-setup (#1506).
+fresh_read() {  # path -> "link <target>", "file", "absent", or "not read (ssh exit N)"
+  local out rc
+  out=$(ssh -n -i "$KEY" -p "$PORT" $SSHO root@127.0.0.1 "p='$1'; if [ -L \"\$p\" ]; then echo \"link \$(readlink \"\$p\")\"; elif [ -e \"\$p\" ]; then echo file; else echo absent; fi" 2>/dev/null); rc=$?
+  if [ "$rc" = 0 ] && [ -n "$out" ]; then echo "$out"; else echo "not read (ssh exit $rc)"; fi
+}
 fresh_suite() {
-  local bad=0 f target
-  for f in es_features.cfg es_systems.cfg es_savestates.cfg; do
-    target=$(ssh -n -i "$KEY" -p 10022 $SSHO root@127.0.0.1 "readlink /storage/.config/emulationstation/$f" 2>/dev/null)
-    echo "guest a: emulationstation/$f -> ${target:-(not a link)}"
-    [ "$target" = "/usr/config/emulationstation/$f" ] || { echo "FAIL: /storage/.config/emulationstation/$f is not a link to /usr/config/emulationstation/$f on a fresh boot -- userconfig-setup copied it and the link was not made"; bad=1; }
+  local bad=0 f got
+  for f in emulationstation/es_features.cfg emulationstation/es_systems.cfg emulationstation/es_savestates.cfg SDL-GameControllerDB/gamecontrollerdb.txt; do
+    got=$(fresh_read "/storage/.config/$f")
+    echo "guest $GUEST: /storage/.config/$f: $got"
+    [ "$got" = "link /usr/config/$f" ] && continue
+    bad=1
+    case "$got" in
+      file) echo "FAIL: /storage/.config/$f: want a link to /usr/config/$f, found a regular file -- userconfig-setup copied it and the link was not made" ;;
+      absent) echo "FAIL: /storage/.config/$f: want a link to /usr/config/$f, found nothing there" ;;
+      link*) echo "FAIL: /storage/.config/$f: want a link to /usr/config/$f, found a link to ${got#link }" ;;
+      *) echo "FAIL: /storage/.config/$f: want a link to /usr/config/$f; the guest's answer was $got, so nothing was read" ;;
+    esac
   done
-  target=$(ssh -n -i "$KEY" -p 10022 $SSHO root@127.0.0.1 'readlink /storage/.config/SDL-GameControllerDB/gamecontrollerdb.txt' 2>/dev/null)
-  echo "guest a: SDL-GameControllerDB/gamecontrollerdb.txt -> ${target:-(not a link)}"
-  [ "$target" = "/usr/config/SDL-GameControllerDB/gamecontrollerdb.txt" ] || { echo "FAIL: the controller database is not a link on a fresh boot"; bad=1; }
-  local conf
-  conf=$(ssh -n -i "$KEY" -p 10022 $SSHO root@127.0.0.1 '[ -e /storage/.configured ] && echo yes || echo no' 2>/dev/null)
-  echo "guest a: /storage/.configured ${conf:-?}"
-  [ "$conf" = yes ] || { echo "FAIL: /storage/.configured is absent: first-boot configuration did not finish, or the guest did not answer"; bad=1; }
+  got=$(fresh_read /storage/.configured)
+  echo "guest $GUEST: /storage/.configured: $got"
+  case "$got" in
+    file|link*) ;;
+    absent) echo "FAIL: /storage/.configured: want present, found absent -- first-boot configuration did not finish"; bad=1 ;;
+    *) echo "FAIL: /storage/.configured: want present; the guest's answer was $got, so nothing was read"; bad=1 ;;
+  esac
   [ "$bad" = 0 ] || return 1
 }
 case ",$ONLY," in *,fresh,*) run_suite fresh "$OUT/fresh.log" fresh_suite ;; esac

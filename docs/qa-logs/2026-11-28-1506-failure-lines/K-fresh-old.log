@@ -1,0 +1,9 @@
+guest a: emulationstation/es_features.cfg -> (not a link)
+FAIL: /storage/.config/emulationstation/es_features.cfg is not a link to /usr/config/emulationstation/es_features.cfg on a fresh boot -- userconfig-setup copied it and the link was not made
+guest a: emulationstation/es_systems.cfg -> (not a link)
+FAIL: /storage/.config/emulationstation/es_systems.cfg is not a link to /usr/config/emulationstation/es_systems.cfg on a fresh boot -- userconfig-setup copied it and the link was not made
+guest a: emulationstation/es_savestates.cfg -> /usr/config/emulationstation/es_savestates.cfg
+guest a: SDL-GameControllerDB/gamecontrollerdb.txt -> /tmp/elsewhere
+FAIL: the controller database is not a link on a fresh boot
+guest a: /storage/.configured no
+FAIL: /storage/.configured is absent: first-boot configuration did not finish, or the guest did not answer

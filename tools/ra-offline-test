@@ -500,7 +500,7 @@ if [ "$CONTROL" = 0 ] && [ -n "$FRAMES" ]; then
   link=$(S 'cat /storage/.cache/cloud_sync/last-sync-link 2>/dev/null')
   link_ok=1
   case "$link" in [0-9]*" 0 sent"*) [ "${link%% *}" -ge "$T_UP" ] && link_ok=0 ;; esac
-  check "$link_ok" "the reconnect UI recorded this batch as sent (#465)"
+  check "$link_ok" "the reconnect UI recorded this batch as sent (#465): want last-sync-link at or after $T_UP reading '<time> 0 sent', found ${link:-no stamp} (#1506)"
 fi
 
 # --- 9 recorded, or lost -------------------------------------------------------
