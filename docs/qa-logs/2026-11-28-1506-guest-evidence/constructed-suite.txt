@@ -1,0 +1,5 @@
+# #1506 criterion 2: one walk that fails before its reboot, so the walks suite FAILs on guest a.
+# Its pre-hook writes probes, built at run time: credential-shaped values, a PASS line, a file
+# named like a key, an innocently named file holding a private-key block, and a path with spaces.
+default-pre = true
+manager-hookdir = wake | v=constructed-1506-value; printf '%s%s=%s\nPass%s=%s\nlifecycle: PASS probe line\n' ke y "$v" phrase "$v" > /tmp/qa-mask-probe.txt; printf '%s\n' "$v" > /tmp/qa-probe_key; printf -- '-----BEGIN %s %s %s-----\n%s\n' OPENSSH PRIVATE KEY "$v" > /tmp/qa-pem-probe.txt; echo spaced-path-probe > '/tmp/qa probe spaced.txt'; mkdir -p /storage/.config/emulationstation/scripts; rm -rf /storage/.config/emulationstation/scripts/system-selected; touch /storage/.config/emulationstation/scripts/system-selected

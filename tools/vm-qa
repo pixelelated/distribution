@@ -52,6 +52,10 @@
 # (default /workspace/artifacts), beside the logs and frames, and this exits
 # non-zero if any suite failed -- so a nightly can tell. Nothing here touches a
 # handheld: the guests are tools/vm-pair's, on this host (fork #120, box 1).
+#
+# A suite that drives the guest and fails leaves <suite>-guest/ beside its log
+# (#1506): the journal since it began, the unit states and the files it changed,
+# masked, with the guest's disk named. The report's row names the folder.
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 IMAGE=""; SKIP_UP=0; LINK=0; RA_OFFLINE=0; GUEST=a; WALKS=""
@@ -176,14 +180,79 @@ DISPLAY_MODE=$(ps -o args= -p "$(cat "$PIDF" 2>/dev/null)" 2>/dev/null | grep -o
 { echo "# vm-qa on $BUILD"; echo; echo "started $(date -u '+%Y-%m-%d %H:%M UTC'), guest $GUEST at :$PORT, cloud $BACKEND (port $("$ROOT/tools/cloud-test-backend" port), $("$ROOT/tools/cloud-test-backend" caps)), image ${IMAGE:-(already up)}, display: $DISPLAY_MODE${ES_PIN:+, EmulationStation for the host suites $ES_PIN at $ES_SRC}"; echo; echo "| suite | result | time | log |"; echo "| --- | --- | --- | --- |"; } > "$REPORT"
 FAILS=0
 SKIPS=0  # a suite that could not run (rc 3) is shown as such, never folded into PASS
+# A failed suite keeps the guest's side before anything else touches the guest
+# (#1506 criterion 2): run 17's lifecycle FAIL could not be told from a misfire
+# because the guest went down with the work folder and the journal unread. The
+# journal since the suite began, the unit states and the files the suite's time
+# changed under /tmp, /run and /storage/.cache go to <suite>-guest/, every text
+# line through evidence_mask; the guest's disk is named, and stays until the
+# next `tools/vm-pair up` replaces it. Host suites read no guest and keep none.
+HOST_SUITES=",lifetime,wrapper,vocabulary,french,quoting,menumap,register,frame-diff,"
+guest_suite() { case "$HOST_SUITES" in *",$1,"*) return 1 ;; esac; return 0; }
+# A value after a credential-shaped name is masked and the line is kept, since
+# a PASS/FAIL line is evidence too (engineering-practices.md, D-QA-021); proven
+# on fake values in docs/qa-logs/2026-11-28-1506-guest-evidence/.
+evidence_mask() {
+  sed -E \
+    -e 's/((token|key|secret|psk|pass(w[a-z]*|phrase))["'\'']?[[:space:]]*[=:][[:space:]]*["'\'']?)[^"'\'' ,;&]+/\1***/Ig' \
+    -e 's/((^|[^a-z])(pass|user)[[:space:]]*=[[:space:]]*)[^ ,;&]+/\1***/Ig' \
+    -e 's/([?&](y|u)=)[^&" ]+/\1***/g' \
+    -e 's/(bearer[[:space:]]+)[^ ]+/\1***/Ig'
+}
+keep_guest_evidence() {  # name, the guest's clock at the suite's start (may be empty), the suite's seconds
+  local name=$1 gt0=$2 secs=$3 dir="$OUT/$1-guest" rc
+  local disk="${VM_PAIR_DIR:-/tmp/rocknix-vm-pair}/vm-$GUEST.qcow2" mins=$(( $3 / 60 + 2 )) raw f
+  mkdir -p "$dir/files"
+  { echo "Guest $GUEST's side of the failed suite $name (#1506), taken $(date -u '+%Y-%m-%d %H:%M:%S UTC') before any other suite ran."
+    echo "Every text line passed through vm-qa's evidence_mask; binary and archive files are listed in files.txt, not copied."
+    if [ -f "$disk" ]; then echo "The guest's disk: $disk ($(stat -c '%s bytes, modified %y' "$disk")), kept until the next tools/vm-pair up replaces it."
+    else echo "The guest's disk: $disk was not found."; fi; } > "$dir/README.txt"
+  SSH true 2>/dev/null; rc=$?
+  if [ "$rc" != 0 ]; then
+    echo "The guest did not answer after the suite (ssh exit $rc, want 0): no journal, units or files were copied." >> "$dir/README.txt"
+    echo "$name: the guest did not answer, so $dir holds only its README"; return
+  fi
+  if [ -n "$gt0" ]; then
+    timeout 120 ssh -n -i "$KEY" -p "$PORT" $SSHO root@127.0.0.1 "journalctl --no-pager -o short-iso --since @$gt0" 2>&1 | tail -n 20000 | evidence_mask > "$dir/journal.txt"
+    echo "journal.txt: every boot since the guest's clock read $gt0 at the suite's start (the last 20,000 lines at most)." >> "$dir/README.txt"
+  else
+    timeout 120 ssh -n -i "$KEY" -p "$PORT" $SSHO root@127.0.0.1 "journalctl --no-pager -o short-iso -b -n 5000" 2>&1 | evidence_mask > "$dir/journal.txt"
+    echo "journal.txt: the current boot's last 5,000 lines; the guest did not answer at the suite's start, so its start time is unknown." >> "$dir/README.txt"
+  fi
+  timeout 60 ssh -n -i "$KEY" -p "$PORT" $SSHO root@127.0.0.1 "systemctl --failed --no-pager --plain --no-legend; echo ---; systemctl list-units --all --no-pager --plain --no-legend" 2>&1 | evidence_mask > "$dir/units.txt"
+  # Files the suite's time changed (find -mmin: a reboot empties /tmp of any marker).
+  timeout 60 ssh -n -i "$KEY" -p "$PORT" $SSHO root@127.0.0.1 "find /tmp /run /storage/.cache -xdev -type f -mmin -$mins 2>/dev/null | head -n 400 | while read -r f; do echo \"\$(wc -c < \"\$f\" 2>/dev/null) \$f\"; done" > "$dir/files.txt" 2>&1
+  raw=$(mktemp -d "$dir/.raw.XXXXXX")
+  # Archives and images cannot be masked, and a name that says key, secret, token or
+  # a sign-in file is never copied, only listed: the mask reads lines, not PEM blocks.
+  awk '{n=$1; f=$0; sub(/^[^ ]+ /, "", f)} n <= 1048576 && f !~ /\.(tgz|tar|gz|zip|xz|zst|qcow2|img|squashfs|pem|psk|key|tdb)$/ && f !~ /(_key|secret|token|rclone\.conf|\/id_[a-z0-9]+)$/ && f !~ /\/(iwd|connman|ssh)\// {print f}' "$dir/files.txt" | head -n 200 > "$raw/list"
+  if [ -s "$raw/list" ]; then
+    timeout 120 ssh -i "$KEY" -p "$PORT" $SSHO root@127.0.0.1 'tar -cf - -T -' < "$raw/list" 2>/dev/null | tar -xf - -C "$raw" 2>/dev/null
+  fi
+  while IFS= read -r f; do
+    [ -f "$raw$f" ] || continue
+    grep -q 'PRIVATE KEY' "$raw$f" 2>/dev/null && continue
+    if grep -Iq . "$raw$f" 2>/dev/null || [ ! -s "$raw$f" ]; then
+      mkdir -p "$dir/files$(dirname "$f")"; evidence_mask < "$raw$f" > "$dir/files$f"
+    fi
+  done < "$raw/list"
+  echo "files.txt: the files under /tmp, /run and /storage/.cache changed in the suite's last $mins minutes (bytes, path); the text ones up to 1 MiB are under files/, except archives, images, key, secret and token files and any file holding a private key, which are listed only." >> "$dir/README.txt"
+  [ "$(wc -l < "$dir/files.txt")" -ge 400 ] && echo "files.txt stopped at its 400-line cap: more files changed than it lists." >> "$dir/README.txt"
+  [ "$(wc -l < "$raw/list")" -ge 200 ] && echo "Copying stopped at 200 files: files.txt lists ones not copied." >> "$dir/README.txt"
+  rm -rf -- "${raw:?}"
+  echo "$name: the guest's journal, units and changed files are in $dir"
+}
 run_suite() {  # name, log, command...
   local name=$1 log=$2; shift 2
-  local t0=$(date +%s) rc
+  local t0=$(date +%s) rc gt0= ev=
+  guest_suite "$name" && gt0=$(SSH 'date +%s' 2>/dev/null)
   "$@" > "$log" 2>&1; rc=$?
   local dt=$(( $(date +%s) - t0 ))
   local res=PASS
-  if [ "$rc" = 3 ]; then res="SKIP"; SKIPS=$((SKIPS+1)); elif [ "$rc" != 0 ]; then res="FAIL ($rc)"; FAILS=$((FAILS+1)); fi
-  printf '| %s | %s | %ds | `%s` |\n' "$name" "$res" "$dt" "$(basename "$log")" >> "$REPORT"
+  if [ "$rc" = 3 ]; then res="SKIP"; SKIPS=$((SKIPS+1)); elif [ "$rc" != 0 ]; then res="FAIL ($rc)"; FAILS=$((FAILS+1))
+    if guest_suite "$name"; then keep_guest_evidence "$name" "$gt0" "$dt"; ev=", \`$name-guest/\`"; fi
+  fi
+  printf '| %s | %s | %ds | `%s`%s |\n' "$name" "$res" "$dt" "$(basename "$log")" "$ev" >> "$REPORT"
   echo "$name: $res in ${dt}s"
 }
 # The scripts harness carries cancel checks that send SIGINT to a run; a

@@ -1,0 +1,4 @@
+# #1506 criterion 2: one walk that fails before its reboot, so the walks suite FAILs on guest a.
+# Its pre-hook also writes a mask probe, built at run time: a credential-shaped value and a PASS line.
+default-pre = true
+manager-hookdir = wake | printf '%s%s=%s\n' ke y constructed-1506-value > /tmp/qa-mask-probe.txt; printf 'lifecycle: PASS probe line\n' >> /tmp/qa-mask-probe.txt; mkdir -p /storage/.config/emulationstation/scripts; rm -rf /storage/.config/emulationstation/scripts/system-selected; touch /storage/.config/emulationstation/scripts/system-selected
