@@ -17,7 +17,8 @@ Read the [M7 milestone](https://github.com/pixelelated/distribution/milestone/7)
   - The full scope is 15 code packets per pass, the narrow one 5. The packets are in `/workspace/tmp/rocknix-session/audit-m7/` and regenerate identically.
   - OpenRouter credit was about 1,334 at 18:00 UTC.
   - Phases 1 to 4 follow step 3's artifact, and the seat calls follow Max's size. The folder uses the underscore date on purpose: `tools/ceremony-check` counts a `yyyy-mm-dd` folder as a completed audit.
-- **Next runnable:** #1506 criterion 2 on `next`, a failed suite leaving `<suite>-guest/`, proven on the VM. No build or guest is running.
+- **#1506 criterion 2 is done** (`c9250f9bfe`, proof `docs/qa-logs/2026-11-28-1506-guest-evidence/`, finding row on #1470). **#1516 is closed** (`2b31ec37b1`): `tools/ceremony-check` no longer takes a started audit folder for a done audit.
+- **Next runnable:** #1506 criterion 3 (re-run and classify; it must move the kept disk aside first) or criterion 1 (each suite's observed-beside-expected lines; an allowlist of each suite's guest files fits there). No build or guest is running; the pair went down at 18:13:43 UTC.
 - **Codex:** the weekly allowance read 95% used at 17:41 UTC and resets 2026-12-04 07:57 UTC. Dispatch still waits for Max.
 
 **00000000000000000000000000000000000000. Newest (2026-11-28T11:00Z): SM8550 build 28 is accepted, so the round's set is complete. PC 26, H700 27 and SM8550 28 all come from `6169621a4b` with one BUILD_ID.**
