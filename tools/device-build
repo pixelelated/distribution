@@ -7,6 +7,8 @@
       [--name <run-name>] [--worktree <existing build worktree>] [--warm]
       [--move-set] [--plan-log <console.log> ...] [--owner-root <dir>]
       [--sources <cache>] [--protect <path> ...] [--dry-run]
+  tools/device-build --host <build machine> <the same options>
+  tools/device-build --host <build machine> --fetch <worktree name> [--to <dir>]
 
 One command for what November 24 took a dozen hand-typed steps and five
 launches to get right. In order, each step stopping the command when it fails:
@@ -42,11 +44,25 @@ launches to get right. In order, each step stopping the command when it fails:
      export a two-ABI device needs (#1442); prints the run directory and PIDs
 
 --dry-run checks and prints every path, mount and export, and creates nothing.
+
+--host runs the same steps on another machine, the build machine of
+D-INFRA-041/054 (#1419). Before anything is sent it checks that the machine
+answers, that its checkout at the same path is on next with no tracked
+change, and that serval's next fast-forwards it. Then it pushes next and the
+commit, fast-forwards that checkout, copies the EmulationStation tar and any
+--plan-log to the same paths, and runs this tool there with the other
+options, so step 0 reads that machine's builds and guests, not this one's. A
+dry run sends nothing and stops (exit 2) when the commit or the tar is not
+there yet. --fetch copies a finished worktree's target/ from the build
+machine to --to/<host>-<worktree>/target and checks every file's sha256
+against the build machine's own hash. Every remote step goes through one
+command, ssh unless DEVICE_BUILD_SSH names another; DEVICE_BUILD_RSYNC_EXTRA
+adds rsync options (a bandwidth limit, or a proof's constructed failure).
 Only build/m7-* worktrees are ever touched by step 5; M6's and anything else's
 are not read for removal. Exit 0 submitted (or dry run clean), 1 a step
 failed, 2 refused before anything was changed.
 """
-import argparse, datetime, glob, hashlib, json, os, re, shutil, subprocess, sys, time
+import argparse, datetime, glob, hashlib, json, os, re, shlex, shutil, socket, subprocess, sys, time
 from pathlib import Path
 
 PRIMARY = Path('/workspace/repos/rocknix')
@@ -247,6 +263,161 @@ def plan_logs(device, owner_root):
     return sorted(logs)
 
 
+# --- another build machine (#1419, D-INFRA-041/054) ---------------------------
+ARTIFACTS = Path('/workspace/artifacts/rocknix-images')
+TRANSPORT = 'ssh -o BatchMode=yes -o ConnectTimeout=10'
+
+
+def transport():
+    """The one command every remote step goes through: ssh itself, and git's and rsync's ssh.
+    DEVICE_BUILD_SSH replaces it, which is how a proof stands this machine in for another."""
+    return shlex.split(os.environ.get('DEVICE_BUILD_SSH', TRANSPORT))
+
+
+def on_host(host, command, timeout=120):
+    """Run one shell command line on the build machine; the caller judges the result."""
+    return subprocess.run(transport() + [host, command], capture_output=True, text=True,
+                          timeout=timeout, stdin=subprocess.DEVNULL)
+
+
+def reach(host):
+    """Exit 2 unless the machine answers: called before anything is sent."""
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._@-]*', host):
+        raise Stop(f'--host wants a host name, not {host!r}', 2)
+    try:
+        r = on_host(host, 'true', timeout=60)
+    except subprocess.TimeoutExpired:
+        raise Stop(f'{host} did not answer within 60 s; nothing was sent', 2)
+    if r.returncode != 0:
+        raise Stop(f'{host} cannot be reached through `{" ".join(transport())}` (exit {r.returncode}: '
+                   f'{r.stderr.strip()[-300:] or "no message"}); nothing was sent', 2)
+    say(f'{host} answers through `{" ".join(transport())}`')
+
+
+def rsync_to(host, files, dest_dir):
+    extra = shlex.split(os.environ.get('DEVICE_BUILD_RSYNC_EXTRA', ''))
+    sh(['rsync', '-a', '-e', shlex.join(transport())] + extra + [str(f) for f in files] + [f'{host}:{dest_dir}/'])
+
+
+def without_host(argv):
+    out, skip = [], False
+    for x in argv:
+        if skip:
+            skip = False
+        elif x == '--host':
+            skip = True
+        elif not x.startswith('--host='):
+            out.append(x)
+    return out
+
+
+def run_remote(a, argv):
+    """Steps 0 to 8 on the build machine, after checking it can take them (#1419)."""
+    host, dry = a.host, a.dry_run
+    tag = 'DRY RUN: ' if dry else ''
+    rel = [str(x) for x in [a.es_supplier, a.owner_root, a.sources, a.primary, a.worktree, *a.plan_log, *a.protect]
+           if x is not None and not x.is_absolute()]
+    if rel:
+        raise Stop('with --host every path must be absolute, because the build machine reads it at the same path: '
+                   + ', '.join(rel), 2)
+    reach(host)
+    P = shlex.quote(str(a.primary))
+    st = on_host(host, f'git -C {P} branch --show-current && git -C {P} rev-parse HEAD && '
+                       f'git -C {P} status --porcelain --untracked-files=no')
+    lines = st.stdout.splitlines()
+    if st.returncode != 0 or len(lines) < 2:
+        raise Stop(f'{host} has no checkout at {a.primary} (exit {st.returncode}: {st.stderr.strip()[-300:]}); nothing was sent', 2)
+    branch, there, dirty = lines[0].strip(), lines[1].strip(), lines[2:]
+    if branch != 'next' or dirty:
+        raise Stop(f'{host}:{a.primary} must be on next with no tracked change; it is on {branch or "a detached HEAD"} '
+                   f'with {len(dirty)} change(s); nothing was sent', 2)
+    full = sh(['git', '-C', str(a.primary), 'rev-parse', '--verify', a.commit + '^{commit}']).stdout.strip()
+    nxt = sh(['git', '-C', str(a.primary), 'rev-parse', 'next']).stdout.strip()
+    if sh(['git', '-C', str(a.primary), 'merge-base', '--is-ancestor', there, nxt], check=False).returncode != 0:
+        raise Stop(f'{host}:{a.primary} is at {there[:10]}, which this machine\'s next ({nxt[:10]}) does not '
+                   f'fast-forward; nothing was sent', 2)
+    say(f'{tag}{host}:{a.primary} on next at {there[:10]}; this machine\'s next is {nxt[:10]}')
+    _, tar, want, _ = recipe_route(sh(['git', '-C', str(a.primary), 'show', f'{full}:{ES_RECIPE}']).stdout)
+    local_tar = a.es_supplier / tar
+    if not local_tar.is_file():
+        raise Stop(f'the ES supplier {a.es_supplier} has no {tar} here, so there is nothing to send; nothing was sent', 2)
+    has_commit = on_host(host, f'git -C {P} cat-file -e {full}^{{commit}}').returncode == 0
+    remote_tar = on_host(host, f'sha256sum {shlex.quote(str(local_tar))} 2>/dev/null', timeout=600).stdout.split()
+    tar_there = bool(remote_tar) and remote_tar[0] == want
+    me = socket.gethostname()
+    if dry:
+        say(f'DRY RUN: would push next ({nxt[:10]}) as refs/remotes/{me}/next and {full[:10]} as '
+            f'refs/device-build/{a.set_name}, then fast-forward {host}:{a.primary}')
+        say(f'DRY RUN: the ES tar is ' + ('already there with the recipe\'s sha256' if tar_there else 'not there; would copy it'))
+        if not (has_commit and tar_there):
+            raise Stop(f'the dry run on {host} needs {full[:10]} and the ES tar there first, and a dry run sends '
+                       'nothing; a real run sends them', 2)
+    else:
+        env = dict(os.environ, GIT_SSH_COMMAND=shlex.join(transport()))
+        sh(['git', '-C', str(a.primary), 'push', '--quiet', f'{host}:{a.primary}',
+            f'+{nxt}:refs/remotes/{me}/next', f'+{full}:refs/device-build/{a.set_name}'], env=env)
+        ff = on_host(host, f'git -C {P} merge --ff-only --quiet refs/remotes/{shlex.quote(me)}/next')
+        if ff.returncode != 0:
+            raise Stop(f'{host}:{a.primary} did not fast-forward to {nxt[:10]}: {ff.stderr.strip()[-300:]}')
+        say(f'pushed next and {full[:10]}; {host}:{a.primary} is at {nxt[:10]}')
+        sends = [] if tar_there else [local_tar]
+        for log in a.plan_log:
+            sends.append(log)
+        for f in sends:
+            mk = on_host(host, f'mkdir -p {shlex.quote(str(f.parent))}')
+            if mk.returncode != 0:
+                raise Stop(f'could not make {f.parent} on {host}: {mk.stderr.strip()[-300:]}')
+            rsync_to(host, [f], f.parent)
+            say(f'copied {f} to {host}')
+        got = on_host(host, f'sha256sum {shlex.quote(str(local_tar))}', timeout=600).stdout.split()
+        if not got or got[0] != want:
+            raise Stop(f'the ES tar on {host} is {(got or ["missing"])[0][:16]}, the recipe wants {want[:16]}')
+    cmd = f'python3 -I {P}/tools/device-build ' + shlex.join(without_host(argv))
+    say(f'{tag}on {host}: {cmd}')
+    sys.stdout.flush()
+    return subprocess.run(transport() + [host, cmd], stdin=subprocess.DEVNULL).returncode
+
+
+def fetch(argv):
+    """Copy a finished worktree's target/ back and check each file against the build machine's sha256."""
+    ap = argparse.ArgumentParser(prog='device-build --fetch')
+    ap.add_argument('--host', required=True)
+    ap.add_argument('--fetch', required=True, metavar='WORKTREE')
+    ap.add_argument('--to', type=Path, default=ARTIFACTS)
+    a = ap.parse_args(argv)
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', a.fetch):
+        raise Stop('--fetch wants a worktree name under ' + str(WORKTREES), 2)
+    reach(a.host)
+    src = WORKTREES / a.fetch / 'target'
+    r = on_host(a.host, f'cd {shlex.quote(str(src))} && find . -maxdepth 1 -type f -printf "%f\\n" | sort '
+                        f'| xargs -r -d "\\n" sha256sum', timeout=1800)
+    there = {}
+    for line in r.stdout.splitlines():
+        h, _, n = line.partition('  ')
+        if re.fullmatch(r'[0-9a-f]{64}', h) and n:
+            there[n] = h
+    if r.returncode != 0 or not there:
+        raise Stop(f'{a.host}:{src} lists no files (exit {r.returncode}: {r.stderr.strip()[-300:]}); nothing was copied', 2)
+    dest = a.to / f'{a.host}-{a.fetch}' / 'target'
+    dest.mkdir(parents=True, exist_ok=True)
+    extra = shlex.split(os.environ.get('DEVICE_BUILD_RSYNC_EXTRA', ''))
+    sh(['rsync', '-a', '-e', shlex.join(transport())] + extra + [f'{a.host}:{src}/', f'{dest}/'])
+    rows, bad = {}, []
+    for n, h in sorted(there.items()):
+        f = dest / n
+        got = sha256(f) if f.is_file() else None
+        rows[n] = {'build_machine': h, 'here': got}
+        if got != h:
+            bad.append(f'{n}: want {h[:16]} (the build machine\'s), found {got[:16] if got else "no file"}')
+    (dest.parent / 'FETCH.json').write_text(json.dumps({'at': now(), 'host': a.host, 'from': str(src), 'to': str(dest),
+                                                         'files': rows, 'result': 'FAIL' if bad else 'PASS'}, indent=2) + '\n')
+    if bad:
+        raise Stop(f'{len(bad)} of {len(there)} file(s) did not arrive whole in {dest}:\n  ' + '\n  '.join(bad), 1)
+    say(f'PASS: {len(there)} file(s) from {a.host}:{src} in {dest}, each equal to the build machine\'s sha256 '
+        f'({dest.parent / "FETCH.json"})')
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--device', required=True, choices=sorted(BUDGET))
@@ -265,7 +436,10 @@ def main():
     ap.add_argument('--protect', action='append', type=Path, default=[],
                     help='a further path the retention plan protects (repeatable)')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--host', help='run the steps on this build machine over SSH (#1419); see the header')
     a = ap.parse_args()
+    if a.host:
+        return run_remote(a, sys.argv[1:])
     dry = a.dry_run
     tag = 'DRY RUN: ' if dry else ''
 
@@ -558,7 +732,7 @@ def main():
 
 if __name__ == '__main__':
     try:
-        sys.exit(main())
+        sys.exit(fetch(sys.argv[1:]) if any(x == '--fetch' or x.startswith('--fetch=') for x in sys.argv[1:]) else main())
     except Stop as e:
         print(f'device-build: {e}', file=sys.stderr)
         sys.exit(e.code)
