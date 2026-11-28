@@ -1,6 +1,6 @@
 # #1463 criterion 3: the guard
 
-Can this be done on the VM? Not a VM question. `tools/register-check` reads registers on the host. These runs were made on 2026-11-28 at about 18:50 UTC.
+Can this be done on the VM? Not a VM question. `tools/register-check` reads registers on the host. These runs were made on 2026-11-28 from 18:45:43 to 18:45:59 UTC (the output files' modification times).
 
 ## Slash shorthands (`A`, `B`)
 
