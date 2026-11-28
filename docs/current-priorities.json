@@ -82,6 +82,21 @@
       "output_milestone": "NEXT-MAJOR",
       "next": "Select the post-M7 implementation plan from M6 results; no implementation into M7",
       "exit_evidence": "Separately selected next-major-build plan and qualification"
+    },
+    "ROLLING-REFACTOR": {
+      "status": "deferred",
+      "goal": "A routine, rolling refactor and optimization practice over the codebase, using idle cycles (D-WORKFLOW-255)",
+      "owner": "An Opus 5.5 lane, once milestone 6's baseline assessment is complete",
+      "allowed_kinds": [
+        "refactor",
+        "optimization"
+      ],
+      "allowed_input_milestones": [
+        "M6"
+      ],
+      "output_milestone": "ROLLING-REFACTOR",
+      "next": "Unavailable until milestone 6's baseline assessment is complete and #1517's procedure is written; nothing starts now",
+      "exit_evidence": "Standing practice: each unit's issue, commits and VM proof (#1517)"
     }
   },
   "exclusions": [

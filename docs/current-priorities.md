@@ -24,6 +24,7 @@ This page explains its governance; do not append daily chronology to either file
 | Parallel | M6-ASSESS | M6 root | Maintain assessment coverage, findings and punchlist; do not integrate recommendations into M7. |
 | After M7 | M6-GAP | M6 root | Freeze the latest completed M7 build and its exact source, pause development, and complete the final gap-analysis review. |
 | Later | NEXT-MAJOR | Coordinator | Use the final M6 recommendations to plan and implement the subsequent major build. |
+| After the M6 baseline | ROLLING-REFACTOR | An Opus 5.5 lane | A routine, rolling refactor and optimization practice on idle cycles, once M6's baseline assessment is complete (Max, 2026-11-28; D-WORKFLOW-255, #1517). Added 2026-11-28 without changing the rows above or the queue's revision: it starts nothing now. |
 
 ## Where each kind of information belongs
 
