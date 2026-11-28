@@ -1,0 +1,12 @@
+21:40:01  DRY RUN: nothing else is running (no make docker-*, no QEMU guest, no vm-qa)
+21:40:01  DRY RUN: set host-proof-20261128 head 6169621a4b (/tmp/claude-1000/-workspace-repos-rocknix-worktrees-conflict-resolution/b19c3b8c-1c4f-4a57-8765-0b8fe1f11ae9/scratchpad/host-proof/owner/build-sets/host-proof-20261128.json)
+21:40:01  DRY RUN: worktree /workspace/repos/rocknix.worktrees/host-proof-x64-20261128 on build/host-proof-x64-20261128 at 6169621a4b (fork-worktree add-build)
+21:40:01  DRY RUN: ES supplier /workspace/repos/rocknix.worktrees/conflict-resolution/.build-runs/m7-rc-round-20261128-16-es/inputs/es/emulationstation-m7-20261128-85ff17e3b848.tar sha256 matches the recipe (ebca37904e73bf58...)
+device-build: a source this build needs cannot be fetched (tools/source-check):
+  FAIL duckstation-sa [mismatch] 404 / 404 https://github.com/stenzek/duckstation/releases/download/v0.1-10998/DuckStation-x64.AppImage
+  put a verified copy in the cache (device-builds.md, "A source that can no longer be fetched")
+
+real	0m35.373s
+user	0m0.545s
+sys	0m0.392s
+exit 2

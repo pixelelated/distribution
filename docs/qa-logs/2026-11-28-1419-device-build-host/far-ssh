@@ -1,0 +1,17 @@
+#!/bin/bash
+# Far-side stand-in for the #1419 proof: like standin-ssh, but the remote
+# command line's /workspace/repos/rocknix and /workspace/tmp/device-build-bundles
+# are mapped onto a clone under $FAR, so the "build machine" lags this one.
+FAR=/workspace/tmp/rocknix-session/host-proof/far
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -o|-p|-l|-i|-F|-J) shift 2 ;;
+    -*) shift ;;
+    *) break ;;
+  esac
+done
+shift
+cmd="$*"
+cmd=${cmd//\/workspace\/repos\/rocknix/$FAR\/repos\/rocknix}
+cmd=${cmd//\/workspace\/tmp\/device-build-bundles/$FAR\/bundles}
+exec bash -c "$cmd"

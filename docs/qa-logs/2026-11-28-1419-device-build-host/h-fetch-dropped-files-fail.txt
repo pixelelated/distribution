@@ -1,0 +1,6 @@
+$ env DEVICE_BUILD_SSH=/workspace/tmp/rocknix-session/host-proof/standin-ssh DEVICE_BUILD_RSYNC_EXTRA=--exclude=*.sha256 python3 tools/device-build --host standin --fetch m7-round-x64-20261125 --to /workspace/tmp/rocknix-session/host-proof/fetch-fail
+21:54:27  standin answers through `/workspace/tmp/rocknix-session/host-proof/standin-ssh`
+device-build: 2 of 5 file(s) did not arrive whole in /workspace/tmp/rocknix-session/host-proof/fetch-fail/standin-m7-round-x64-20261125/target:
+  pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261128T014924Z.g6169621a4b93-from-ROCKNIX.img.gz.sha256: want 8cdcc86cb23c758c (the build machine's), found no file
+  pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261128T014924Z.g6169621a4b93-from-ROCKNIX.tar.sha256: want e3a7f4d31e02e422 (the build machine's), found no file
+exit 1

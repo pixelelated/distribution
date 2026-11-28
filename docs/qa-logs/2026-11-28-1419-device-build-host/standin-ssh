@@ -1,0 +1,14 @@
+#!/bin/bash
+# Stand-in transport for the #1419 proof of tools/device-build --host: it
+# takes ssh's arguments, drops ssh's options and the host name, and runs the
+# remote command line on this machine. Set as DEVICE_BUILD_SSH, it carries
+# ssh, git's push and rsync, so this machine stands in for the build machine.
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -o|-p|-l|-i|-F|-J) shift 2 ;;
+    -*) shift ;;
+    *) break ;;
+  esac
+done
+shift   # the host name
+exec bash -c "$*"

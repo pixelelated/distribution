@@ -1,0 +1,13 @@
+$ DEVICE_BUILD_SSH=standin-ssh tools/device-build --device GENERIC_X64 --commit 6169621a4b --set host-proof-20261128 (scratch set file at 6169621a4b^) --host standin (no --dry-run)
+21:47:33  standin answers through `/workspace/tmp/rocknix-session/host-proof/standin-ssh`
+21:47:33  standin:/workspace/repos/rocknix on next at 40580897a4; this machine's next is 40580897a4
+device-build: git -C /workspace/repos/rocknix push exited 1:
+awk: cmd. line:1: (FILENAME=- FNR=66) fatal: print to "standard output" failed: Disk quota exceeded
+awk: cmd. line:15: (FILENAME=- FNR=74) fatal: print to "standard output" failed: Disk quota exceeded
+✗ pre-push: refusing to push 40580897a47881fb56d44ae2024a53178f54860e: could not diff 40580897a47881fb56d44ae2024a53178f54860e to scan it.
+awk: cmd. line:1: (FILENAME=- FNR=62) fatal: print to "standard output" failed: Disk quota exceeded
+awk: cmd. line:15: (FILENAME=- FNR=57) fatal: print to "standard output" failed: Disk quota exceeded
+✗ pre-push: refusing to push 6169621a4b93630c20dc6cd642b7983a2f3a2c44: could not diff 6169621a4b93630c20dc6cd642b7983a2f3a2c44 to scan it.
+error: failed to push some refs to 'standin:/workspace/repos/rocknix'
+
+exit 1

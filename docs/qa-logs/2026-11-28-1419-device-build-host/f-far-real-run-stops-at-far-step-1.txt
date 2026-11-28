@@ -1,0 +1,11 @@
+$ DEVICE_BUILD_SSH=far-ssh tools/device-build --device GENERIC_X64 --commit 6169621a4b --set host-proof-20261128 (scratch set file at 6169621a4b^) --primary /workspace/repos/rocknix --host far (no --dry-run); the far clone is at 16b05719e0 and lacks 6169621a4b
+21:53:59  far answers through `/workspace/tmp/rocknix-session/host-proof/far-ssh`
+21:53:59  far:/workspace/repos/rocknix on next at 16b05719e0; this machine's next is c87ffe919a
+21:54:01  sent refs/heads/next, refs/device-build/host-proof-20261128 as a bundle of what far lacked (^16b05719e0)
+21:54:01  far:/workspace/repos/rocknix is at next (c87ffe919a) and has 6169621a4b
+21:54:01  copied /workspace/repos/rocknix.worktrees/conflict-resolution/.build-runs/m7-rc-round-20261128-16-es/inputs/es/emulationstation-m7-20261128-85ff17e3b848.tar to far
+21:54:01  copied /workspace/repos/rocknix.worktrees/conflict-resolution/.build-runs/m7-round-x64-26-owner/submit-01/console.log to far
+21:54:01  on far: python3 -I /workspace/repos/rocknix/tools/device-build --device GENERIC_X64 --commit 6169621a4b --set host-proof-20261128 --name host-proof-x64-20261128 --es-supplier /workspace/repos/rocknix.worktrees/conflict-resolution/.build-runs/m7-rc-round-20261128-16-es/inputs/es --owner-root /tmp/claude-1000/-workspace-repos-rocknix-worktrees-conflict-resolution/b19c3b8c-1c4f-4a57-8765-0b8fe1f11ae9/scratchpad/host-proof/owner --plan-log /workspace/repos/rocknix.worktrees/conflict-resolution/.build-runs/m7-round-x64-26-owner/submit-01/console.log --sources /tmp/claude-1000/-workspace-repos-rocknix-worktrees-conflict-resolution/b19c3b8c-1c4f-4a57-8765-0b8fe1f11ae9/scratchpad/host-proof/sources-x64 --primary /workspace/repos/rocknix
+21:54:02  nothing else is running (no make docker-*, no QEMU guest, no vm-qa)
+device-build: set host-proof-20261128 is at 75e31d7ee6, not 6169621a4b. Moving it means rebuilding what was built at the old head: nothing yet. Pass --move-set to move it.
+exit 2

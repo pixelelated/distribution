@@ -1,0 +1,4 @@
+$ env DEVICE_BUILD_SSH=/workspace/tmp/rocknix-session/host-proof/standin-ssh python3 tools/device-build --host standin --fetch m7-round-x64-20261125 --to /workspace/tmp/rocknix-session/host-proof/fetch-pass
+21:54:19  standin answers through `/workspace/tmp/rocknix-session/host-proof/standin-ssh`
+21:54:27  PASS: 5 file(s) from standin:/workspace/repos/rocknix.worktrees/m7-round-x64-20261125/target in /workspace/tmp/rocknix-session/host-proof/fetch-pass/standin-m7-round-x64-20261125/target, each equal to the build machine's sha256 (/workspace/tmp/rocknix-session/host-proof/fetch-pass/standin-m7-round-x64-20261125/FETCH.json)
+exit 0
