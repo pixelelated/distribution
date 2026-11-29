@@ -441,13 +441,13 @@ The order inside a group matters where an item says so (G-02: the match's safegu
 - **Evidence:** 02-forward-audit.md § Verification (the row for the source finding).
 - **Acceptance:** Probe the remote's own route. A test or VM run that fails against the round's code and passes with the fix.
 
-## PL-036: A replaced save is kept for one cycle only, in the cloud and on the device
+## PL-036: A replaced save is kept for one cycle only, in the cloud and in local storage
 
 - **Severity:** Medium
 - **Category:** Code Quality
 - **Source Finding:** F-D5a-06, F-D7a-09 (claude)
 - **Owner area:** cloud saves
-- **What:** A replaced save is kept for one cycle only, in the cloud and on the device.
+- **What:** A replaced save is kept for one cycle only, in the cloud and in local storage.
 - **Where:** `projects/ROCKNIX/packages/network/rclone/sources/cloud_backup:1564-1577,1866-1893`; `cloud_restore:1607-1621,1872-1882`
 - **Why:** Verified at Phase 4.5 or 4.6; real, and narrower or more recoverable than High.
 - **Evidence:** 02-forward-audit.md § Verification (the row for the source finding).
