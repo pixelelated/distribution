@@ -1,0 +1,8 @@
+PL-016 scripts on build 29 (BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983); edited b1d2ae472e35d6f3 cloud_backup.new 03690fd19efa21b6 cloud_restore.new 491851b8ed47f236 cloud_saves_root.new 
+control (image's): before accept rc 1; accept rc 0, marker absent; backup after accept rc 0; the cloud-only save: present
+    OUT: Game saves: COMPLETED
+    LOG: [INFO] [cloud_backup] About to execute: rclone copy --progress --log-file /var/log/cloud_sync.log --filter-from /storage/.config/cloud_sync-rules.txt --log-level INFO --stats 1s --exclude=bios/** --update --exclude=backup/** --backup-dir=qa-dav:/pixelelated/Saves-replaced/2026_11_29-091607 /storage/roms/ qa-dav:/pixelelated/Saves/
+fix: pending rc 0; before accept rc 1; count 0; accept rc 0, marker present; first-run rc 0
+     backup after accept rc 0, marker after absent; the cloud-only save: present; first-run after rc 1; pending after rc 1
+    OUT: Game saves: COMPLETED
+    LOG: [INFO] [cloud_backup] About to execute: rclone copy --progress --log-file /var/log/cloud_sync.log --filter-from /storage/.config/cloud_sync-rules.txt --log-level INFO --stats 1s --exclude=bios/** --update --exclude=backup/** --backup-dir=qa-dav:/pixelelated/Saves-replaced/2026_11_29-091625 /storage/roms/ qa-dav:/pixelelated/Saves/

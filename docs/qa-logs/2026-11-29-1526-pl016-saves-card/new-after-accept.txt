@@ -1,0 +1,5 @@
+OUT: Game saves: COMPLETED
+BACKUP_RC=0
+LOG: [INFO] [cloud_backup] first run on an accepted saves card: BACKUPMETHOD=sync overridden to copy
+LOG: [INFO] [cloud_backup] About to execute: rclone copy --progress --log-file /var/log/cloud_sync.log --filter-from /storage/.config/cloud_sync-rules.txt --log-level INFO --stats 1s --exclude=bios/** --update --exclude=backup/** --backup-dir=qa-dav:/pixelelated/Saves-replaced/2026_11_29-091811 /storage/roms/ qa-dav:/pixelelated/Saves/
+MARKER=absent

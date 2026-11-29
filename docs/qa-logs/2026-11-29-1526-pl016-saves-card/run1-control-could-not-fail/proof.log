@@ -1,0 +1,72 @@
+running: webdav /home/max/.cache/rocknix-cloud-qa/data port 9010 (10 files)
+up: a (pid 3565134, ssh :10022, serial /tmp/rocknix-qemu-serial.sock, mac 52:54:00:52:4E:58)
+ready: a on ab3dc40407 over ssh :10022 (answered after 0s)
+=== 14:15:49 BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983
+OK=qa-dav
+CREATE_RC=0
+CREATE_SECTION=present
+>>> pid 2029
+OK /pixelelated/Saves
+>>> rc 0
+SEED_SECONDS=1
+CONF: BACKUPMETHOD="sync"
+=== 14:15:52 control: the image's cloud_saves_root and cloud_backup
+SCRIPT=old cloud_saves_root d0b0c5b850a7b512
+SCRIPT=old cloud_backup 9f43ace5fa17d57d
+FAKECARD=uuid:00000000-pl016-not-this-card
+OUT: [31mYour saves are on a different card than the last time they were synced.
+OUT: Game saves: COULDN'T FINISH
+OUT: [31mCouldn't finish: your saves are on a different card. Try again.[0m
+BACKUP_RC=1
+MARKER=absent
+SR: Saves folder accepted: uuid:f92a89eb-8b5e-4ff2-b3d8-927f08509c92
+SR_RC=0
+MARKER=absent
+OUT: Game saves: COMPLETED
+BACKUP_RC=0
+LOG: [INFO] [cloud_backup] About to execute: rclone copy --progress --log-file /var/log/cloud_sync.log --filter-from /storage/.config/cloud_sync-rules.txt --log-level INFO --stats 1s --exclude=bios/** --update --exclude=backup/** --backup-dir=qa-dav:/pixelelated/Saves-replaced/2026_11_29-091607 /storage/roms/ qa-dav:/pixelelated/Saves/
+MARKER=absent
+=== 14:16:08 control: the cloud-only save after the backup: present
+=== 14:16:08 fix: the edited scripts
+SCRIPT=new cloud_saves_root 491851b8ed47f236
+SCRIPT=new cloud_backup b1d2ae472e35d6f3
+SCRIPT=new cloud_restore 03690fd19efa21b6
+FAKECARD=uuid:00000000-pl016-not-this-card
+SR: 
+SR_RC=0
+MARKER=absent
+OUT: [31mYour saves are on a different card than the last time they were synced.
+OUT: Game saves: COULDN'T FINISH
+OUT: [31mCouldn't finish: your saves are on a different card. Try again.[0m
+BACKUP_RC=1
+MARKER=absent
+SR: 0
+SR_RC=0
+MARKER=absent
+SR: Saves folder accepted: uuid:f92a89eb-8b5e-4ff2-b3d8-927f08509c92
+SR_RC=0
+MARKER=present
+SR: 
+SR_RC=0
+MARKER=present
+OUT: Game saves: COMPLETED
+BACKUP_RC=0
+LOG: [INFO] [cloud_backup] About to execute: rclone copy --progress --log-file /var/log/cloud_sync.log --filter-from /storage/.config/cloud_sync-rules.txt --log-level INFO --stats 1s --exclude=bios/** --update --exclude=backup/** --backup-dir=qa-dav:/pixelelated/Saves-replaced/2026_11_29-091625 /storage/roms/ qa-dav:/pixelelated/Saves/
+MARKER=absent
+=== 14:16:26 fix: the cloud-only save after the backup: present
+SR: 
+SR_RC=1
+MARKER=absent
+SR: 
+SR_RC=1
+MARKER=absent
+down: owned QEMU exited (pid 3565134)
+PL-016 scripts on build 29 (BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983); edited b1d2ae472e35d6f3 cloud_backup.new 03690fd19efa21b6 cloud_restore.new 491851b8ed47f236 cloud_saves_root.new 
+control (image's): before accept rc 1; accept rc 0, marker absent; backup after accept rc 0; the cloud-only save: present
+    OUT: Game saves: COMPLETED
+    LOG: [INFO] [cloud_backup] About to execute: rclone copy --progress --log-file /var/log/cloud_sync.log --filter-from /storage/.config/cloud_sync-rules.txt --log-level INFO --stats 1s --exclude=bios/** --update --exclude=backup/** --backup-dir=qa-dav:/pixelelated/Saves-replaced/2026_11_29-091607 /storage/roms/ qa-dav:/pixelelated/Saves/
+fix: pending rc 0; before accept rc 1; count 0; accept rc 0, marker present; first-run rc 0
+     backup after accept rc 0, marker after absent; the cloud-only save: present; first-run after rc 1; pending after rc 1
+    OUT: Game saves: COMPLETED
+    LOG: [INFO] [cloud_backup] About to execute: rclone copy --progress --log-file /var/log/cloud_sync.log --filter-from /storage/.config/cloud_sync-rules.txt --log-level INFO --stats 1s --exclude=bios/** --update --exclude=backup/** --backup-dir=qa-dav:/pixelelated/Saves-replaced/2026_11_29-091625 /storage/roms/ qa-dav:/pixelelated/Saves/
+=== 14:16:27 done
