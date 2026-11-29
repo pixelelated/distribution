@@ -20,7 +20,7 @@ Medium and Low items are indexed below with the seats' own severities and are **
 
 ## Findings index (the seats' own severities; unverified until § Verification)
 
-Generated 2026-11-29 08:55 UTC from all 66 seat outputs (`/workspace/tmp/rocknix-session/audit-m7-collect.py --table`). GPT: 207 findings (15 Critical, 51 High, 130 Medium, 11 Low). Fable: 1,054 (1 Critical, 36 High, 444 Medium, 573 Low). 1,261 in all. Fable's ids carry the sub-packet letter (`F-D5a-01`); GPT's do not (`F-D5-01`).
+Generated 2026-11-29 08:55 UTC from all 66 seat outputs (`/workspace/tmp/rocknix-session/audit-m7-collect.py --table`). GPT: 207 findings (15 Critical, 51 High, 130 Medium, 11 Low). Fable: 1,054 (1 Critical, 36 High, 444 Medium, 573 Low). 1,261 in all. Fable's ids carry the sub-packet letter (`F-D5a-01`); GPT's do not (`F-D5-01`). The exception is dist-01, which Fable read whole: its ids are `F-D1-NN`, the same shape as GPT's, and the seat column tells them apart (both seats have an `F-D1-10`, for example).
 
 | packet | seat | id | sev | category | title |
 |---|---|---|---|---|---|
@@ -1487,3 +1487,257 @@ Spot-checked: `ThreadedHasher.cpp` (threads started in the constructor `:125`; `
 | F-E5b-01 (claude) the fork's wordmark replaces the splash in every ROCKNIX build | High | disagree as a product defect | Low (upstream fit) | `Splash.h:10-12` under `#if defined(ROCKNIX)`, set by the distribution's recipe; the decided identity in the fork's image (D-WORKFLOW-145). A fork-only define if ever submitted. |
 
 Agent's further lead: a failed `stopTopUp()` (`FileData.cpp:1009`, result ignored) still costs the full 20 s wait before refusal: Low.
+
+## Phase 4.6 follow-through: the refutations' source questions, the Medium extension and the VM runs
+
+The refutation calls (`04-analysis.md` § Second opinion) raised questions the packet could not settle. Each was answered from the source or on the VM, below. The method finding G-14 extended the read to every Medium row in Data loss and Security (batches K and L) and to the pairs both seats filed (batch M). The VM runs used build 29, one guest at a time, with each proof's script, log and frames under `/workspace/tmp/rocknix-session/vm-owed/` (session scratch, not committed; the verdicts are quoted here).
+
+### New from the VM-script agent's reading, confirmed by the orchestrator (09:49 UTC)
+
+| ID | Seat sev | Verdict | Our sev | Evidence |
+|---|---|---|---|---|
+| **N-3 (new): the CREATE IT offer always fails** | -- | **confirmed by reading; VM run queued** | **High** | ES `CloudOffer.cpp:37` runs `timeout 90 /usr/bin/cloud_setup --seed-folders saves`, one argument; `cloud_setup:779` requires three (`[ "$#" -eq 3 ] && seed_categories "$2"`) and otherwise prints the argument refusal and exits 2, and then needs a 64-hex config id (`:786-790`). So the offer shown after a restore that finds no saves folder always ends COULDN'T CREATE IT. CHECK YOUR CONNECTION..., a wrong reason, every time. The other two callers (`GuiMenu.cpp:7420`, `GuiCloudTransfer.cpp:222`) pass the csv and the id. The three-argument contract came in with `0282367b4a`; the ES caller was not updated (memory: grep callers by the name you changed). Fix: pass the selection and the validation context's config id, as GuiMenu does; a test that runs every ES call of cloud_setup against its argument check. |
+
+### Batch K (extension after the refutation's G-14): Fable's 18 Medium Data-loss rows and GPT's 5 Medium Security rows -- graded by a read-only agent; decisive lines re-read by the orchestrator (09:52 UTC)
+
+Spot-checked: `cloud_backup:1866-1872` (one replaced folder per run, every folder but the newest removed after a completed full run, D-CLOUD-078 (3)); `cloud_restore:1872-1882` (the code's own note: a save written under a wrong clock and never uploaded can be replaced, the copy kept one cycle, #317); `packages/web/webkitgtk/package.mk:94` (`-DENABLE_BUBBLEWRAP_SANDBOX=OFF`); `autostart/001-setup:26-34` (`chksysconfig verify`, then `sort_settings`, then `backup`, at every boot).
+
+| ID | Seat sev | Verdict | Our sev | Evidence |
+|---|---|---|---|---|
+| F-D5a-06 (claude) a replaced cloud save is kept for one cycle only | Medium | confirmed | Medium | `--backup-dir=<saves>-replaced/<stamp>` on every run, `--recent` included; `prune_replaced_remote` (`cloud_backup:1564-1577`) keeps only the newest after each completed full run (`:1944`). Deliberate (D-CLOUD-078 (3)), and it conflicts with `rclone-cloud-sync.md`'s "never auto-delete the conflict loser": nothing checks for a conflict, and D-CLOUD-103's wizard is not in this candidate. A missed hand-off between two devices keeps the other device's save about one cycle. **Saves at risk on a default path.** Fix: keep replaced folders by age or count until #22/#317. |
+| F-D7a-09 (claude) a local save replaced at startup is kept one cycle | Medium | confirmed | Medium | The code states the gap (`cloud_restore:1872-1882`); `prune_replaced_local` (`:1607-1621`) removes every other folder after a completed restore that replaced something (`:1914-1915`); nothing shows `/storage/.cache/cloud_sync/replaced` to the player. Trigger: no RTC, played offline, a size-only remote. **Saves at risk.** No register row accepts the loss (D-CLOUD-153/154 name #317). Fix: keep N folders, or by age. |
+| F-D6a-04 (claude) match deletes the six media folders ROM transfers never upload | Medium | confirmed (= F-D6-03) | as F-D6-03 (batch H decides) | Same defect as F-D6-03. Its narrowing applies to both: the default ES scraper writes only images/videos/manuals, so the six folders come from an external scraper layout. See batch H for F-D6-03's grade. |
+| F-D1-10 (gpt), with claude F-D1-10 and F-D3a-10: WebKit's sandbox compiled out; the renderer runs as root | Medium | confirmed | Medium | `webkitgtk/package.mk:94`; the package is fork-introduced; `cloud_oauth:1066-1072` starts the window with no uid drop, namespace or seccomp. Exposure is limited to an open sign-in: provider pages over TLS and the subresources they load. No register row accepts it. Fix: ship bubblewrap with its D-Bus proxy, or run the window as an unprivileged user; or record the trade-off. |
+| F-D4a-05, F-D5b-03, F-D5b-06, F-D7c-03, F-D8a-04, F-E2a-09, F-E3a-01, F-E4c-03, F-E4c-05, F-E5c-08, F-E6a-02, F-E6a-09 (claude); F-D3-03, F-D3-04, F-E3-05, F-E6-02 (gpt) | Medium | agree, narrowed / confirmed, re-graded | Low | Real mechanisms with contrived or unreachable triggers. **The boot repairs a cut `system.cfg` before ES reads it** (`sort_settings` through `settings_base`, which refills from the whole `.backup`), which removes most cut-file scenarios. The seal stage has no reader, so seal loss costs provenance only. The sign-in window's non-gesture navigations skip the host check by design. Debug key logging needs a variable nothing sets. The unmasked root password on SECURITY is upstream's and deliberate (#116), with no recorded style exception. The angle-bracket placeholder only exempts values no logged builder produces. Each carries its one-line fix in the agent's row, kept in the session notes. |
+| F-D8a-08, F-E2a-10, F-E3a-06 (claude) | Medium | disagree | -- | F-D8a-08: `sort_settings` merges before `backup` records, so the truncated file is never recorded. F-E2a-10: the only invalid-slot state is `_empty` (slot -99), and its constructor makes it inert. F-E3a-06: nothing clears `/storage/roms/backup` at boot, in the candidate or upstream. |
+
+Agent's further leads, Low: the shell's `settings_base` drops an unterminated last line at every boot before ES's mtime rule (G-E1-04) can keep it, so pick one rule; the netplay client password is appended unquoted (`FileData.cpp:727`, upstream's, outside the lanes, D-UI-079); `cloud-signin-window` allows every host when run with no allowed-host argument (the product always passes one); the image verifier's `PNG_FLOOR` is stricter than the download check.
+
+**F-D8a-02, answered from the boot order:** `chksysconfig verify` runs before `sort_settings` (`001-setup:26-29`), so a comment or indented line added mid-session makes shutdown's backup refuse, and the next boot's verify restores the earlier record before anything strips the line. The session's settings are lost. Medium holds (Fable B asked).
+
+### Batches G, I, J (the refutations' source questions) -- graded by read-only agents; decisive lines re-read by the orchestrator (12:34 UTC)
+
+Spot-checked: `input_sense` (upstream/next :219-227 escalates with `kill -9` after 5 s; the round's :216-225 ends at `killall`); `ThreadedScraper.cpp:242-251` (`delete this` after the mutex is released) against `:325-338` (`stop()` copies `mInstance`, then writes `thread->mExitCode`); `duckstation-sa/config/` (no RK3566) with `package.mk:32` and `config/path:4` (`set -e`); `dolphin-save-paths:159-177` (every GC region's card checked whatever the system); `Install Steam.sh:633-639`; `runemu.sh:58-76` (authorize, then the lock and `transition.json`; no `observe()`); the applied proxy's `lifecycle_systemd.py:510-512`.
+
+| ID | Seat sev / refutation | Verdict | Our sev | Evidence |
+|---|---|---|---|---|
+| G-01 (Fable A) a drifted gate refuses launches too | High if so | disagree, with the artifact | -- | Launch admission checks `authorize`, a shared flock on `admission.lock` and an absent `transition.json` (`runemu.sh:60-75`); it never calls `observe()`, and a HARDCORE change creates neither the lock nor the file. The drift refuses the toggle and every sign-in, not launches. **Widened instead:** a sign-in alone (offline achievements never enabled) records `preference`, so sign in, change HARDCORE, and both the next sign-in and the toggle are refused until reboot (batch G, `lifecycle_observe.py:247-258`). N-1's VM run tests it. |
+| F-D8-08, F-D8b-01 a launch refused after its ticket is claimed | Medium; GPT High; Fable B High if launches refuse on drift | confirmed | Medium | Holds for a refusal during a live transition: the enable's starting barrier, the disable's stopping, **a browser-pause with the proxy on for the whole sign-in window**, or a `transition.json` left by a failure. Not on drift (G-01). The last window is wider than "a launch during a toggle": a launch while a sign-in window is open with offline achievements on. Fix: authorize after the lifecycle checks, and a terminal cancel for a claimed, unlaunched ticket. |
+| F-D3-02 a failed owner start blocks until reboot | Medium; Fable A: re-read on the applied tree | confirmed on the final tree | Medium | `lifecycle_owner.py:362-377` publishes then starts; a failed start returns 2 and leaves SUBMITTED, which `observe()` never makes terminal (`lifecycle_observe.py:234`); patches 027 and 039 act only inside a started owner. A second route: ES kills `ctl toggle` at 8 s, and the steps before the start can approach that. GPT's caution stands: a timed-out start is not proof the owner never runs. |
+| F-D3c-02 offline on with hardcore on | Low; Fable A conditional | agree, narrowed | Low | Reachable, the launcher goes direct (hardcore wins); the refusal lives in `/run` and does not survive reboot. |
+| **N-4 (new, from batch G): turning offline achievements off undoes a later HARDCORE MODE ON** | -- | confirmed by reading | Medium | `commit_disabled` (`lifecycle_systemd.py:510-512`) sets hardcore to `was` (the value before offline went on). ES lets the player turn HARDCORE on while offline is on (the row is gated only while unresolved, F-E4a-07) and the launcher honours it, so the later disable silently turns it off again. D-RA-002 covers only offline ON forcing hardcore off. Fix: on disable, keep a hardcore value the player changed since the enable. |
+| F-E1c-01 the play-through flag leaks | Medium; both seats High | confirmed, re-graded | High | Never cleared on `:904-908`, `:1105`, `:1113` or a declined `checkLaunchOptions` warning (a menu path). With it leaked, the gate at `:1190` is skipped while any card sync runs, including the startup sync's receiving `cloud_restore`, and nothing after it checks `ThreadedCloudSync`. So a game can start while a restore replaces its save (the code's own comment `:1131-1135` names the hazard). Trigger: a BIOS or format warning answered NO once, then a launch during the startup sync. |
+| F-E1c-02 one helper call decides an UNKNOWN retirement | Medium; Fable B High | agree, narrowed | Medium | Unmeasured rate. A read-only re-observation exists (`group_observation`, `game_retirement:360-388`) but no exposed verb returns it. Whether a read counts as D-WORKFLOW-243's excluded retry is a register decision. Measure the helper at exit on the VM before choosing. |
+| F-E4-02 the offline page's promise is lost on BACK | Medium; both seats High | confirmed, re-graded | High | "Checking..." lasts up to about 20 s after the toggle (`OfflineToggleObservation.h:266-272`), long enough to back out of; the promised INDEX NEW GAMES AT STARTUP is then never set, silently. |
+| F-E4-01 the scraper's cancel can write freed memory | Low; GPT: reopen | confirmed, re-graded | Medium | `stop()` copies `mInstance` and later writes `thread->mExitCode`; `run()` deletes itself after releasing the mutex `stop()` waits on, so a YES landing in that window writes freed memory. Upstream's shape, widened by the fork's mutex. Same fix as F-E2b-01: own the worker's lifetime. |
+| G-12, F-D8-15 (gpt), F-D8c-04 (claude) the exit hotkey lost its SIGKILL | Medium (both seats) | confirmed, re-graded | **High** | Upstream added `( sleep 5; kill -9 ${NAMED} ${GAME} ) &` and a fallback for unnamed games (`0bf9356953`, 2026-10-05); the fork's `execute_kill` ends at `killall` (`input_sense:224`), and merge `f207c4ccd3` kept the fork's side. A hung emulator can no longer be left with the hotkey; the player holds power (G-12's trigger for every "needs power loss" row). D-LAUNCH-003 accepts only the 3 s repeat drop. A merge regression; fix: take upstream's escalation back. |
+| F-D8-06 an upstream ROCKNIX_BACKUP.zip uploads | Medium; GPT Critical; Fable B High | confirmed, re-graded | High | Upstream's own `cloud_backup` already uploads every `*.zip` in `/storage/roms/backup` unsanitized on every game exit (`--include=*.zip`, upstream `:485`; the default is on). The fork narrows that, but uploads the legacy zip at every settings backup whenever a dated archive also sits at the root (after a cloud restore, or a killed run). The legacy zip holds `system.cfg`, `es_*.cfg`, RetroArch and Bluetooth keys, unstripped. **04's "nothing sends a credential off the device by default" is withdrawn for adopters.** Fix: quarantine or sanitize every upload candidate the fork did not write. |
+| F-D7-03, F-D7c-01 redaction tails | Medium; Fable B: High if the bundle takes system.cfg | confirmed, narrowed | Medium | The bundle (`rocknix-evidence`) takes no `system.cfg` and no Wi-Fi profile (sizes only, `:28,200-201`). The real exposures: `exec.log`'s `cheevos_password = "..."` when the password holds a `"`, and `gopher64`'s `--ra-password` with a space (upstream's script). nmcli's `password X` shape has no rule at all, but no producer logs it. |
+| F-D8a-07 the es_settings strip is three fixed names; F-E4a-11 new stored credentials | High (claude) | agree, narrowed / disagree | Low / -- | The strip covers every secret-named key the fork has today (ScreenScraperPass, ScreenScraperDevPass, IGDBSecret; `backuptool:1219`), and `global.retroachievements.key` is stripped by `:1202`. A fourth key would leak, which is fragility, not a leak. |
+| G-10, F-D1-10 (both), F-D3-03, F-D3a-02, F-D3a-06 the sign-in window: no sandbox, runs as root, gesture-only host check | Medium (both seats) | confirmed | Medium | `-DENABLE_BUBBLEWRAP_SANDBOX=OFF`; the unit has no `User=` and the launcher execs as root; non-gesture navigation skips `host_permitted` (`cloud-signin-window.c:1393`). No register row accepts any of it. Fix: run the window unprivileged and filter non-gesture main-frame navigation, or record the trade-off. |
+| F-E4b-02 media downloads without peer verification | Medium; GPT Critical | agree, narrowed | Medium | ES appends no credentials to media URLs; it takes them from the API's XML (`ScreenScraper.cpp:722-928`). Whether ScreenScraper echoes credentials there is not decidable from the source; the fork masks the download URL before logging it, which suggests it may. Needs an active man-in-the-middle. |
+| F-E6-01, F-E6a-01, F-E5a-05 the masker | Medium (gpt); Fable B | agree, re-graded | Low | The unmatched-quote copy is real (`StringUtil.cpp:575-580,631,701`), but no logged producer was found, and a Wi-Fi name with an apostrophe is masked correctly (`shellQuote` balances it). Test gap: add the apostrophe case. |
+| F-D6d-05 ten wrong PIN requests lock the phone page | Medium (claude) | confirmed | Medium | Any LAN host's ten bad paths give 403 for the rest of the serve (`cloud_oauth:3111-3146,2974-2981`), and the pages carry no icon link, so a browser's `/favicon.ico` may count as a strike against the player's own phone. Whether phones send it is one VM read. |
+| F-D6c-18 the PIN and done pages are English only | Medium (claude) | confirmed | Medium | Only `REMOTE_PAGE` is translated (`cloud_oauth:111-155`); D-UI-051 asks for French with every fork string. |
+| F-D4d-01 refresh counted done | Medium; Fable A Low | confirmed, re-graded | Low | No caller in the image: no unit, timer, script or ES call reaches `ctl refresh` (batch J; build 29's SYSTEM read). |
+| F-D2b-02 DuckStation's RK3566 link | High | confirmed | High (upstream fit) | No `config/RK3566`; `cp -a ${PKG_DIR}/config/${DEVICE}/*` under `set -e` stops every RK3566 build (loud, not silent). The other three deletions against the merge base are deliberate. |
+| F-D2b-01 the Dolphin refusal | High | confirmed, narrowed in reach | High (upstream fit) | Upstream's launcher links StateSaves, the regions and the shared dir before every launch, so the exposure is a raw card that is still a real file in the config folder; the refusal covers Wii launches too (`plan()` checks every GC card whatever the system). F-D2b-03 (a leftover stage after SIGKILL during the short copy) holds, Medium; F-D2b-06 does not reach a shipped mount, Low. |
+| F-D9-01, F-D9a-03 a committed FEX journal that fails re-validation refuses for good | Critical narrowed to Low; GPT and Fable B: Medium | confirmed, re-graded | Medium | `recover()` re-validates a committed journal and raises (`Install Steam.sh:635-638`), on every run (`:737,746-748`); an interrupted `clean()` then a packaged FEX config change (an OS update) reaches it, as does power loss before the unsynced files land. No in-product reset. |
+| F-D9-02 FEX preparation invalidates the Steam-root plan | Medium; GPT High; Fable B: depends on a fresh image | confirmed by reading; one VM read owed | Medium, **High if a fresh device lacks `/storage/.local/share`** | Batch J found no tmpfiles rule or first-boot script that creates `/storage/.local/share`. If a fresh device lacks it, every first Steam install fails once, after the FEX download. |
+| F-D9a-01, F-D9a-04 FEX's 900 s clock, no progress | Medium | confirmed | Medium | No RootFS size or digest recorded; the fetcher's output is piped, capped at 64 KiB and deleted; the player sees one static line. The clock is new against upstream. |
+| G-13 relaxing the Steam client pin | Medium (Fable A) | disagree, with the artifact | -- | The client archive is checked against the manifest's sha256 (`:2246-2250,2464-2465`) over https-only curl; relaxing the member-set check keeps that digest. The runtime and Proton downloads have no digest (F-D9b-10, Medium); busybox wget verifies certificates with `openssl` present. |
+| F-D1-02 the bootloader install reports success | Medium; Fable A Low | agree, re-graded | Low | No automated path publishes a GENERIC_X64 image; `fork-publish-release` requires a recorded qualification. |
+| F-D1-01 (gpt), F-D1-03 and F-D1-01 (claude) build identity | Medium | confirmed (gpt), narrowed (claude) | Medium / Low | Builds 29 and 672 were clean (`BUILD_DIRTY="no"`, `identity.json`). The publisher refuses `dirty != "no"`, but a failed `git status` reads clean, so the gpt row stands. The `.gitignore` pattern `seats/*.diff` misses `seats/full/*.diff`; only the local exclude covers it (Low; fix the pattern). |
+
+### Batches H and L -- graded by read-only agents; decisive lines re-read by the orchestrator (12:35 UTC)
+
+Spot-checked for L: `distributions/ROCKNIX/options:87` (`SFTP_SERVER="yes"`), `packages/network/avahi/package.mk:74-84` (the ssh and sftp-ssh service files are removed only when `SFTP_SERVER` is not yes; `u=root`, `path=/storage` added), and both trees' avahi unit (`ConditionPathExists=/storage/.cache/services/avahi.conf`, the same upstream and here). H's code lines are those batch D, the extension and the first pass already re-read in `cloud_content_restore` and `cloud_backup`.
+
+| ID | Seat sev / refutation | Verdict | Our sev | Evidence |
+|---|---|---|---|---|
+| G-03 (Fable A), with F-D6-01 / F-D6a-01: reserved and non-system folders in MATCH | High (all) | confirmed, widened | High | The local enumerators skip only `savefiles|savestates|screenshots|backup` (`cloud_content_restore:39,1165`). The image creates `themes`, `bezels`, `music` and `bios`, and ES installs themes and bezels there. SELECT ALL ticks every row the scan lists, unsupported ones included, and `--set-systems` stores them. The backup's `--selected` drops them (`list_local_dirs`), so the cloud never gets `ROMs/themes`. MATCH reads the stored selection unfiltered and plans `themes|remove`; on YES it runs `rclone delete /storage/roms/themes` with only the save and metadata excludes. **No unusual cloud layout is needed:** SELECT ALL, then MATCH, removes the player's installed themes and bezels, outside `images/**`. A `bios` selection made on the BIOS-only page meets the same rule 3 gap (F-D6a-02) and can remove `/storage/roms/bios`. Fix: MATCH accepts only names the device's system list knows, and handles `bios` as its own tier. |
+| F-D6-01 backup direction (Fable A) | -- | disagree, with the artifact | -- | `cloud_content_backup --selected` intersects with `list_local_dirs` (ES-declared systems plus `bios`), so `backup`, `savefiles` and themes never upload; the pre-restore copies cannot reach the cloud by any route. |
+| F-D6-03 / F-D6a-04 match removes the six media folders | High | agree, narrowed | Medium | Nothing in the image writes `screenshots`, `fanart`, `boxart`, `wheel`, `mix` or `maps` (ES's scraper writes `images/`, `videos/`, `manuals/`, `magazines/`), and the remove branch applies `METADATA_EXCLUDES`, so images, videos and gamelist.xml are kept. Only an external scraper's layout is exposed. Low aside: `MEDIA_DIRS` lacks `magazines`. |
+| G-04, F-D5-04, F-D7-04 the good copy's put-back | Medium / Low; Fable A: advisory when `.bak` is gone? | disagree on G-04 point 1; one grade for both copies | Low | With `.bak` absent or invalid the else branch exits (`clean_exit 1`) before `source`, in both scripts. The fail-open needs a valid `.bak` and a failing `cp`/`mv` (a full or read-only card). |
+| F-D5-03, F-D7-02 the validator's arithmetic bypass | Medium; GPT Low; Fable B: Medium only if a restore can land the file | agree, re-graded | Low | A restore lands `cloud_sync.conf` only from an archive made under a custom `LOCATIONS` covering `/storage/.config`, or a hand-made one; neither default list carries it. Fix still: an allowlist of the documented keys plus integer checks where values reach arithmetic (G-04 point 3). |
+| F-D7-07 a slashless one-component saves folder on a bucket remote | Medium; GPT and Fable B: High | confirmed, re-graded | **High** | The interface accepts it: `syncpath_problem` (`cloud_setup:403-520`) has no one-level refusal, though `rclone-cloud-sync.md:256` says it does (spec drift). The startup restore reports "Nothing to restore yet." and returns 0. The startup send runs anyway (`main.cpp:752-772`), and every exit backup forces copy with no `--update` on S3 and no conflict check. So a save made from stale local state replaces the cloud's differing copy, and `--backup-dir` goes to `<bucket>-replaced`, a separate bucket whose creation is unverified. **Saves at risk.** An upgraded upstream device (`/GAMES`) is not on this path. |
+| F-D5-09 / F-E3-09 / F-E3b-13 the settings phase | Medium | confirmed | Medium | A refused `backuptool` stops the upload through `&&` (`GuiMenu.cpp:5298`) and the page reads COULDN'T FINISH - SOMETHING WENT WRONG: backuptool's reason is lost (F-E3-09, Medium, player text), not COMPLETED. F-D5-09's COMPLETED case (only rotated archives) stands as graded. |
+| F-D7b-11 setters allow a nested saves and settings folder | Medium (claude) | confirmed (code) | Medium | `cloud_setup:654-678` checks strings only; no nesting comparison anywhere, though a comment cites one. |
+| F-D2d-02 avahi publishes root SSH and SFTP | Medium (claude) | confirmed in the files; one VM read owed | Medium | `SFTP_SERVER="yes"` keeps `ssh.service` and `sftp-ssh.service` with `u=root`, `path=/storage`, even with `ssh.enabled=0`. The daemon runs only when `/storage/.cache/services/avahi.conf` exists, as upstream; whether a fresh fork device has it (D-NET-003, D-NET-006) is one read on a fresh guest. |
+| F-E4b-02 / F-E5b-06 media downloads without peer verification | Medium; batch L: High if the URLs carry credentials | agree, conditional | Medium (High if confirmed) | D-NET-017 decided the waiver. The media URLs come verbatim from ScreenScraper's XML, and its documented API echoes the developer pair and the user's `ssid`/`sspassword` in them (the orchestrator's knowledge of the API, not verified offline; the fork masks this URL in its own log, `Scraper.cpp:532`). If so, an attacker on hostile Wi-Fi reads the player's ScreenScraper password during a scrape. A question for D-NET-017's owner: verify ScreenScraper's media hosts, or strip the credentials. |
+| Batch L's other 32 rows | Medium | narrowed or disagreed | Low or -- | Root-only, host-only or unreachable from the shipped callers: F-D1-04, F-D3a-02, F-D3a-03, F-D4a-08, F-D4b-08, F-D4d-10, F-D5a-02, F-D5a-05, F-D5c-02, F-D5c-08, F-D6b-10, F-D6d-03, F-D7a-03, F-D7a-08, F-D8a-06, F-D8a-09, F-D8b-09, F-D9b-10, F-D9c-04, F-E1b-07, F-E4c-01, F-E5a-01, F-E5a-05, F-E5a-10, F-E6a-01, F-E6a-10, F-E7a-01 (Low). F-D8c-06 (decided, D-WORKFLOW-166), F-D8c-07 (`wifi.key` stripped from backups, upstream's model), F-E4a-11, F-E5a-08 (every `setrootpass` call quotes; the test comment is stale) do not hold. F-D1-10 and F-D3a-10 are one item (G-10, above). |
+
+### The owed VM runs on build 29 (12:37 UTC; logs under /workspace/tmp/rocknix-session/vm-owed/)
+
+| ID | Before | VM result | Our sev | Evidence |
+|---|---|---|---|---|
+| N-3 the CREATE IT offer | High by reading | **holds** | High | `timeout 90 /usr/bin/cloud_setup --seed-folders saves` exits 2 with "Choose which cloud folders to create." (the argument-count refusal); the control with three arguments and a malformed id refuses on the id instead. |
+| F-D6a-03 the match count, and `--max-delete` | Medium by reading | **(a) holds; (b) does not** | Medium | The image's rclone 1.76.0 prints `Total objects: 1.234k (1234)`; the preview plans 999 for 999 files, **1 for 1,000 and 1 for 1,234**, so the dialog reads REMOVE 1 FILE(S). The 1,234 apply ended by itself (rc 7, 0 s, 1,233 files left): no hang at the cap. The player then reads YOUR CLOUD WOULDN'T TAKE THE FILES for a cap the script set. G-02's fix order stands: the rule-3 and selection fixes land with or before the count fix. |
+| G-05 what the keyboard crash leaves | lead | **the lifecycle copes** | -- | Started through `cloud_oauth` with offline achievements on: ENTER killed the window (4,758 Return events, as F-D3-01). The operation reached RESTORED, terminal; the proxy was active and listening again; a second sign-in was admitted and its window opened. Leftover `rclone authorize` and `serve` processes until ES's close and cancel, then gone. |
+| F-D7-06 S3/MinIO CREATE FOLDERS at the default path | High by reading | **does not hold (cases A and B); case C running** | -- (pending C) | With no `pixelelated` bucket, CREATE CLOUD FOLDERS ended rc 0 and wrote `.layout`; again with the bucket present, rc 0; WebDAV the same. `rclone cat` of the missing marker before CREATE returned **exit 3**, not exit 0 with nothing, so the premise taken from `rclone-cloud-sync.md:770-772` does not hold for the image's rclone against this MinIO (rule drift). Case C (a bucket present with no marker) runs next. |
+| N-1 sign-in after a HARDCORE change | High by reading | attempt 1 a harness failure; attempt 2 running | -- | Attempt 1: the two control sign-ins were admitted; the guest helper ran under `set -u`, and the image's `get_setting` reads `${3}` unguarded (`001-functions:131`), so every read and write of the setting died and read empty. No shipped script combines `set -u` with `get_setting`. |
+
+### The owed VM runs, continued (12:44 UTC)
+
+| ID | Before | VM result | Our sev | Evidence |
+|---|---|---|---|---|
+| **N-1** sign-in after a HARDCORE change (and F-D3c-01, the toggle, by the same test) | High by reading | **holds** | High | Attempt 2, helper fixed: S1 and S2 admitted; after HARDCORE 0 -> 1 (ES's own row) S3 **refused**; set back to 0, S4 admitted; 0 -> 1 again, S5 refused. Launches L1-L4 all admitted in both orders, so launches are not wedged (G-01 disagreed, now on the VM too). |
+| **N-5 (new, VM-observed): after a reboot, with HARDCORE on, a sign-in is refused** | -- | **observed; cause under diagnosis** | High (provisional) | N-1's S6: after the reboot `/run` was clean (no owner, no operation, no transition, recovery none), and the sign-in was still refused in 0.5 s with HARDCORE=1 and offline achievements never on. S7, admitted with HARDCORE=1, came after the toggle had run on and off. The code read so far (`submit()`, `coherent_skip`) does not explain it. A diagnosis run varying one thing at a time across reboots, with the lifecycle's records and the journal kept, is running. If it holds, a player with HARDCORE MODE on who has never used offline achievements cannot sign in to a cloud provider on the device. |
+| F-D7-06 S3/MinIO CREATE FOLDERS at the default path | High by reading | **does not hold (all three cases)** | -- | Case C, a bucket present with no marker: `rclone cat` exit 3 with nothing; CREATE FOLDERS rc 0, the marker written. With cases A and B, every S3 shape succeeds. Disagree with the artifact; `rclone-cloud-sync.md:770-772` (MinIO's cat of a missing key exits 0 empty) is stale for the image's rclone 1.76.0 and goes on the rule-drift list. |
+| F-D9-02 FEX preparation invalidates the Steam-root plan | Medium; High if a fresh device lacks the folder | **fresh-guest read: the folder is absent** | **High** | A fresh build-29 guest has `/storage/.local` and no `/storage/.local/share`, so the first Steam install's FEX preparation creates it and the link step refuses the changed plan, after the download. A re-run passes. The read is on GENERIC_X64; the storage setup is shared, and the FEX path runs on the ARM devices. |
+| F-D2d-02 avahi publishes root SSH and SFTP | Medium | **holds** | Medium | A fresh guest has `/storage/.cache/services/avahi.conf` (made at first boot), avahi active, and `/etc/avahi/services/{ssh,sftp-ssh}.service` installed. The QA guest's SSH was on for the harness, so the SSH-off advertisement is read from the files, not watched on the wire. |
+
+### Batch M (extension after G-14): pairs both seats filed at Medium or below -- graded by a read-only agent; decisive lines re-read by the orchestrator (12:46 UTC)
+
+Matched by file and function in each finding's Where field, ranked by shared rare identifiers within a packet family, plus a cross-packet keyword pass, every candidate read in full on both sides. **66 pairs**, plus the wall-clock group (2 pairs, 6 single-seat rows). Excluded: pairs where one seat filed High or Critical (already graded), pairs both seats filed Low, and same-place-different-defect pairs (listed in the agent's report). Spot-checked: `cloud_sync_helper:567-578` (the copy-default marker is touched only when the helper rewrites `sync`), `cloud_sync_cleanup_duplicates.sh:3` (keeps the first occurrence, where `source` uses the last), `GuiMenu.cpp:4733-4746` (CONTINUE exists whatever is ticked).
+
+**Kept at Medium (26 pairs + 3 wall-clock rows); none rises above Medium:**
+
+| Pair | Finding | Fix |
+|---|---|---|
+| gpt F-D1-04 + claude F-D1-02 | `BUILDER_VERSION` records the mirror digest even when `DOCKER_IMAGE` is overridden: wrong provenance | derive it from the image that runs |
+| gpt F-D1-10 + claude F-D1-10 | (G-10, above) | |
+| gpt F-D2-03 + claude F-D2a-01 | mangohud fetches imgui with `curl` at configure time, no hash, past the no-download guard | a cached imgui source with `PKG_SHA256` |
+| gpt F-D3-08 + claude F-D3b-04 | proxy patch 022 extracts a ZIP entry to RAM-backed `/tmp` with no size bound (a recorded trade, #629) | a size cap or a `/storage` scratch dir |
+| gpt F-D4-05 + claude F-D4a-07 | patch 033's `revoke_close` does not retry a `show()` timeout and raises when the helper already exited | retry; treat an exited helper as stopped |
+| gpt F-D5-12 + claude F-D5a-15 | the duplicate cleanup keeps the first assignment, `source` used the last; an appended override is silently lost on an automatic run | keep the last occurrence |
+| gpt F-D5-13 + claude F-D5b-08 | a conf with `SAVES_REMOTE="/"` can neither load nor be rewritten by the profile store; the folder page is stuck | validate only new paths |
+| gpt F-D5-14 + claude F-D5a-12 | no default route means "no network", so a LAN-only NAS remote is never tried | probe the remote's own route |
+| gpt F-D6-11 + claude F-D6a-19 | the content transfer tees the whole `--progress` stream to tmpfs: tens of MB over a long transfer | a rolling trace |
+| gpt F-D6-14 + claude F-D6a-08 | the scan reports cloud BIOS files the restore never brings (save and conflict excludes) | filter the BIOS lines alike |
+| gpt F-D7-16 + claude F-D7b-04 | a fresh install has no copy-default marker, so the owner's first deliberate `sync` is reverted once (the log line promises the opposite) | set the marker when the conf already says copy |
+| gpt F-D8-15 + claude F-D8c-04 | (G-12, re-graded High above) | |
+| gpt F-D9-03 + claude F-D9b-04 | a lone `state.tmp` makes the runtime recovery's `rmdir` fail on every later run | mirror the FEX branch |
+| gpt F-D9-06 + claude F-D9c-02 | `build_distro` prunes `target/` before `scripts/image` checks identity reuse: the guard cannot fire | check before pruning |
+| gpt F-E1-03 + claude F-E1b-01 | a tier change keeps the last system's label, so a settings failure is blamed on a system | clear `mUnitLabel` on Tier |
+| gpt F-E2-08 + claude F-E2b-04 | the folder rescan compares only the start folder's mtime; a ROM added in a subfolder is missed | a recursive fingerprint |
+| gpt F-E2-09 + claude F-E2b-06 | the hash library fetch freezes the interface for up to about 40 s at the link's return (#300) | fetch on a worker |
+| gpt F-E2-13 + claude F-E2b-07 | a network saved under another profile name ("Home 1") fails to join by SSID | return the profile's name |
+| gpt F-E3-06 + claude F-E3b-05 / F-E3c-06 | two unbounded Python reads on every return to the cloud page (1-2 s on an A53) | a worker and a cache |
+| gpt F-E3-09 + claude F-E3b-13 | (backuptool's reason lost, above) | |
+| gpt F-E3-10 + claude F-E3b-09 | CONTINUE with nothing ticked stores an empty selection and the backup reads COMPLETED; the remembered selection is wiped | build CONTINUE only when something is ticked |
+| gpt F-E3-13 + claude F-E3a-03 | maintenance failures show the raw `>>> why` or a tool's last line, unlocalized | localize, fall back to the fail text |
+| gpt F-E5-05 + claude F-E5a-03 | the "every protocol shape" test table is a hand copy and cannot fail on a new emitter | generate it from the scripts |
+| gpt F-E7-04 + claude F-E7a-03 | the gated-row test's `exists` double ignores the cache flag, so the documented trap cannot fail it | model the cache |
+| gpt F-E7-05 + claude F-E7a-02 | the capture-gate test never asserts the deferred launch happens | assert it |
+| gpt F-E7-06 + claude F-E7a-04 | the lifetime test copies the `std::function` before calling it, hiding the "captures die with the page" crash | call in place under ASan |
+| gpt F-D4-10 + claude F-D4c-17 (wall clock) | the top-up's 900 s budget runs on `date +%s`; a forward step at the link's return zeroes it | `/proc/uptime` |
+| claude F-D5a-14 (wall clock) | `cloud_backup`'s deadline and stall guard on `date +%s`: a forward step kills a healthy transfer, a backward step lets an exit sync overrun | `/proc/uptime` |
+| claude F-D7a-04 (wall clock) | the same in `cloud_restore`, at the startup sync, right as NTP comes up | `/proc/uptime` |
+
+**Re-graded to Low (40 pairs, 5 wall-clock rows):** build-host, test-harness, VM-only, broken-image or hostile-input triggers. The agent's table, kept in the session notes, gives each one's line and fix. Notable: `wait_lock` writes the parent's pid from a subshell (no caller takes it so); the writers' traps replace the caller's (fancontrol only); the French for RESET BATTERY FUEL GAUGE is missing (RK817 devices, D-UI-051); the root password shown in clear on two pages (upstream's own page does the same).
+
+### Seat-and-number index of every Critical and High item (Phase 4.5 and 4.6)
+
+One line per item a seat filed at Critical or High, with its final grade; the evidence is in the tables above. A Phase 4.6 grade overrides the Phase 4.5 one where both exist.
+
+- **F-D1-01** (gpt, dist-01): filed High; confirmed, re-graded; final Medium
+- **F-D1-02** (gpt, dist-01): filed High; agree, re-graded; final Low
+- **F-D2-01** (gpt, dist-02): filed Critical; agree, narrowed; final Low
+- **F-D2-02** (gpt, dist-02): filed High; confirmed, pre-existing upstream; final Low
+- **F-D3-01** (gpt, dist-03): filed Critical; confirmed (VM); final Critical
+- **F-D3-02** (gpt, dist-03): filed High; confirmed on the final tree; final Medium
+- **F-D4-01** (gpt, dist-04): filed High; agree, narrowed; final Low
+- **F-D4-02** (gpt, dist-04): filed High; confirmed, re-graded; final Medium
+- **F-D4-03** (gpt, dist-04): filed High; confirmed shape, re-graded; final Low
+- **F-D4-04** (gpt, dist-04): filed High; confirmed shape, re-graded; final Low
+- **F-D5-01** (gpt, dist-05): filed Critical; confirmed shape, re-graded; final Low
+- **F-D5-02** (gpt, dist-05): filed Critical; agree, narrowed; final Low
+- **F-D5-03** (gpt, dist-05): filed High; agree, re-graded; final Low
+- **F-D5-04** (gpt, dist-05): filed High; disagree on G-04 point 1; one grade for both copies; final Low
+- **F-D5-05** (gpt, dist-05): filed High; agree, narrowed; final Low
+- **F-D5-06** (gpt, dist-05): filed High; agree, narrowed; final Low
+- **F-D5-07** (gpt, dist-05): filed High; confirmed, re-graded; final Medium
+- **F-D5-08** (gpt, dist-05): filed High; agree, narrowed; final Low
+- **F-D5-09** (gpt, dist-05): filed High; confirmed; final Medium
+- **F-D5-10** (gpt, dist-05): filed High; confirmed, re-graded; final Medium
+- **F-D6-01** (gpt, dist-06): filed Critical; disagree, with the artifact; final --
+- **F-D6-02** (gpt, dist-06): filed Critical; confirmed, re-graded; final Medium
+- **F-D6-03** (gpt, dist-06): filed Critical; agree, narrowed; final Medium
+- **F-D6-04** (gpt, dist-06): filed High; agree, narrowed; final Low
+- **F-D6-05** (gpt, dist-06): filed High; confirmed, re-graded; final High
+- **F-D6-06** (gpt, dist-06): filed High; confirmed, re-graded; final Medium
+- **F-D6-07** (gpt, dist-06): filed High; agree, narrowed; final Low
+- **F-D6-08** (gpt, dist-06): filed High; confirmed, re-graded; final High
+- **F-D6-09** (gpt, dist-06): filed High; confirmed, re-graded; final Medium
+- **F-D7-01** (gpt, dist-07): filed Critical; agree, narrowed; final Low
+- **F-D7-02** (gpt, dist-07): filed High; agree, re-graded; final Low
+- **F-D7-03** (gpt, dist-07): filed High; confirmed, narrowed; final Medium
+- **F-D7-04** (gpt, dist-07): filed High; disagree on G-04 point 1; one grade for both copies; final Low
+- **F-D7-05** (gpt, dist-07): filed High; agree, narrowed; final Low
+- **F-D7-06** (gpt, dist-07): filed High; does not hold (all three cases); final refuted (VM)
+- **F-D7-07** (gpt, dist-07): filed High; confirmed, re-graded; final High
+- **F-D7-08** (gpt, dist-07): filed High; agree, narrowed; final Low
+- **F-D7-09** (gpt, dist-07): filed High; agree, narrowed; final Low
+- **F-D7-10** (gpt, dist-07): filed High; confirmed, re-graded; final Low
+- **F-D7-11** (gpt, dist-07): filed High; confirmed, re-graded; final Low
+- **F-D7-12** (gpt, dist-07): filed High; agree, narrowed; final Low
+- **F-D7-13** (gpt, dist-07): filed High; agree, narrowed; final Low
+- **F-D8-01** (gpt, dist-08): filed Critical; agree, narrowed; final Low
+- **F-D8-02** (gpt, dist-08): filed Critical; agree, narrowed; final Low
+- **F-D8-03** (gpt, dist-08): filed Critical; confirmed, re-graded; final Medium
+- **F-D8-04** (gpt, dist-08): filed Critical; confirmed, re-graded; final Medium
+- **F-D8-05** (gpt, dist-08): filed Critical; agree, narrowed; final Low
+- **F-D8-06** (gpt, dist-08): filed Critical; confirmed, re-graded; final High
+- **F-D8-07** (gpt, dist-08): filed High; agree, narrowed; final Low
+- **F-D8-08** (gpt, dist-08): filed High; confirmed; final Medium
+- **F-D8-09** (gpt, dist-08): filed High; confirmed, re-graded; final Low
+- **F-D8-10** (gpt, dist-08): filed High; confirmed, re-graded; final Medium
+- **F-D8-11** (gpt, dist-08): filed High; agree, narrowed; final Low
+- **F-D8-12** (gpt, dist-08): filed High; agree, narrowed; final Low
+- **F-D8-13** (gpt, dist-08): filed High; agree, narrowed; final Low
+- **F-D9-01** (gpt, dist-09): filed Critical; confirmed, re-graded; final Medium
+- **F-D9-02** (gpt, dist-09): filed High; fresh-guest read: the folder is absent; final High
+- **F-E1-01** (gpt, es-01): filed High; agree, narrowed; final Low
+- **F-E2-01** (gpt, es-02): filed High; agree, narrowed; final Low
+- **F-E2-02** (gpt, es-02): filed High; disagree; final Low
+- **F-E4-01** (gpt, es-04): filed High; confirmed, re-graded; final Medium
+- **F-E4-02** (gpt, es-04): filed High; confirmed, re-graded; final High
+- **F-E5-01** (gpt, es-05): filed High; agree, narrowed; final Low
+- **F-E6-01** (gpt, es-06): filed High; agree, re-graded; final Low
+- **F-E7-01** (gpt, es-07): filed High; agree, narrowed; final Low
+- **F-E7-02** (gpt, es-07): filed High; agree, narrowed; final Low
+- **F-D2b-01** (claude, dist-02-b): filed High; confirmed, narrowed in reach; final High
+- **F-D2b-02** (claude, dist-02-b): filed High; confirmed; final High
+- **F-D2c-01** (claude, dist-02-c): filed High; disagree (crash), test gap only; final Low
+- **F-D3a-01** (claude, dist-03-a): filed Critical; confirmed (VM; = F-D3-01); final Critical
+- **F-D3c-01** (claude, dist-03-c): filed High; holds; final High
+- **F-D3c-02** (claude, dist-03-c): filed High; agree, narrowed; final Low
+- **F-D3d-01** (claude, dist-03-d): filed High; disagree (the cited path is fixed by patch 029); narrow remainder; final Low
+- **F-D4d-01** (claude, dist-04-d): filed High; confirmed, re-graded; final Low
+- **F-D5a-01** (claude, dist-05-a): filed High; agree, narrowed (= F-D5-08); final Low
+- **F-D5b-01** (claude, dist-05-b): filed High; agree, narrowed; final Medium
+- **F-D6a-01** (claude, dist-06-a): filed High; confirmed, widened; final High
+- **F-D6a-02** (claude, dist-06-a): filed High; confirmed, re-graded; final High
+- **F-D6a-03** (claude, dist-06-a): filed High; (a) holds; (b) does not; final Medium
+- **F-D6c-01** (claude, dist-06-c): filed High; confirmed (= F-D6-05 + F-D6-08); final High
+- **F-D6c-02** (claude, dist-06-c): filed High; confirmed, re-graded; final High
+- **F-D6d-01** (claude, dist-06-d): filed High; confirmed, re-graded; final High
+- **F-D7a-01** (claude, dist-07-a): filed High; agree, narrowed (= F-D5-08); final Low
+- **F-D7a-02** (claude, dist-07-a): filed High; confirmed, re-graded; final High
+- **F-D7b-01** (claude, dist-07-b): filed High; agree, narrowed; final Low
+- **F-D7c-01** (claude, dist-07-c): filed High; confirmed, narrowed; final Medium
+- **F-D8a-01** (claude, dist-08-a): filed High; confirmed (= F-D8-04); final Medium
+- **F-D8a-02** (claude, dist-08-a): filed High; agree, narrowed; final Medium
+- **F-D8b-01** (claude, dist-08-b): filed High; confirmed; final Medium
+- **F-D8c-01** (claude, dist-08-c): filed High; agree, narrowed (= F-D8-07); final Low
+- **F-D8c-02** (claude, dist-08-c): filed High; agree, narrowed; final Medium
+- **F-D8c-03** (claude, dist-08-c): filed High; agree, narrowed; final Medium
+- **F-D9a-01** (claude, dist-09-a): filed High; confirmed; final Medium
+- **F-D9b-01** (claude, dist-09-b): filed High; confirmed, re-graded; final Medium
+- **F-D9b-02** (claude, dist-09-b): filed High; confirmed; final High
+- **F-D9c-01** (claude, dist-09-c): filed High; disagree; final --
+- **F-E1c-01** (claude, es-01-c): filed High; confirmed, re-graded; final High
+- **F-E1c-02** (claude, es-01-c): filed High; agree, narrowed; final Medium
+- **F-E2b-01** (claude, es-02-b): filed High; confirmed, re-graded; final High
+- **F-E2b-02** (claude, es-02-b): filed High; agree, narrowed (= F-E2-01); final Low
+- **F-E4b-01** (claude, es-04-b): filed High; disagree as a product defect; final Low
+- **F-E4b-02** (claude, es-04-b): filed High; agree, conditional; final Medium
+- **F-E5b-01** (claude, es-05-b): filed High; disagree as a product defect; final Low
+
+### N-5 settled as a watch item (12:58 UTC)
+
+| ID | Before | VM result | Class | Evidence |
+|---|---|---|---|---|
+| N-5 a sign-in refused after a reboot with HARDCORE on | High (provisional) | **not reproduced** | keep an eye on (bugs-are-agent-first.md) | The diagnosis run (`vm-owed/n-5-signin-hardcore-at-boot/`) admitted all six sign-ins: HARDCORE on at boot as the boot's first operation (D2, D4, D6), off (D3), and after a toggle (D5; its disable ended busy, so offline stayed on). The exact replay of the N-1 run with the lifecycle's records around each refusal (`vm-owed/n-1b-replay-with-records/`) reproduced S3 and S5 refused, S4 admitted, launches admitted, and **S6 admitted**, at the same time after boot (about 20 s). One refusal in eight post-reboot sign-ins, nothing on record to explain it. What would make it a bug: the lifecycle's records and journal at a refusal, which the harness now captures (`flags()` in both scripts). |
+

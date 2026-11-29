@@ -164,3 +164,23 @@
   - The merged tool (`006d2f1965`) passes 52 checks.
   - `rc-preflight --only upgrade-start` reads PASS for all three test devices.
   - **#1455 closed as completed.**
+
+### [Phase 4.6-5] 12:58 — The second opinion graded; the punch list written
+
+- **The refutation pass, graded** (`04-analysis.md` § Second opinion).
+  - The seats' challenges were answered from the source by four read-only agents (batches G to J).
+  - Fable's method finding G-14 widened the read to the 59 Medium rows in Data loss and Security and to the 68 pairs both seats filed (batches K, L, M).
+  - Eight VM runs on build 29. Two harness failures were rerun and kept as records: a leftover QA folder, and a `set -u` helper against the image's `get_setting`.
+- **What moved.**
+  - Twelve findings rose to High.
+  - Down: F-D6-03 to Medium, and seven Mediums to Low.
+  - Refuted on the VM: F-D7-06 (S3/MinIO, three shapes), G-01, G-05, and the hang at the match's delete cap.
+  - Proved on the VM: N-1 and N-3, and F-D6a-03's count.
+  - New: N-3 (High), N-4 (Medium).
+  - N-5, one sign-in refused after a reboot, did not reproduce in a six-step diagnosis or an exact replay: a watch item.
+- **04's two reassurances withdrawn.**
+  - Saves: a replaced save is kept one cycle; the bucket saves folder; the launch gate's leak.
+  - Credentials: an adopter's unstripped archive uploads.
+- **`05-punch-list.md`: 74 items** (1 Critical, 18 High with one conditional, 52 Medium, 3 Low sweeps), Markdown and YAML index generated from one list (`/workspace/tmp/rocknix-session/audit-m7-punch.py`).
+- **`tools/lint-audit-artifacts --phase pre-issue`:** every check passes but the review plan's shape, which the release rule sets and the lint cannot describe: #1525.
+- **Committed here:** 02 (Phase 4.6 follow-through and a seat-and-number index), 03 (§ 3.8), 04 (summary, risks, coverage, § Second opinion, recommendations, self-check), 05, and the three refutation outputs with their receipts. The blind seat outputs stay uncommitted (they quote unpublished code; publication is Max's).

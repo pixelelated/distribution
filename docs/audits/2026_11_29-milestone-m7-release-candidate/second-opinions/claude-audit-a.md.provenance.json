@@ -1,0 +1,148 @@
+{
+  "artifact_path": "docs/audits/2026_11_29-milestone-m7-release-candidate/second-opinions/claude-audit-a.md",
+  "output_file_sha256": "7f1a56467532bd5fcf7c1cab63ef759263f0e4d3f28fd277854d1e9eaf3d57d8",
+  "source_file_paths": [
+    "/workspace/repos/rocknix/docs/audits/2026_11_29-milestone-m7-release-candidate/02-forward-audit.md",
+    "/workspace/repos/rocknix/docs/audits/2026_11_29-milestone-m7-release-candidate/03-retrospective.md",
+    "/workspace/repos/rocknix/docs/audits/2026_11_29-milestone-m7-release-candidate/04-analysis.md"
+  ],
+  "source_file_hashes": [
+    "438aa5dd2d1483fd305b6cf791ae1548714e086c191f217a5904c6938ffb9809",
+    "6528df18573fdbe68fe951e6a57077dfaf5cbf6cf45eca4b6bc5b596d39764f0",
+    "483a241b327aaad99e883f47e05ba86e0009f884107daeb493d82637e7f2f1c1"
+  ],
+  "source_file_commits": [
+    null,
+    null,
+    null
+  ],
+  "read_timestamps": [
+    "2026-11-29T09:10:57Z",
+    "2026-11-29T09:10:57Z",
+    "2026-11-29T09:10:57Z"
+  ],
+  "facilitator_version": "council-facilitator@1.15.0",
+  "prev_verdict_sha256": null,
+  "member": "claude",
+  "declared_model": "anthropic/claude-fable-5.2 (OpenRouter, effort=xhigh)",
+  "substrate": "openrouter",
+  "transport": "buffered",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "request": {
+    "started_at": "2026-11-29T09:11:34.582Z",
+    "system_prompt_sha256": null,
+    "user_prompt_sha256": "83388022dcb9f102394c099184d2a2ff5221c1b71311ba9883f2e65ae291e082"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-29T09:11:34.582Z",
+      "duration_ms": 1300388,
+      "max_tokens": 128000,
+      "transport": "buffered",
+      "http_status": 200,
+      "outcome": "success",
+      "outcome_reason": null,
+      "model_field": "anthropic/claude-fable-5.2",
+      "finish_reason": "stop",
+      "content_length": 29582,
+      "tokens": {
+        "prompt": 102956,
+        "completion": 127471,
+        "total": 230427,
+        "reasoning": 116116
+      },
+      "model_identity_source": "provider_response",
+      "served_provider": "Anthropic",
+      "served_provider_observations": [
+        "Anthropic"
+      ],
+      "content_sha256": "7f1a56467532bd5fcf7c1cab63ef759263f0e4d3f28fd277854d1e9eaf3d57d8",
+      "usage": {
+        "prompt_tokens": 102956,
+        "completion_tokens": 127471,
+        "total_tokens": 230427,
+        "cost": 0,
+        "is_byok": true,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 5.922488,
+          "upstream_inference_prompt_cost": 0.823648,
+          "upstream_inference_completions_cost": 5.09884
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 116116,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "response_headers": {
+        "content-type": "application/json"
+      },
+      "response_body_sha256": "a3464124c9488abefccec3812c8e57978cf97e9b31c750aa677d363ae8e1c808"
+    }
+  ],
+  "final": {
+    "outcome": "success",
+    "assurance_tier": "local_capture_provider_attested",
+    "total_duration_ms": 1300394,
+    "retries_used": 0,
+    "file_artifact_sha256": "7f1a56467532bd5fcf7c1cab63ef759263f0e4d3f28fd277854d1e9eaf3d57d8",
+    "usage": {
+      "prompt_tokens": 102956,
+      "completion_tokens": 127471,
+      "total_tokens": 230427,
+      "cost": 0,
+      "is_byok": true,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 5.922488,
+        "upstream_inference_prompt_cost": 0.823648,
+        "upstream_inference_completions_cost": 5.09884
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 116116,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "tokens": {
+      "prompt": 102956,
+      "completion": 127471,
+      "total": 230427,
+      "reasoning": 116116
+    },
+    "verification": {
+      "result": "PASS",
+      "match_kind": "semantic",
+      "declared": "anthropic/claude-fable-5.2 (OpenRouter, effort=xhigh)",
+      "observed": "anthropic/claude-fable-5.2",
+      "model_identity_source": "provider_response"
+    },
+    "effort_verification": {
+      "result": "PASS",
+      "declared": "xhigh",
+      "evidence": "reasoning_tokens",
+      "observed_reasoning_tokens": 116116
+    },
+    "provider_verification": {
+      "result": "NOT_PINNED",
+      "declared": null,
+      "evidence": "response_provider_field",
+      "observed": "Anthropic",
+      "observed_providers": [
+        "Anthropic"
+      ]
+    }
+  }
+}

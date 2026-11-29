@@ -26,14 +26,15 @@ What follows is only what survived the orchestrator's reading in `02-forward-aud
   - a failed BIOS listing reads as "no BIOS" (F-D6-09);
   - the proxy refresh counts a game done when its unlocks were never fetched (F-D4d-01);
   - the bootloader install reports "completed" with a payload missing (F-D1-02).
-- **The offline-achievements gate became a shared admission point without a recovery verb.** The toggle's `submit()` gate now admits three clients: the toggle, the sign-in window's browser pause, and the launch lifecycle. It reaches "terminal" only when the live values equal the recorded ones. So any drift wedges every client until a reboot clears `/run`:
-  - a hardcore-mode change, a player action (F-D3c-01, N-1);
-  - an owner that never starts (F-D3-02);
-  - a launch refused after its ticket was claimed (F-D8-08, F-D8b-01);
-  - a retirement helper that overruns its three seconds (F-E1c-02).
+- **The offline-achievements gate admits two clients by its terminal test, and has no way back.** `submit()` serves the toggle and every cloud sign-in (`BrowserLease`, whether or not offline achievements were ever on). Its terminal test compares the live flags with those recorded when the last operation finished, so a later write to one of them leaves that operation unfinished for good:
+  - **a HARDCORE MODE change after a sign-in** refuses every later sign-in until reboot (N-1, proved on the VM: S3 and S5 refused, S4 admitted with the value set back);
+  - the same after a toggle, for the toggle (F-D3c-01, by reading; the VM's toggle-off right after an enable ended "busy", so it did not exercise it);
+  - an owner that never starts (F-D3-02, on the final patch stack).
 
-  Each refusal is correct for its own case. Taken together, an ordinary sequence (sign in, change HARDCORE MODE, sign in again) needs a restart. The design has refusal and no way back.
+  Game launches are **not** behind the terminal test: `runemu.sh` checks the admission lock and `transition.json` only, and the VM admitted every launch after a drift (G-01 refuted). A launch refused during a live transition, which includes a sign-in window open with offline achievements on, still leaves a ticket that refuses every later launch (F-D8-08). And one sign-in after a reboot was refused in the N-1 run with no operation on record (N-5). Neither a six-step diagnosis nor an exact replay reproduced it, so it is a watch item (§ 3.8).
 - **Self-deleting workers reached through a raw instance pointer.** `ThreadedHasher` (F-E2b-01) and `ThreadedScraper` (F-E4-01) delete themselves at the end of `run()` while a static pointer still names them. The pattern is upstream's. The fork's code made it reachable: a `saveFile()` before the pointer is installed, and a CANCEL that calls `stop()` through it.
+- **Taking upstream back by hand loses pieces.** Two merges or take-backs dropped something upstream had: the exit hotkey's force-quit (merge `f207c4ccd3` kept the fork's `input_sense` over upstream's `0bf9356953`, G-12) and DuckStation's RK3566 link (`c2a5f85c93` deleted the fork's directory without restoring upstream's link, F-D2b-02). Neither failed a build here: the one is a runtime path, the other a device we do not build.
+- **A contract changed without its callers.** `cloud_setup --seed-folders` gained its three-argument contract in `0282367b4a`; two ES callers pass three, `CloudOffer.cpp` still passes one, and the CREATE IT offer has never worked since (N-3, proved on the VM). The same shape outside the product: the rehearsal tool changed on the round and on `next` separately, and each copy failed on the other's fix (#1524); the shell's `redact_credentials` and ES's `maskSecrets` share a defect neither copy's tests cover (F-D7-03, F-E6a-01).
 - **The launch gate carries an answer in a static.** `sPlayThroughSend` is set before the branches that may not launch and is cleared only by the one that does. Two paths leak it into the next launch (F-E1c-01: the refusal after "DIDN'T STOP IN TIME", and the relaunch's second `checkLaunchOptions`).
 
 ### 3.2 Project conformance
@@ -48,6 +49,7 @@ What follows is only what survived the orchestrator's reading in `02-forward-aud
 | `fork-workflow.md` (upstream fit) | the pre-push guard; the wordlist (0 hits in the packets) | F-D2b-02 (#1462's take-back left no RK3566 link), F-E4b-01 and F-E5b-01 (our name and wordmark under `#if defined(ROCKNIX)`), F-D8-07 (the ES custody route), P-01 (doctest's licence file) |
 | `es-ui-style-guide.md` § Keep the flow and its visual evidence together | the startup-game frames (#1518) | F-D3-01: no walk covers the sign-in window's on-screen keyboard, and the crash shipped in every build since 2026-08-31 |
 | `handheld-evidence.md`, `rclone-cloud-sync.md` (the rules themselves) | -- | `handheld-evidence.md:63-67` promises a hung-task reboot that SM8550 and RK3326 never perform (no `CONFIG_DETECT_HUNG_TASK`); `rclone-cloud-sync.md:130-131` still describes the retired Tools symlinks |
+| `engineering-practices.md` § A suite is not wired in until it has been seen to FAIL | the rehearsal tool's checks (each copy did fail, on a real difference) | F-E5-05 (a hand-copied protocol table), F-E7-04 (a cache double that ignores the flag), F-E7-05 (a launch never asserted), F-E7-06 (captures copied before the call) |
 
 ### 3.3 Spec fidelity
 
@@ -61,6 +63,10 @@ The spec here is the decision register. Where a row and the code disagree after 
 - **D-NET-017 (peer verification waived for media downloads only):** held as written. But ScreenScraper's media URLs carry the developer and user credentials (F-E4b-02).
 - **D-WORKFLOW-243 (no retry for launch retirement):** held. The cost (F-E1c-02) depends on how often the helper overruns three seconds on a normal exit, which is unmeasured.
 - **D-WORKFLOW-144, D-WORKFLOW-145 (the name and the wordmark):** held in our image. They are an upstream-fit note only (F-E4b-01, F-E5b-01).
+- **D-CLOUD-078 (3) (one replaced-saves record at rest):** held, and at odds with `rclone-cloud-sync.md`'s "never auto-delete the conflict loser" while D-CLOUD-103's wizard is not in the candidate: a save replaced in a two-device hand-off is kept one cycle (F-D5a-06, F-D7a-09).
+- **D-RA-002 (offline ON forces HARDCORE off):** held; it does not cover HARDCORE turned on afterwards, which the interface allows and the disable then undoes (N-4).
+- **D-NET-017 (media downloads skip peer verification):** held; if ScreenScraper's media URLs carry the player's credentials, as its API documents, the decision exposes them on a hostile network (F-E4b-02, conditional).
+- **D-UI-051 (every fork string in English and French):** broken by the phone keyboard's PIN and done pages (F-D6c-18) and RESET BATTERY FUEL GAUGE (batch M).
 
 ### 3.4 Platform architecture conformance
 
@@ -72,7 +78,7 @@ The spec here is the decision register. Where a row and the code disagree after 
 
 #### Interaction: the offline-achievements toggle × the cloud sign-in window × hardcore mode
 
-The browser pause goes through the toggle's `submit()`. After a toggle or a sign-in, a HARDCORE MODE change leaves the recorded values behind the live ones. The next sign-in in that boot is refused until reboot (N-1, F-D3c-01). Confirmed by reading; one VM run owed.
+The browser pause goes through the toggle's `submit()`. After a sign-in, a HARDCORE MODE change leaves the recorded values behind the live ones, and the next sign-in is refused until the value goes back or the device restarts (N-1, **proved on the VM**: S3 and S5 refused, S4 admitted). Launches are unaffected (the VM admitted all four). The toggle's own case (F-D3c-01) is the same test by reading. One sign-in after a reboot was refused in that run with nothing on record and did not reproduce (N-5, a watch item, § 3.8).
 
 #### Interaction: the launch lifecycle × the offline toggle's transition
 
@@ -80,11 +86,11 @@ The browser pause goes through the toggle's `submit()`. After a toggle or a sign
 
 #### Interaction: the launch gate × the end-of-game sync
 
-A launch that played through a send carries that permission into the next launch on two paths (F-E1c-01). A sync started inside the deferred launch's window is not rechecked (F-E1-01, narrowed).
+A launch that played through a send carries that permission into the next launch (F-E1c-01, now High): answering NO to a BIOS or format warning is enough, and the next launch then skips the end-of-game gate while any sync runs, including the startup restore that replaces saves. A sync started inside the deferred launch's window is not rechecked (F-E1-01, narrowed).
 
 #### Interaction: content match × the scraper's media
 
-Match calls only `--match`, so it is ROM-only. It protects images, videos, manuals, magazines, media and gamelist.xml. It removes the scraped folders the list misses (screenshots, fanart, boxart, wheel, mix, maps) whenever the cloud lacks them (F-D6-03).
+Match calls only `--match`, so it is ROM-only. It protects images, videos, manuals, magazines, media and gamelist.xml. It removes the scraped folders the list misses (screenshots, fanart, boxart, wheel, mix, maps) whenever the cloud lacks them (F-D6-03). Nothing in the image writes those six, so only an external scraper's layout is exposed (Medium after 4.6). The wider defect is MATCH's selection: SELECT ALL stores themes, bezels and music, and MATCH removes them (G-03, High).
 
 #### Interaction: content match × the setup's seeded folders
 
@@ -105,8 +111,10 @@ The lookup-only pass saves the settings before installing its instance pointer. 
 ### 3.6 What's missing?
 
 - **A walk over the sign-in window's on-screen keyboard.** The crash lived three months without one (F-D3-01, #1522).
-- **CREATE FOLDERS on S3/MinIO at the default path,** never run (F-D7-06).
-- **A match over 1,000 files or more** (F-D6a-03), and whether the image's rclone exits from `rclone delete --max-delete` at the cap (batch D lead). Both are VM runs.
+- **CREATE FOLDERS on S3/MinIO at the default path** had never run (F-D7-06). Run at 4.6, it works in all three shapes; the rule file's MinIO statement it rested on is stale.
+- **A match over 1,000 files or more** (F-D6a-03) had never run. At 4.6 the image's rclone planned 1 for 1,234; `--max-delete` exits at the cap.
+- **A simulated Wi-Fi radio on the VM.** The GENERIC_X64 kernel has no `mac80211_hwsim`, so N-2 and the Wi-Fi profile findings are read, not run.
+- **Tests that cannot fail on the defect they guard** (F-E5-05, F-E7-04, F-E7-05, F-E7-06): each passes against the bug it names.
 - **An upgrade-rehearsal seed for a raw Dolphin memory card** (F-D2b-01). `upgrade-and-install.md` asks for the migrated piece to be seeded.
 - **An RK3566 build, or any check of upstream's devices beyond our three** (F-D2b-02).
 - **The register row D-NET-012 asks for** (F-D6c-02).
@@ -129,12 +137,23 @@ The fail-closed and no-op-success rules are the ones broken most. Each has a Sep
 
 #### Cross-System Interactions
 
-The offline-achievements gate is the hot spot: four clients, one terminal test, no recovery short of a reboot.
+The offline-achievements gate is the hot spot: the toggle and every cloud sign-in share one terminal test that a later HARDCORE change defeats, with no recovery short of setting the value back or a reboot. Launches stand apart (VM).
 
 #### Spec Drift
 
-One decision not implemented (D-CLOUD-110). One release trade-off undecided (D-NET-012). D-CLOUD-175's manual population is not reflected in the content scripts' assumptions.
+One decision not implemented (D-CLOUD-110). One release trade-off undecided (D-NET-012). D-CLOUD-175's manual population is not reflected in the content scripts' assumptions. The rule files describe four things the code does not do (`rclone-cloud-sync.md:130-131,256,770-772`; `handheld-evidence.md:63-67`).
 
 #### Missing Artifacts
 
-The keyboard walk, the MinIO default-path run, the large-library match, the Dolphin upgrade seed, an RK3566 build, D-NET-012's row and doctest's licence.
+The keyboard walk, the Dolphin upgrade seed, an RK3566 build check, a simulated Wi-Fi radio, D-NET-012's row and doctest's licence. The MinIO and large-library runs were made at 4.6.
+
+### 3.8 What the second opinion changed (Phase 4.6)
+
+The refutation pass (`04-analysis.md` § Second opinion) moved the picture in three ways:
+
+- **Up.** Twelve items rose to High on the seats' arguments, each settled against the source or on the VM. Among them: the phone keyboard's delivery, the hasher race, the launch gate's leaked permission, the offline page's lost promise, the exit hotkey's lost force-quit, the upstream archive's upload, the bucket saves folder, the saves-root refusal and the first Steam install. One new High came from the orchestrator's own reading: the CREATE IT offer (N-3, proved on the VM). N-5, a sign-in refused once after a reboot, did not reproduce in seven further tries and is kept as a watch item.
+- **Down or out.** F-D6-03 to Medium (nothing in the image writes those folders); F-D7-06 refuted on the VM in all three S3 shapes; G-01 (launches wedged by drift) refuted on the VM; G-05 (the crash leaves the gate stuck) refuted on the VM.
+- **Wider.** The method finding G-14 was right: choosing by seat severity read GPT's rows about nine times as often as Fable's. Reading every Medium row in Data loss and Security and every pair both seats filed added two save-retention gaps (F-D5a-06, F-D7a-09), the avahi advertisement (F-D2d-02) and the Mediums batch M kept (26 pairs and 3 wall-clock rows, a few already on the list), and raised nothing above Medium on its own.
+
+The cross-epic shape is unchanged and sharper: copies drift (now including a caller left behind by a contract change, and a test tool split across two branches); success is reported over a no-op; and one admission test is defeated by a player's ordinary setting change.
+
