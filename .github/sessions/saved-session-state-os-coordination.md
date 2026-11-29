@@ -8,7 +8,35 @@ Read the [M7 milestone](https://github.com/pixelelated/distribution/milestone/7)
 
 ## Current focus
 
-**00000000000000000000000000000000000000000000000. Newest (2026-11-29T14:06Z): Phase 7 of the release audit (#1526): the Critical (#1522) and 14 of the 18 Highs have fixes on local branches (PL-002, 003, 005, 006, 007, 010, 011, 012, 013, 014, 015, 017, 018, 019); PL-004, 008, 009 and 016 are open; nothing ticked until the rebuilt image.**
+**000000000000000000000000000000000000000000000000. Newest (2026-11-29T15:19Z): Phase 7 of #1526: every High has a fix with a proof (PL-002 to PL-019). PL-008 and PL-009 are verified on their own branch and wait to be merged; 35 of the 52 Mediums are fixed or in agents' hands (counted from the punch list at 15:20Z), 17 not started; nothing is ticked until the rebuilt image.**
+- **Fix branch** `feature/m7-audit-fixes-20261129` (worktree `m7-audit-fixes-20261129`, local, not pushed), head `c41cc7c813`.
+  - Committed since 14:06: PL-045 `7acab3db42`, the suite's fixtures `581145018d`, the rehearsal lint `65f1a1ab0f`, PL-048/052 `53f7c884af`, PL-020 `dfb55d9c5e`, PL-057 `05b5d82851`, PL-049 `770ee5db1d` and PL-051 `c41cc7c813`.
+  - **Uncommitted:** PL-021 in the `Makefile` (`BUILDER_VERSION` names the container that ran; the recipe test is in `/workspace/tmp/rocknix-session/pl-021/test.sh`: the round 2 of 3 wrong, the fix 0). Its suite case goes into F2-3, whose extraction must substitute the pinned image, once the control run below ends.
+- **ES fix branch** `m7/audit-fixes-es-20261129`, head `3f8310c83` (PL-064).
+- **Running:**
+  - The control run of `tools/last-good-scripts-test` (`BASE_REF=65f1a1ab0f --old`, from the fix worktree, setsid). Its result goes to `/workspace/tmp/rocknix-session/pl-049/lgst4-old.{out,rc}`, and waiter `bmij6d9r8` reports it. It should fail only the new PL-048/049/051/052 cases; the fixed tree passed 1311 with 0 failing.
+  - Agents:
+    - the cloud saves batch, PL-029, 032, 033, 034 and 035, committed on `feature/m7-mediums-cloud-saves` and running its suite;
+    - the ES batch, PL-060, 062, 063, 065, 067, 068 and 069, in its own worktree `~/Development/emulationstation-next.worktrees/m7-es-mediums-20261129` on branch `m7/es-mediums-20261129`.
+- **Returned and verified, waiting to be merged** into the fix branch after the control run (the PL-008 branch changes the suite script):
+  - `feature/m7-pl008-phone-delivery`: `598ebe888f` and `2b2ffea653`. My run: 45 tests OK; the round's `cloud_oauth` fails 14 of them.
+  - `feature/m7-mediums-steam`: `24dc965a78`, `da991f2b45`, `a4522e5c85` and `6bf2398fa5` (PL-055, 056, 058, 059). My run: 29/29, 32/32, 14/14 and 26/26 as expected. With the control in the fix's place each harness fails (16, 28, 6, 17).
+  - Then: the full suite on the merged head, the QA logs, and removing the agents' worktrees.
+- **Next:**
+  - **Mediums not yet started:**
+    - launch and achievements: PL-025, 027, 028, 050, 061, 071;
+    - network: PL-024, and PL-053, which needs real NetworkManager behaviour; the image has no simulated radio, so name that harness gap;
+    - capture and content: PL-026, 030, 036, 037, 039, 042;
+    - PL-022, the mangohud subprojects from hashed source packages, proved by a package build;
+    - PL-054, dropping `hung_task_panic` or raising its timeout, a register row reversing part of D-SYS-003.
+  - **PL-070:** the sign-in window's security trade-off. Put it to Max together with D-NET-012, with a recommendation.
+  - **After the Mediums:** the walks and frames on a rebuilt image (PL-001, 007, 011, 012, 016, 066, and the phone pages in French); a new ES route and round head; #1511; the cold build of the set; vm-qa and frame-diff; the rehearsals; the audit of the fixes; `rc-preflight`.
+- **Ceremony:** a mini-retro is due (5 active days since 2026-11-24) and blocks pushes at 7.
+- **CI** is still paused by GitHub (#1446, Max's re-enable).
+- **NEEDS MAX** is unchanged: the stray `/home/max/.git`, D-NET-012, and #1446.
+- **No QEMU is up.** Backends: WebDAV :9010, MinIO :9012.
+
+**00000000000000000000000000000000000000000000000. (2026-11-29T14:06Z): Phase 7 of the release audit (#1526): the Critical (#1522) and 14 of the 18 Highs have fixes on local branches (PL-002, 003, 005, 006, 007, 010, 011, 012, 013, 014, 015, 017, 018, 019); PL-004, 008, 009 and 016 are open; nothing ticked until the rebuilt image.**
 - **Fix branches (local, not pushed):** distribution `feature/m7-audit-fixes-20261129` (worktree `m7-audit-fixes-20261129`, head `86ecf32061`); ES `m7/audit-fixes-es-20261129` (worktree `~/Development/emulationstation-next.worktrees/m7-audit-fixes-es-20261129`, head `48cbcab42`).
 - **Done today, with the QA log on next (`docs/qa-logs/2026-11-29-1526-*`):**
   - PL-002/003/038/044 MATCH;
