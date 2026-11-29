@@ -105,3 +105,20 @@
   - 9 repeat GPT items already graded, recorded in the working notes (one note added: the retired Tools entries still sit in `misc/modules/sources/gamelist.xml`, and `rclone-cloud-sync.md:130-131` still describes them);
   - 22 are with three read-only agents (batches D, E and F: the browser lock, the proxy refresh, the seal stage, the setup's README, the object count, the phone keyboard's transport, the saves-root refusal, the last-good copy, `valid()`, `wifictl connect`, the hang policy, the FEX and Steam installers, `OS_BUILD`, and six EmulationStation items). Their cited lines are spot-checked before a grade stands.
 - **Running:** the `672a7c995f` PC build at 645/654 (qtdeclarative), harness waiter `bauiabitd`. The three VM runs wait for it.
+
+### [Phase 4.5] 09:05 — Every Critical and High graded
+
+- **All 103 Critical and High items** (GPT 15 + 51, Fable 1 + 36) carry a grade in the working notes. The last 22 were Fable's, graded by three read-only agents (batches D, E and F). The orchestrator re-read the decisive lines of each batch: the proxy's patch 029, `cloud_content_restore:702,772`, `wifictl:173-180`, the kernel configs, `chksysconfig valid()`, `ThreadedHasher.cpp:120-382`, `config/build-identity:42-43`, the Steam extractor's checks, `FileData.cpp:990`, `Scraper.cpp:550`, and the register rows cited.
+- **Fable's 22:** one stays High; fourteen re-grade to Medium, three to Low; four are disagreed (F-D3d-01, fixed by patch 029; F-D9c-01, `OS_BUILD` is exported by `config/build-identity`; F-E4b-01 and F-E5b-01, the decided identity in our image and an upstream-fit note only).
+- **Kept at High or above, both seats:**
+  1. F-D3-01 / F-D3a-01, the keyboard crash: Critical, VM-proved, #1522, fix prepared.
+  2. F-D6-03, match removes scraped folders.
+  3. F-D6-01 / F-D6a-01, reserved folders offered as systems.
+  4. F-D2b-01, the Dolphin refusal (upstream fit).
+  5. F-D2b-02, DuckStation's RK3566 link (upstream fit).
+  6. F-D7-06, the S3/MinIO layout refusal (VM run owed).
+  7. N-1, the toggle gate refusing the sign-in window (VM run owed).
+  8. **F-D9b-02 (new):** the Steam client extractor demands one exact 55-file archive while the download follows Valve's moving beta channel, so fresh Steam installs fail once Valve changes the list. October's audit deferred it as G-03 to #563.
+- **A release decision, not a code fix: D-NET-012 is still open.** The phone keyboard page crosses the LAN in plain HTTP, PIN included (F-D6c-02, F-D6d-01, both Medium as code findings). The September audit asked for a row deciding it; none was written. It goes to Max with the punch list.
+- **Decision drift found:** D-CLOUD-110 (the seal stage shrinks to one cache) is not implemented (F-D5b-01, Medium).
+- **New VM run owed:** whether the image's rclone exits from `rclone delete --max-delete` once the cap is hit (host 1.60.1 did not); the match's remove branch is not under the inactivity bound. It runs with F-D6a-03's proof after the build.
