@@ -1,0 +1,20 @@
+Nov 29 01:05:54 ROCKNIX kernel: ACPI: Core revision 20260408
+Nov 29 01:05:54 ROCKNIX kernel: smpboot: CPU0: Intel Core Processor (Haswell, no TSX, IBRS) (family: 0x6, model: 0x3c, stepping: 0x1)
+Nov 29 01:05:54 ROCKNIX kernel: usbcore: registered new interface driver usbfs
+Nov 29 01:05:54 ROCKNIX kernel: usbcore: registered new interface driver hub
+Nov 29 01:05:54 ROCKNIX kernel: usbcore: registered new device driver usb
+Nov 29 01:05:54 ROCKNIX kernel: pps_core: LinuxPPS API ver. 1 registered
+Nov 29 01:05:54 ROCKNIX kernel: pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+Nov 29 01:05:54 ROCKNIX kernel: usbcore: registered new interface driver rtsx_usb
+Nov 29 01:05:54 ROCKNIX kernel: usbcore: registered new interface driver uas
+Nov 29 01:05:54 ROCKNIX kernel: usbcore: registered new interface driver usb-storage
+Nov 29 01:05:54 ROCKNIX kernel: usbcore: registered new interface driver usbhid
+Nov 29 01:05:54 ROCKNIX kernel: usbhid: USB HID core driver
+Nov 29 01:05:54 ROCKNIX systemd[1]: Listening on systemd-coredump.socket.
+Nov 29 01:05:56 ROCKNIX systemd[1]: Mounting tmp-cores.mount...
+Nov 29 01:05:56 ROCKNIX systemd[1]: Mounted tmp-cores.mount.
+Nov 29 01:05:58 GENERIC-X64-15ca bash[846]: ln: /storage/cache/.cores: No such file or directory
+Nov 29 01:06:00 GENERIC-X64-15ca systemctl[1478]: Environment variable $SLOW_CORES not set, ignoring.
+Nov 29 01:06:00 GENERIC-X64-15ca systemctl[1479]: Environment variable $FAST_CORES not set, ignoring.
+Nov 29 01:06:31 GENERIC-X64-15ca sway-generic-x64[1423]: dbus-daemon[1423]: [session uid=0 pid=1423 pidfd=4] Activating service name='org.a11y.Bus' requested by ':1.4' (uid=0 pid=2041 comm="/usr/bin/cloud-signin-window http://127.0.0.1:8765")
+Nov 29 01:06:31 GENERIC-X64-15ca sway-generic-x64[2059]: dbus-daemon[2059]: Activating service name='org.a11y.atspi.Registry' requested by ':1.1' (uid=0 pid=2041 comm="/usr/bin/cloud-signin-window http://127.0.0.1:8765")

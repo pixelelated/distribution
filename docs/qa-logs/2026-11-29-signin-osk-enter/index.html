@@ -1,0 +1,4 @@
+<!doctype html><html><head><title>osk test</title><style>body{font:28px sans-serif;background:#fff;color:#000} input{font:40px monospace;width:90%}</style></head>
+<body><p>field:</p><input id="f" autofocus value=""><p id="log">keys:</p>
+<script>var f=document.getElementById('f'),l=document.getElementById('log');f.focus();
+f.addEventListener('keydown',function(e){l.textContent+=' '+e.key;});</script></body></html>

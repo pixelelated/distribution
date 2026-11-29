@@ -1,0 +1,24 @@
+up: a (pid 1179459, ssh :10022, serial /tmp/rocknix-qemu-serial.sock, mac 52:54:00:52:4E:58)
+up: b (pid 1179493, ssh :10023, serial /tmp/rocknix-qemu-serial-b.sock, mac 52:54:00:52:4E:59)
+ready: a on ab3dc40407 over ssh :10022 (answered after 0s)
+ready: b on ab3dc40407 over ssh :10023 (answered after 0s)
+=== 06:06:12 BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983
+1
+=== 06:06:30 wayland: /var/run/0-runtime-dir wayland-1
+=== 06:06:43 window: alive
+captured /workspace/tmp/rocknix-session/f-d3-01-proof/01-page.png
+=== 06:06:44 step 1: F1 shows the keyboard; Return on the first key (1) types it
+captured /workspace/tmp/rocknix-session/f-d3-01-proof/02-keyboard.png
+captured /workspace/tmp/rocknix-session/f-d3-01-proof/03-typed-1.png
+=== 06:06:50 step 2: up to the extras row, right x3 to del, Return (expected if correct: the 1 deleted, keyboard still up)
+captured /workspace/tmp/rocknix-session/f-d3-01-proof/04-on-del.png
+captured /workspace/tmp/rocknix-session/f-d3-01-proof/05-after-del.png
+=== 06:06:59 window after del: alive
+=== 06:06:59 step 3: F1 shows the keyboard again; right x1 to enter; Return (the finding: on_key re-enters osk_press until the stack runs out)
+captured /workspace/tmp/rocknix-session/f-d3-01-proof/06-keyboard-again.png
+captured /workspace/tmp/rocknix-session/f-d3-01-proof/07-on-enter.png
+captured /workspace/tmp/rocknix-session/f-d3-01-proof/08-after-enter.png
+=== 06:07:12 window after enter: alive
+down: owned QEMU exited (pid 1179459)
+down: owned QEMU exited (pid 1179493)
+=== 06:07:13 done: alive
