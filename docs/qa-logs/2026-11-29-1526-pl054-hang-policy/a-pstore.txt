@@ -1,0 +1,4 @@
+<0>[ 7762.179099] Kernel panic - not syncing: hung_task: blocked tasks
+<3>[ 7762.170714] INFO: task sh:33412 blocked for more than 10 seconds.
+<3>[ 7762.171461] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[ 7762.171943] task:sh              state:D stack:0     pid:33412 tgid:33412 ppid:1      task_flags:0x400000 flags:0x00080000

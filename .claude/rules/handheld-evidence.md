@@ -61,10 +61,13 @@ chance for the interesting one to be rotated out.
 
 If SSH is gone and the screen is static, wait a minute before reaching for
 the power button: a kernel that has stopped scheduling is reset by the
-watchdog within 15 s, a soft lockup panics after 20 s, a task stuck in the
-kernel after 120 s, and the kernel reboots ten seconds after a panic. A
-device that comes back on its own has left its trace; one that had to be
-power-cycled has left everything except the trace.
+watchdog within 15 s, a soft lockup panics after 20 s, and the kernel
+reboots ten seconds after a panic. A task stuck in the kernel for 120 s
+does not reboot the device since D-SYS-014: it is written to the journal
+and the device waits, because that stall is most often a slow card under
+a long write. A device that comes back on its own has left its trace
+where ramoops is built (every H700; not RK3399, RK3566 or RK3576); one
+that had to be power-cycled has left everything except the trace.
 
 What the journal cannot tell you is answered by the snapshot pages: memory
 and pressure, temperature, what was running, whether a sync held the lock.
@@ -77,10 +80,12 @@ and pressure, temperature, what was running, whether a sync held the lock.
 - `RebootWatchdogSec=off`, on purpose: the same cap would reset a device in
   the middle of a slow sync to the card at shutdown, which is the corruption
   all this exists to prevent. A hung shutdown behaves as it always did.
-- `kernel.softlockup_panic=1`, `kernel.hung_task_panic=1`, `kernel.panic=10`
-  (`/usr/lib/sysctl.d/hang-policy.conf`, D-SYS-003). `panic_on_oops` stays 0:
-  an oops that does not take the machine down is in the journal, and the
-  player keeps their session.
+- `kernel.softlockup_panic=1`, `kernel.panic=10`, and `kernel.hung_task_panic=0`
+  (`/usr/lib/sysctl.d/hang-policy.conf`, D-SYS-003, D-SYS-014). `panic_on_oops`
+  stays 0: an oops that does not take the machine down is in the journal, and
+  the player keeps their session. A hung task is the same: written to the
+  journal, not panicked on (until D-SYS-014 a 120 s wait rebooted the
+  device, mid-write on a slow card).
 - ramoops: 1 MiB at `0x4F000000` on every H700 board, from the SoC dtsi
   (D-SYS-004). 512 KiB of console log, four 128 KiB dumps.
 
