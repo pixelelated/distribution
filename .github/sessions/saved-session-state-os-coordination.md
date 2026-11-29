@@ -8,7 +8,26 @@ Read the [M7 milestone](https://github.com/pixelelated/distribution/milestone/7)
 
 ## Current focus
 
-**000000000000000000000000000000000000000000000000. Newest (2026-11-29T15:19Z): Phase 7 of #1526: every High has a fix with a proof (PL-002 to PL-019). PL-008 and PL-009 are verified on their own branch and wait to be merged; 35 of the 52 Mediums are fixed or in agents' hands (counted from the punch list at 15:20Z), 17 not started; nothing is ticked until the rebuilt image.**
+**0000000000000000000000000000000000000000000000000. Newest (2026-11-29T21:22Z): the agent shell guard Max asked for is switched on and proven live (#1528); the lane is back after the weekly-limit stop (17:37 to 21:15 UTC) on another account; Phase 7 of #1526 continues.**
+- **#1528 guard** (`080c5325b9`): `tools/agent-shell-guard` through `.claude/settings.json` (`BASH_ENV`), with the SessionStart hook `tools/agent-shell-guard-test --session-start`.
+  - The proof passes 20/20. Live in this lane at 21:19Z: an empty `cd` stops with rc 97 and nothing runs after it.
+  - The steward's inbox has the note (`20261129T212108Z-os-shell-guard-in-place.md`); it will check its own lane.
+  - **Open:** Codex lanes, which do not read Claude settings, and a second layer that fences agent shells out of home (unpriced).
+  - Max removed `/home/max/.git`; it was read absent at 21:15Z.
+- **Since 15:19Z:**
+  - PL-054 done: D-SYS-014, fix `515fd4d0f0`, proven on a build 29 guest.
+  - PL-021 is in the `Makefile` (uncommitted) with suite case F2-3c.
+  - The cloud saves agent committed PL-029, 032, 033, 034 and 035 (head `ea268c8d5b`). The ES agent committed PL-060 `9d7cefa6b` and PL-062 `a321d8186`.
+- **Running at 21:22Z:**
+  - The suite on the fix branch, then its control (`BASE_REF=65f1a1ab0f --old`). Results go to `/workspace/tmp/rocknix-session/pl-021/lgst5{,-old}.{out,rc}`, `TMPDIR` is on `/workspace`, it runs under setsid, and waiter `bc5ishsj0` reports it.
+  - Both agents, resumed by message at 21:22Z: cloud saves is rerunning its killed control suite; the ES batch is on PL-063, 065, 067, 068 and 069.
+- **Practice after two limit stops today:** at most two agents beside the coordinator, and no new agent while two run. Guest disks go on `/workspace/tmp` (`VM_PAIR_DIR`, `VM_QEMU_RUNTIME_DIR`), never on the quota-limited `/tmp`.
+- **Next:**
+  1. Commit PL-021 when the suite is green and the control fails only F2-3c and the earlier new cases.
+  2. Merge `feature/m7-pl008-phone-delivery`, `feature/m7-mediums-steam` and the cloud saves branch into the fix branch, then the full suite on the merged head.
+  3. The remaining Mediums: PL-022 (mangohud, by package build); launch and achievements (PL-025, 027, 028, 050, 061, 071); network (PL-024, 053); capture and content (PL-026, 030, 036, 037, 039, 042); PL-070 (to Max with D-NET-012).
+
+**000000000000000000000000000000000000000000000000. (2026-11-29T15:19Z): Phase 7 of #1526: every High has a fix with a proof (PL-002 to PL-019). PL-008 and PL-009 are verified on their own branch and wait to be merged; 35 of the 52 Mediums are fixed or in agents' hands (counted from the punch list at 15:20Z), 17 not started; nothing is ticked until the rebuilt image.**
 - **Fix branch** `feature/m7-audit-fixes-20261129` (worktree `m7-audit-fixes-20261129`, local, not pushed), head `c41cc7c813`.
   - Committed since 14:06: PL-045 `7acab3db42`, the suite's fixtures `581145018d`, the rehearsal lint `65f1a1ab0f`, PL-048/052 `53f7c884af`, PL-020 `dfb55d9c5e`, PL-057 `05b5d82851`, PL-049 `770ee5db1d` and PL-051 `c41cc7c813`.
   - **Uncommitted:** PL-021 in the `Makefile` (`BUILDER_VERSION` names the container that ran; the recipe test is in `/workspace/tmp/rocknix-session/pl-021/test.sh`: the round 2 of 3 wrong, the fix 0). Its suite case goes into F2-3, whose extraction must substitute the pinned image, once the control run below ends.
