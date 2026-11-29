@@ -1,0 +1,47 @@
+{
+  "admitted": "2026-11-28T22:21:42.364691+00:00",
+  "available_bytes": 2678391451648,
+  "checkout": "/workspace/repos/rocknix.worktrees/m7-generic-x64-bcc866f1f3-20261128",
+  "container_checkout": "/workspace/repos/rocknix.worktrees/m7-generic-x64-bcc866f1f3-20261128",
+  "id": "2b453587ba3c44f88644ba9f5b40b7cf",
+  "outputs": [
+    {
+      "issue": 1445,
+      "kind": "build-cache",
+      "owner": "OS work coordinator",
+      "path": "/workspace/repos/rocknix.worktrees/m7-generic-x64-bcc866f1f3-20261128/build.pixelelated-GENERIC_X64.x86_64",
+      "release_when": "the next build of the set starts, or its images are on GitHub (D-INFRA-033/036/037)"
+    },
+    {
+      "issue": 1445,
+      "kind": "firmware",
+      "owner": "OS work coordinator",
+      "path": "/workspace/repos/rocknix.worktrees/m7-generic-x64-bcc866f1f3-20261128/target",
+      "release_when": "its images are on GitHub, or a newer build of the set supersedes it (D-INFRA-036/037)"
+    }
+  ],
+  "pid_namespace": 4026531836,
+  "profiles": [
+    {
+      "ARCH": "x86_64",
+      "DEVICE": "GENERIC_X64",
+      "PROJECT": "ROCKNIX"
+    }
+  ],
+  "receipt_sha256": "a95d64789eadd6e2e72d05f6670f7c242266d76cf361cf72cdbb8c283b5fe5e6",
+  "registry": "/workspace/repos/rocknix/.git/pixelelated-build-admission",
+  "required_bytes": 238370684928,
+  "retention_plan_sha256": "d6dc8742969c53e65fce9c5b468ad441dcffafdb9e7f2373a04eaf7b958b8238",
+  "retention_report_sha256": "defebda1b5075b61390c6f6ea23aa0240fd38a0c27f1ff66f81c3257e5810731",
+  "run": "/workspace/repos/rocknix.worktrees/m7-generic-x64-bcc866f1f3-20261128/.build-runs/20261128T222142Z-2d7f826c",
+  "runner_pid": 2913571,
+  "runner_start": "18682313",
+  "source": {
+    "head": "bcc866f1f3143b3040947777f5e9098cecdaf8b4",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "state": "running",
+  "submission_owner": "/workspace/repos/rocknix.worktrees/conflict-resolution/.build-runs/m7-generic-x64-bcc866f1f3-20261128-owner/submit-01",
+  "volume": "/workspace",
+  "volume_device": 66304
+}

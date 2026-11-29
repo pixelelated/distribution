@@ -1,0 +1,71 @@
+=== 01:24:00 backend: running: webdav /home/max/.cache/rocknix-cloud-qa/data port 9010 (6 files)
+up: webdav already serving /home/max/.cache/rocknix-cloud-qa/data on port 9010
+=== 01:24:00 pair up from pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261128T222143Z.gbcc866f1f314-from-ROCKNIX.img.gz
+up: a (pid 3774385, ssh :10022, serial /tmp/rocknix-qemu-serial.sock, mac 52:54:00:52:4E:58)
+up: b (pid 3774447, ssh :10023, serial /tmp/rocknix-qemu-serial-b.sock, mac 52:54:00:52:4E:59)
+ready: a on bcc866f1f3 over ssh :10022 (answered after 0s)
+ready: b on bcc866f1f3 over ssh :10023 (answered after 1s)
+old build id: bcc866f1f3143b3040947777f5e9098cecdaf8b4
+PASS old build id read
+PASS storage ready in boot 1afdf087-ec7c-4551-82df-2a45dd39df66 after 1 poll(s)
+=== 01:24:47 seed state on guest a
+98b83503da38d01d2a32c198c10534f1194bd2e26a5a42f48d0381353c6e112a  savestates/nes/Rehearsal.state.auto
+1b2dfb5b45036e0b56a91a29c967fb39ac2a192321b204a5ca7bda23181a4965  savestates/nes/Rehearsal.state1
+41d33a503cfc95c82331658e34c2a2a51569cae81eccb40f9f62190f3b8ae4b3  savestates/nes/Rehearsal.state2
+61595a59bb8d104f0473f95b28f1e9eb99888a249c13dd7bbe02375805df9a73  nes/Rehearsal.srm
+PASS four seeded files exist
+PASS set_setting is a function on the guest
+PASS setting reads back before the update
+PASS DPMS opt-in reads back before the update
+=== 01:24:48 link the local WebDAV backend
+PASS backend gave an rclone.conf
+remote: qa-cloud:
+PASS guest sees one remote
+OK /Rehearsal/Saves
+saves remote before: SAVES_REMOTE="/Rehearsal/Saves" (/storage/.config/cloud_sync.conf)
+PASS saves remote set before the update
+PASS rclone (previous) lists the remote
+=== 01:24:50 the previous image has no connection profiles: the update's adoption of its folders is checked instead (#1111 C02)
+=== 01:24:50 a settings backup
+2026_11_28-202449-GENERIC-X64-ROCKNIX_SETTINGS.tar.gz
+backups before: 1
+=== 01:24:51 seed what the retired GENERIC_X64 quirks left in /storage (#307 PL-019)
+PASS retired quirk files seeded before the update
+=== 01:24:51 seed a RetroArch cfg an owner changed, on a vulkan-era cfg (#307 PL-034, #308 claude F-VM-11)
+PASS RetroArch cfg seeded before the update
+active selection before the update: absent
+=== 01:24:51 seed mGBA's saved interframe blending at OFF, as every earlier RetroArch wrote it (D-LAUNCH-009, #1423)
+PASS mGBA options seeded at OFF before the update
+=== 01:24:52 stage pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261128T014924Z.g6169621a4b93-from-ROCKNIX.tar and reboot guest a
+total 2106944
+drwxr-xr-x    2 root     root          4096 Nov 28 20:24 .
+drwxr-xr-x   20 root     root          4096 Nov 28 20:24 ..
+-rw-r--r--    1 root     root     2157496320 Nov 28 20:25 pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261128T014924Z.g6169621a4b93-from-ROCKNIX.tar
+kex_exchange_identification: read: Connection reset by peer
+kex_exchange_identification: read: Connection reset by peer
+=== 01:26:35 guest a back after 4 polls
+PASS new build id is 6169621a4b
+PASS storage ready in boot 98904ed4-b9c1-4aba-942d-831de7407aff after 1 poll(s)
+PASS saves and save states byte-identical
+PASS marker file kept
+PASS setting kept
+PASS DPMS opt-in kept through the update (#1457)
+PASS active rclone remote kept
+PASS active selection bytes/presence kept
+PASS rclone (new) lists the remote
+PASS saves remote kept
+PASS cloud conf gained the new defaults, kept the old values
+PASS the old saves folder adopted by the existing connection (#1111 C02)
+PASS backup archive kept
+PASS update queue empty
+PASS retired quirk files taken back after the update (#307 PL-019)
+PASS and the owner's file beside them kept
+PASS RetroArch fullscreen size set by hand kept, driver moved to gl (#307 PL-034, #308 claude F-VM-11)
+PASS mGBA's saved OFF became mix_smart, its other options kept, and a game's OFF left alone (D-LAUNCH-009, #1423)
+PASS release check #226: one libcairo.so.2.* (pango's fetched cairo is gone)
+PASS release check #226: libcairo.so.2 is a link to that one file (#226 box 1; the seat's G-10 under #258)
+rclone after: rclone v1.76.0
+=== 01:26:39 pair down
+down: owned QEMU exited (pid 3774385)
+down: owned QEMU exited (pid 3774447)
+=== 01:26:39 RESULT PASS

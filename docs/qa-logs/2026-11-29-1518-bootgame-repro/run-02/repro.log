@@ -1,0 +1,19 @@
+=== 01:37:43 pair up from bcc866f1f3
+up: a (pid 3868552, ssh :10022, serial /tmp/rocknix-qemu-serial.sock, mac 52:54:00:52:4E:58)
+up: b (pid 3868578, ssh :10023, serial /tmp/rocknix-qemu-serial-b.sock, mac 52:54:00:52:4E:59)
+ready: a on bcc866f1f3 over ssh :10022 (answered after 0s)
+ready: b on bcc866f1f3 over ssh :10023 (answered after 0s)
+=== 01:38:26 old BUILD_ID BUILD_ID="bcc866f1f3143b3040947777f5e9098cecdaf8b4"
+stored cmd: /usr/bin/runemu.sh /storage/roms/nes/Bootgame.nes -Pnes --core=nestopia --emulator=retroarch --controllers="%CONTROLLERSCONFIG%"
+=== 01:38:26 stop ES, write the boot game the old menu writes, turn on ES's Info log
+global.bootgame.path=/storage/roms/nes/Bootgame.nes
+global.bootgame.cmd=/usr/bin/runemu.sh /storage/roms/nes/Bootgame.nes -Pnes --core=nestopia --emulator=retroarch --controllers="%CONTROLLERSCONFIG%"
+1
+=== 01:38:26 stage the candidate and reboot
+=== 01:40:12 new BUILD_ID 6169621a4b93630c20dc6cd642b7983a2f3a2c44 boot 88066ab1-ccd4-4e9a-b0d4-9124adbda8af
+=== 01:40:12 ES up after 1 polls; waiting 25 s for startup
+captured /workspace/tmp/rocknix-session/1518-repro-02/first-boot-after-update.png
+=== 01:40:39 processes: 0 lines; es log lines: 3
+down: owned QEMU exited (pid 3868552)
+down: owned QEMU exited (pid 3868578)
+=== 01:40:39 done

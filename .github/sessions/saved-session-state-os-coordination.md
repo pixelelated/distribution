@@ -8,6 +8,26 @@ Read the [M7 milestone](https://github.com/pixelelated/distribution/milestone/7)
 
 ## Current focus
 
+**000000000000000000000000000000000000000000. Newest (2026-11-29T01:45Z): #1455's start image is built and kept, and the rehearsal from `bcc866f1f3` passes in both copies of the tool. It found #1518, a known bug in the candidate. Nothing is running.**
+- **#1455 criterion 2 is ticked** (comment `7248885481`).
+  - The PC image of `bcc866f1f3`, run `20261128T222142Z-2d7f826c`, ended rc 0 at 01:21:20Z. Its os-release says `BUILD_DIRTY="no"`.
+  - Keep items, held until #1455 closes and #1518's fixed-build run is done: `m7-generic-x64-bcc866f1f3-20261128/target/` (4.24 GB) and `keep/emulationstation-16dbac5211ee.unstripped`.
+  - The build root is removed (+124.5 GB).
+  - The start link for runs is `/workspace/tmp/rocknix-session/rehearsal-start-bcc866f1f3/`.
+- **Criterion 4: run 01 (the round's copy) passed 33 of 33, and run 02 (`next`'s copy) 40 of 40** (comment `7248960617`; packet `docs/qa-logs/2026-11-29-1455-bcc866f1-upgrade/`).
+  - The copies have diverged: `adaad9dc49` is on `next` only, and `4225f5b14f` is on the round only. The 22:24 checkpoint's "use the copy the 11:02 run used" was half the story. Run both until #1506's hand merge joins them.
+  - Both runs used `VM_PAIR_DIR=/workspace/tmp/rocknix-vm-pair`.
+- **Criterion 3's ES pass** is comment `7248960363`. It compares the old ES with its 16 recipe patches applied (`/workspace/tmp/rocknix-session/es-effective/`). The one finding is #1518.
+- **#1518 (bug, M7): reproduced** (run 02, 01:37Z; comment `7248956074`; packet `docs/qa-logs/2026-11-29-1518-bootgame-repro/`).
+  - A boot game stored by `bcc866f1f3` has no `global.bootgame.retirement`, so it is refused at every boot after the update with THE STARTUP GAME WAS NOT STARTED. ITS LAUNCH CONFIGURATION HAS NOT BEEN VERIFIED.
+  - **Next:** trace the startup proof's design intent (`game_retirement`, `LaunchRetirement`, `0282367b4a`), then fix: read both, write the new one, or tell the player plainly. The fix moves the candidate's head, so the three images are rebuilt from the final head (one BUILD_ID), the audit's Phase 0 packets are re-cut, and #1455's criteria 3 and 4 tick on a rehearsal carrying the boot-game seed.
+  - The DuckStation cache still holds the x64 copy (#1511). That suits the PC rebuild; swap before H700 or SM8550.
+- **Recorded since 22:25:**
+  - #1517 and D-WORKFLOW-255 (Max's rolling refactor after milestone 6's baseline), with the `ROLLING-REFACTOR` deferred queue entry (`5de1e4855b`).
+  - The audit-size answer to the steward (2313Z note): October was a delta, and full is recommended.
+  - Two friction lines at 01:38Z.
+- **Still with Max:** only the release audit's size.
+
 **00000000000000000000000000000000000000000. Newest (2026-11-28T22:25Z): the RG35XX SP runs `bcc866f1f3` (read 21:59:41 UTC); its cold PC build is running for #1455's rehearsal.**
 - **The read:** Max switched the device on for one read. The result is `BUILD_ID` `bcc866f1f3`, BUILD_DATE 2026-10-25T07:03:56Z, branch `build/m7-signin-h700-20261025-01`, clean. It went to the steward as NEEDS MAX at 21:59. #1455 criterion 1 is ticked, and the start is now `bcc866f1f3` (packet `docs/qa-logs/2026-11-28-1455-rg35xxsp-read/`).
 - **The build:** a cold GENERIC_X64 build of `bcc866f1f3` (set `rg35xxsp-start-bcc866f1`).
