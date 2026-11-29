@@ -138,3 +138,29 @@
 
   Packet: 02, 03 and 04 (`refutation.manifest.json`, 242 KB). Dispatcher `dispatch-refute.sh` (setsid), harness waiter `b4dvgoibf`.
 - **Still running:** the `672a7c995f` PC build at 648/654; waiter `bauiabitd`.
+
+### [Phase 4.6] 09:46 — Refutations back; the 672a7c995f build accepted; upgrade-start PASS
+
+- **All three refutation calls succeeded:**
+  - GPT-6 Astra: one call, 30,373 completion tokens.
+  - Fable 5.2 call B: 62,625 completion tokens.
+  - Fable 5.2 call A: 127,471 completion tokens, finish `stop`. Without the split it would not have fit.
+  - Each receipt names the served model and provider, and each output hash matches.
+- **What they raise.**
+  - Re-grades upward: the toggle and launch gate, the match safeguards, the phone keyboard's delivery, the hasher race, the offline page's promise, the upstream backup archive's upload.
+  - Fourteen new items from Fable (G-01 to G-14).
+  - **G-14, a method finding:** sampling by seat severity read GPT's rows about nine times as often as Fable's. Fable files most items at Medium.
+- **Grades already settled from the source:**
+  - The hasher race needs a pass of one or two games: with none, no thread starts. With one or two, the window is two file writes, so it stands at High.
+  - F-D8c-06's ScreenScraper login is the shared JELOS account D-WORKFLOW-166 decided to embed.
+  - GPT's case on the Wi-Fi profile rests on a fork-added unkeyed path. `upstream/next`'s `wifictl` has the same path, so that premise is wrong.
+- **Extension, running:**
+  - four read-only agents on the refutations' source questions (batches G to J);
+  - three on the 59 Medium rows in Data loss and Security and on the cross-seat pairs (K, L, M).
+  - The VM scripts' agent was asked to add a game launch to N-1's run, and a fourth proof of what the keyboard crash leaves behind (G-05).
+- **The `672a7c995f` PC build** ended 09:30:54 UTC, rc 0, 654/654. `image-acceptance` gave 21 PASS and the two PC-only bootloader FAILs build 29 also has. The admission is consumed (`eb9e7404`).
+- **Rehearsals from `672a7c995f` to build 29:**
+  - Both copies failed one test-side check each: the tool had diverged (#1524, friction logged).
+  - The merged tool (`006d2f1965`) passes 52 checks.
+  - `rc-preflight --only upgrade-start` reads PASS for all three test devices.
+  - **#1455 closed as completed.**
