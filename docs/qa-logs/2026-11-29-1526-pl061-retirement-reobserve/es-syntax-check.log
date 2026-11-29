@@ -1,0 +1,47 @@
+using emulationstation-16dbac5211eea7e70db7394372033be2be7df829
+  (header) es-core/src/utils/AtomicFileUtil.h from the tree
+  (header) es-core/src/utils/ProcessSession.h from the tree
+  (header) es-app/src/FileData.h from the tree
+  (header) es-app/src/SaveStateBookkeeper.h from the tree
+  (header) es-app/src/WifiText.h from the tree
+  (header) es-app/src/CloudTransferJob.h from the tree
+  (header) es-app/src/SaveStateJobQueue.h from the tree
+  (header) es-app/src/MetaData.h from the tree
+  (header) es-app/src/SaveStateFiles.h from the tree
+  (header) es-app/src/FolderStamps.h from the tree
+  (header) es-app/src/LaunchTemplate.h from the tree
+  (header) es-app/src/OfflineAchievementsText.h from the tree
+  (header) es-app/src/scrapers/ThreadedScraper.h from the tree
+  (header) es-app/src/SaveState.h from the tree
+  (header) es-app/src/CloudText.h from the tree
+  (header) es-app/src/guis/GuiCloudTransfer.h from the tree
+  (header) es-app/src/guis/GuiMenu.h from the tree
+  (header) es-app/src/guis/GuiSaveState.h from the tree
+  (header) es-app/src/ThreadedHasher.h from the tree
+  (header) es-app/src/LaunchRetirement.h from the tree
+  (header) es-app/src/SaveStateOrder.h from the tree
+  (header) es-app/src/SystemData.h from the tree
+  (external) /home/max/Development/emulationstation-next.worktrees/m7-pl061-retirement-reobserve/external from the tree
+  (new)   /home/max/Development/emulationstation-next.worktrees/m7-pl061-retirement-reobserve/es-app/src/LaunchRetirement.cpp: borrowing the command of FileData.cpp
+  OK      /home/max/Development/emulationstation-next.worktrees/m7-pl061-retirement-reobserve/es-app/src/LaunchRetirement.cpp
+  OK      test cloud-connections-refresh.py
+  OK      test cloud-content-selection.py
+  OK      test cloud-folder-reopen.py
+  OK      test cloud-gated-row.py
+  OK      test cloud-oauth-await.py
+  OK      test cloud-oauth-lifetime.py
+  OK      test cloud-protocol-emitters.py
+  OK      test cloud-set-systems-quoting.py
+  OK      test cloud-sync-last-run.py
+  OK      test credential-quoting.py
+  OK      test gpu-governor-save.py
+  OK      test hasher-library-worker.py
+  OK      test hasher-offline-index.py
+  OK      test launch-capture-gate.py
+  OK      test launch-deferred-state.py
+  OK      test launch-retirement-reobserve.py
+  OK      test maintenance-why.py
+  OK      test run-lock-signal.py
+  OK      test wifi-profile-lifetime.py
+PASS
+exit=0

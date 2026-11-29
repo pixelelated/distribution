@@ -1,0 +1,7 @@
+A58. G2-A-06 (claude): the stage's collection under the commit lock costs one stat, not one per seal
+PASS  G2-A-06 (claude): 301 more seals in the stage cost the commit 0 more stat call(s), not one each (12 against 12, rc 0)
+FAIL  G2-A-06 (claude): old unclaimed gone; fresh kept; claimed eed7f277f5153fed6bf40a508cd866a5c5477db22b41a60f69b03df086a9045e COPIED
+FAIL  #1526 PL-037: rc 0; recorded 80185f5c9eeeeda78a1ca9f8553b55aaaa03b4eab018d56f14223af0daec6e6c; live 80185f5c9eee; stage holds a copy
+FAIL  #1526 PL-037: rc 0; Other.srm recorded 6ce60775d9d9698e94243a66f2fffd776a5d5dcde2752263be326e3a573090df; Game.srm's entry claims 80185f5c9eee (the copy 80185f5c9eee); the old copy was KEPT
+FAIL  #1526 PL-037: rc 0; the entry now 238a5ba51e0d, before 80185f5c9eee
+FAIL  #1526 PL-037: rc 0; recorded e3c4464e8ffa; stage holds a COPY

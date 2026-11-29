@@ -1,0 +1,13 @@
+BASE_REF=8c0d480e5d --old
+rc 1, rc file 2026-11-29T23:27:10Z
+PASS 1319, FAIL 9
+FAIL  #1526 PL-042: rc 0; stdout 1069188 bytes; the trace peaked at 1069188 bytes -- the whole stream kept on tmpfs
+FAIL  #1526 PL-053: rc 1; profiles: Home Wi-Fi|Wired connection 1|; deleted: NETPLAY_AP|Cafe: Guest| -- the network was forgotten by an attempt that failed
+FAIL  #1526 PL-036: 1 folder(s) at rest: 2026_11_29-232232 
+FAIL  #1526 PL-036: 1 local folder(s) at rest: 2026_11_29-232238 
+FAIL  G2-A-06 (claude): old unclaimed gone; fresh kept; claimed eed7f277f5153fed6bf40a508cd866a5c5477db22b41a60f69b03df086a9045e COPIED
+FAIL  #1526 PL-037: rc 0; recorded 80185f5c9eeeeda78a1ca9f8553b55aaaa03b4eab018d56f14223af0daec6e6c; live 80185f5c9eee; stage holds a copy
+FAIL  #1526 PL-037: rc 0; Other.srm recorded 6ce60775d9d9698e94243a66f2fffd776a5d5dcde2752263be326e3a573090df; Game.srm's entry claims 80185f5c9eee (the copy 80185f5c9eee); the old copy was KEPT
+FAIL  #1526 PL-037: rc 0; the entry now 238a5ba51e0d, before 80185f5c9eee
+FAIL  #1526 PL-037: rc 0; recorded e3c4464e8ffa; stage holds a COPY
+9 CHECK(S) FAILED, 0 SKIPPED

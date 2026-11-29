@@ -1,0 +1,28 @@
+2026-11-29T23:42:41Z
+source: bb07a6409:es-app/src/LaunchRetirement.cpp (sha256 5190794f96cdf867); test: worktree tests/launch-retirement-reobserve.py
+  [late,ok] rc=0 wall=3.05s consumes=1 FINISH UNKNOWN ms=3013 accepted=no accepted_status=
+    log: launch retirement control failed: consume; observation=0; observed terminal=1; original code=1; original status=124; cleanup signal original=0; cleanup errno=0; child reaped=1; wait status=31744
+    log: managed launch: launcher original=0; retirement=UNKNOWN
+FAIL  a late consume, then one on time: RETIRED, and the acceptance is committed
+FAIL  a late consume, then one on time: two consumes, the second read-only re-observation
+  [ok] rc=0 wall=0.07s consumes=1 FINISH RETIRED ms=25 accepted=yes accepted_status=RETIRED
+    log: managed launch: launcher original=0; retirement=RETIRED
+    log: managed retirement receipt: {"command_original":0,"stop_original":null,"stop_status":"NOT_NEEDED_ALREADY_EMPTY","status":"RETIRED","binding":{"request":{"schema":"pix-game-ticket-v2","nonce":"0123456789abcdef0123456789abcdef","unit":"es-game-0123456789abcdef0123456789abcdef.scope"},"ticket":{"dev":140,"ino":3}},"evidence":{"request":{"schema":"pix-game-ticket-v2","nonce":"0123456789abcdef0123456789abcdef","unit":"es-game-0123456789abcdef0123456789abcdef.scope"},"entry":{"nonce":"0123456789abcdef0123456789abcdef"},"outcome":{"command_original":0,"stop_original":null,"stop_status":"NOT_NEEDED_ALREADY_EMPTY","nonce":"0123456789abcdef0123456789abcdef","retirement":"RETIRED"},"command":{"nonce":"0123456789abcdef0123456789abcdef"},"launcher":{"nonce":"0123456789abcdef0123456789abcdef"}}}
+PASS  a consume on time: RETIRED with one consume, no retry
+  [refused] rc=0 wall=0.07s consumes=1 FINISH UNKNOWN ms=15 accepted=no accepted_status=
+    log: launch retirement control failed: consume; observation=0; observed terminal=1; original code=1; original status=1; cleanup signal original=0; cleanup errno=0; child reaped=1; wait status=256
+    log: managed launch: launcher original=0; retirement=UNKNOWN
+PASS  a helper that refuses every time: UNKNOWN, nothing accepted
+PASS  a helper that refuses every time: at most three consumes (1)
+PASS  a helper that refuses every time: given up inside 3 s (15 ms)
+  [late] rc=0 wall=3.06s consumes=1 FINISH UNKNOWN ms=3004 accepted=no accepted_status=
+    log: launch retirement control failed: consume; observation=0; observed terminal=1; original code=1; original status=124; cleanup signal original=0; cleanup errno=0; child reaped=1; wait status=31744
+    log: managed launch: launcher original=0; retirement=UNKNOWN
+PASS  a helper late every time: UNKNOWN, nothing accepted
+PASS  a helper late every time: given up inside 7 s, no attempt started after the window (3004 ms, 1 consumes)
+  [late,other] rc=0 wall=3.05s consumes=1 FINISH UNKNOWN ms=3004 accepted=no accepted_status=
+    log: launch retirement control failed: consume; observation=0; observed terminal=1; original code=1; original status=124; cleanup signal original=0; cleanup errno=0; child reaped=1; wait status=31744
+    log: managed launch: launcher original=0; retirement=UNKNOWN
+PASS  a retry answered with another ticket's proof: UNKNOWN, nothing accepted
+2 failure(s)
+exit=1

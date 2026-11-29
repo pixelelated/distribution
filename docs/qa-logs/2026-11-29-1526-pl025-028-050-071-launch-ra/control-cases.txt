@@ -1,0 +1,36 @@
+ai. #1526 PL-050: a launch refused before its game started leaves no ticket that blocks the next launch
+PASS  runemu's head lifts whole: the claim, the admission and game_scope_stop
+PASS  the fixture runs: the interface's begin and bind, the launcher's head admitted (rc 0)
+PASS  A: a launch during an offline-achievements change is refused with TRY AGAIN IN A MOMENT (250), and the interface's finish does not read it as retired
+FAIL  clear: {"status": "REFUSED", "reason": "unresolved-ticket"}; active: command.json,launcher.json,request.json; begin: {"status": "REFUSED", "reason": "FileExistsError"} -- every later launch was refused until reboot
+FAIL  retire: rc 0; {"status": "REFUSED", "reason": "retirement-unknown"}|retirement_rc=1|; ; clear: {"status": "REFUSED", "reason": "unresolved-ticket"}
+PASS  C: a ticket with an entry record and a populated scope is never cancelled: refused, every record kept
+PASS  D: claimed, no entry record, but the scope populated: retire stays UNKNOWN and the ticket stays
+PASS  E: another process's cancel of a claim that is not its own is refused, the claim kept
+FAIL  begin: {"status": "REFUSED", "reason": "helper-custody"}; active left: True; clear: {"status": "REFUSED", "reason": "unresolved-ticket"}
+aj. #1526 PL-027: a top-up that did not finish is tried again at the next connection, with a backoff
+PASS  a link-return top-up whose recently played pass outlives its budget ends COULDN'T FINISH, TOOK_TOO_LONG (rc 1)
+FAIL  rc 0; probes: 0; log: 2026-11-29 22:59:57 topup: no game played since the last attempt (/storage/.config/retroarch/content_history.lpl is not newer than the mark); nothing to look for, skipped| -- the card's TRY AGAIN NEXT TIME YOU'RE CONNECTED waited for a game to be played
+PASS  and once it finished, nothing is owed: 31 minutes later with nothing played, skipped before the probe (D-RA-035's one question)
+FAIL  second attempt rc 0; now rc 0; probes: 0; log: 2026-11-29 22:59:57 topup: no game played since the last attempt (/storage/.config/retroarch/content_history.lpl is not newer than the mark); nothing to look for, skipped|
+FAIL  second attempt rc 0; now rc 0; probes: 0; log: 2026-11-29 22:59:57 topup: no game played since the last attempt (/storage/.config/retroarch/content_history.lpl is not newer than the mark); nothing to look for, skipped|
+FAIL  rc 0; probes: 0; log: 2026-11-29 22:59:58 topup: no game played since the last attempt (/storage/.config/retroarch/content_history.lpl is not newer than the mark); nothing to look for, skipped|
+PASS  and a stamp from before the last attempt began owes nothing: skipped
+ak. #1526 PL-026: a ZIP's ROM entry is unpacked into RAM-backed /tmp only when it fits half of what is free
+PASS  a 1 MiB entry, under half of an 8 MiB /tmp, is unpacked and hashed as before (rc 0)
+FAIL  big: hashed copies=1 left=0 -- unpacked into RAM-backed /tmp with no bound
+FAIL  ram: hashed copies=1 (no RAM bound in this client)
+al. #1526 PL-071: turning offline achievements off keeps a HARDCORE MODE ON chosen while they were on
+PASS  a disable with hardcore untouched since the enable puts back the value from before it (was 1: on; was 0: off), D-RA-002 (rc 0)
+FAIL  hardcore on since the enable, was 0: hardcore=0 offline=0 was=- error= -- the disable turned the player's HARDCORE MODE back off
+am. #1526 PL-025: an owner start that failed or was interrupted ends the operation once the owner provably cannot act
+FAIL  rc 0; code=2 terminal=False outcome=pending phase=SUBMITTED refusal=None; next: code=75; err:  -- the next toggle answered 75 until a reboot
+FAIL  child=9 next=75 prior=SUBMITTED/None
+FAIL  rc=0 armed=1 unchanged=False owner_invocation=False -- a late owner would act on an operation its submitter had given up
+PASS  a timed-out request whose start is queued is left to its owner: SUBMITTED, not terminal, the next refused
+PASS  a failed start while an owner holds the operation's lock is left to that owner
+an. #1526 PL-028: a sign-in window's close survives a timed-out first read when its helper already exited
+FAIL  rc 0; refused:browser timeout close process differs stops=0 erased=0 receipt=False; err:  -- the close failed 'process differs' with its deadline unspent
+FAIL  refused:browser timeout close not attached stops=0 erased=0 receipt=False
+PASS  an exited helper is not proof of an empty unit: reads that time out to the deadline refuse the close, no receipt
+PASS  a live attached process that is not the helper still refuses the timed-out close

@@ -1,0 +1,36 @@
+ai. #1526 PL-050: a launch refused before its game started leaves no ticket that blocks the next launch
+PASS  runemu's head lifts whole: the claim, the admission and game_scope_stop
+PASS  the fixture runs: the interface's begin and bind, the launcher's head admitted (rc 0)
+PASS  A: a launch during an offline-achievements change is refused with TRY AGAIN IN A MOMENT (250), and the interface's finish does not read it as retired
+PASS  A: once the change is over, the next launch's clear answers CLEAR and its begin READY -- the refused launch left no ticket (#1526 PL-050)
+PASS  B: a claimed launch whose scope returned without entering is retired NOT_STARTED by game_scope_stop, and the next clear answers CLEAR (#1526 PL-050)
+PASS  C: a ticket with an entry record and a populated scope is never cancelled: refused, every record kept
+PASS  D: claimed, no entry record, but the scope populated: retire stays UNKNOWN and the ticket stays
+PASS  E: another process's cancel of a claim that is not its own is refused, the claim kept
+PASS  F: a begin refused after it made its directory takes the directory back; the next clear answers CLEAR (#1526 PL-050)
+aj. #1526 PL-027: a top-up that did not finish is tried again at the next connection, with a backoff
+PASS  a link-return top-up whose recently played pass outlives its budget ends COULDN'T FINISH, TOOK_TOO_LONG (rc 1)
+PASS  31 minutes later, nothing played since: the run that did not finish is tried again -- the probe and the recently played pass (rc 0) (#1526 PL-027)
+PASS  and once it finished, nothing is owed: 31 minutes later with nothing played, skipped before the probe (D-RA-035's one question)
+PASS  after two attempts in a row that did not finish, 31 minutes is too soon: skipped, no probe (the backoff)
+PASS  and past the hour it is tried again (#1526 PL-027)
+PASS  already written: no record, and the stamp of a top-up that failed after the last attempt began -- tried again (#1526 PL-027)
+PASS  and a stamp from before the last attempt began owes nothing: skipped
+ak. #1526 PL-026: a ZIP's ROM entry is unpacked into RAM-backed /tmp only when it fits half of what is free
+PASS  a 1 MiB entry, under half of an 8 MiB /tmp, is unpacked and hashed as before (rc 0)
+PASS  a 6 MiB entry, more than half of what the 8 MiB /tmp has free, is refused before a byte is written: a hash failure, nothing left in /tmp (#1526 PL-026)
+PASS  a 3 MiB entry on a 64 MiB tmpfs, with 2 MiB of RAM available, is refused too: the RAM bound holds where the filesystem's does not (#1526 PL-026)
+al. #1526 PL-071: turning offline achievements off keeps a HARDCORE MODE ON chosen while they were on
+PASS  a disable with hardcore untouched since the enable puts back the value from before it (was 1: on; was 0: off), D-RA-002 (rc 0)
+PASS  a HARDCORE MODE ON made while offline achievements were on is kept when they are turned off; the commit verifies (#1526 PL-071)
+am. #1526 PL-025: an owner start that failed or was interrupted ends the operation once the owner provably cannot act
+PASS  a start request that failed: the caller is told unknown (2), the operation ends REFUSED and observe proves it terminal, and the next toggle is admitted (#1526 PL-025)
+PASS  a submitter killed before its start request: the next submission ends that operation and is admitted (#1526 PL-025)
+PASS  an owner the failed request starts after all reads the ended operation under its lock and does nothing: no admission read, no write (#1526 PL-025)
+PASS  a timed-out request whose start is queued is left to its owner: SUBMITTED, not terminal, the next refused
+PASS  a failed start while an owner holds the operation's lock is left to that owner
+an. #1526 PL-028: a sign-in window's close survives a timed-out first read when its helper already exited
+PASS  a close whose first read times out after the helper exited: no stop of a gone process, the read retried, the unit proved empty, the close receipt written (#1526 PL-028)
+PASS  a helper that never attached: the retried read finds the unit populated, its stop is asked once, and the close completes when it is empty (#1526 PL-028)
+PASS  an exited helper is not proof of an empty unit: reads that time out to the deadline refuse the close, no receipt
+PASS  a live attached process that is not the helper still refuses the timed-out close

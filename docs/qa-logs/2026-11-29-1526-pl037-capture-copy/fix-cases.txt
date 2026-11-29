@@ -1,0 +1,7 @@
+A58. G2-A-06 (claude): the stage's collection under the commit lock costs one stat, not one per seal
+PASS  G2-A-06 (claude): 301 more seals in the stage cost the commit 0 more stat call(s), not one each (8 against 8, rc 0)
+PASS  G2-A-06 (claude): and it collects as before: the unclaimed seal older than ten minutes goes, a fresh one stays -- and the claimed version was never copied (#1526 PL-037)
+PASS  #1526 PL-037: an exit capture records the save's own bytes (the live file's sha256) and copies nothing into the stage (rc 0)
+PASS  #1526 PL-037: a copy an earlier build left, older than ten minutes, is collected though the save's entry still claims it (rc 0)
+PASS  #1526 PL-037: a save that changes under every read is not recorded (the guard the copy gave, kept for the read in place)
+PASS  #1526 PL-037: with the copy on, a card under the free-space floor gets no copy, and the save is recorded all the same (rc 0)

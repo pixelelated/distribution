@@ -1,0 +1,104 @@
+#!/usr/bin/python3 -I
+# QA-only timing wrapper for PL-061 (pixelelated/distribution#1526). Never shipped.
+# Bind-mounted over /usr/bin/game_retirement on a disposable VM guest; it runs
+# the real helper unchanged with runpy and appends two lines per call to
+# /storage/qa-pl061/timings.jsonl: one at entry, one at exit (or before the
+# exec of `enter`). A call killed by `timeout` or SIGALRM leaves only its
+# entry line. Times are CLOCK_BOOTTIME seconds, the clock /proc/<pid>/stat's
+# starttime counts in, so interpreter start-up is t0 - self_start.
+import time
+_t0 = time.clock_gettime(time.CLOCK_BOOTTIME)
+import os
+import sys
+import json
+import runpy
+
+REAL = "/storage/qa-pl061/game_retirement.real"
+LOG = "/storage/qa-pl061/timings.jsonl"
+TICK = os.sysconf("SC_CLK_TCK")
+
+
+def _start(pid):
+    try:
+        with open("/proc/%d/stat" % pid) as f:
+            d = f.read()
+        return int(d[d.rfind(")") + 2:].split()[19]) / TICK
+    except Exception:
+        return None
+
+
+def _comm(pid):
+    try:
+        with open("/proc/%d/comm" % pid) as f:
+            return f.read().strip()
+    except Exception:
+        return None
+
+
+def _write(rec):
+    try:
+        fd = os.open(LOG, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
+        try:
+            os.write(fd, (json.dumps(rec, separators=(",", ":")) + "\n").encode())
+        finally:
+            os.close(fd)
+    except Exception:
+        pass
+
+
+class _Tee:
+    def __init__(self, stream):
+        self.stream, self.parts = stream, []
+
+    def write(self, text):
+        self.parts.append(text)
+        return self.stream.write(text)
+
+    def flush(self):
+        return self.stream.flush()
+
+    def __getattr__(self, name):
+        return getattr(self.stream, name)
+
+
+op = sys.argv[1] if len(sys.argv) > 1 else ""
+ppid = os.getppid()
+base = {"op": op, "pid": os.getpid(), "ppid": ppid, "parent": _comm(ppid),
+        "self_start": _start(os.getpid()), "parent_start": _start(ppid), "t0": _t0}
+_write(dict(base, phase="begin"))
+# Synthetic late reply, one shot: with the flag present the next consume
+# sleeps past `timeout 3s` before the real helper runs (PL-061 demonstration).
+if op == "consume" and os.path.exists("/storage/qa-pl061/late-once"):
+    try:
+        os.unlink("/storage/qa-pl061/late-once")
+    except OSError:
+        pass
+    _write(dict(base, phase="synthetic-late"))
+    time.sleep(3.5)
+tee = _Tee(sys.stdout)
+sys.stdout = tee
+
+if op == "enter":
+    _exec = os.execvp
+
+    def _execvp(file, args):
+        _write(dict(base, phase="end", t1=time.clock_gettime(time.CLOCK_BOOTTIME), rc="exec"))
+        return _exec(file, args)
+    os.execvp = _execvp
+
+rc = 0
+try:
+    runpy.run_path(REAL, run_name="__main__")
+except SystemExit as e:
+    rc = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
+    raise
+finally:
+    status = reason = None
+    try:
+        lines = "".join(tee.parts).strip().splitlines()
+        reply = json.loads(lines[-1]) if lines else {}
+        status, reason = reply.get("status"), reply.get("reason")
+    except Exception:
+        status = "UNPARSED"
+    _write(dict(base, phase="end", t1=time.clock_gettime(time.CLOCK_BOOTTIME), rc=rc,
+                status=status, reason=reason))

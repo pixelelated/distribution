@@ -1552,7 +1552,7 @@ punch_index:
   owner_area: "sign-in window"
   where: "`packages/web/webkitgtk/package.mk:94`"
   acceptance: "Run the window unprivileged and filter non-gesture main-frame navigation, or record the trade-off. A test or VM run that fails against the round's code and passes with the fix."
-  outcome: open
+  outcome: deferred:#1531
 
 - id: PL-071
   severity: Medium
@@ -1593,79 +1593,81 @@ punch_index:
 
 ## Phase 7 resolution gate
 
+Read from commands on 2026-11-29 (`git log --grep` over `ab3dc40407..feature/m7-audit-fixes-20261129` and the ES `3582ac97ce..m7/audit-fixes-es-20261129`, and the QA logs that name each item). An item stays Open until its acceptance is met on the rebuilt image; "fixed" names the commits, not a tick.
+
 | PL | Outcome | Evidence |
 | --- | --- | --- |
-| PL-001 | Open | Phase 7 not started |
-| PL-002 | Open | Phase 7 not started |
-| PL-003 | Open | Phase 7 not started |
-| PL-004 | Open | Phase 7 not started |
-| PL-005 | Open | Phase 7 not started |
-| PL-006 | Open | Phase 7 not started |
-| PL-007 | Open | Phase 7 not started |
-| PL-008 | Open | Phase 7 not started |
-| PL-009 | Open | Phase 7 not started |
-| PL-010 | Open | Phase 7 not started |
-| PL-011 | Open | Phase 7 not started |
-| PL-012 | Open | Phase 7 not started |
-| PL-013 | Open | Phase 7 not started |
-| PL-014 | Open | Phase 7 not started |
-| PL-015 | Open | Phase 7 not started |
-| PL-016 | Open | Phase 7 not started |
-| PL-017 | Open | Phase 7 not started |
-| PL-018 | Open | Phase 7 not started |
-| PL-019 | Open | Phase 7 not started |
-| PL-020 | Open | Phase 7 not started |
-| PL-021 | Open | Phase 7 not started |
-| PL-022 | Open | Phase 7 not started |
-| PL-023 | Open | Phase 7 not started |
-| PL-024 | Open | Phase 7 not started |
-| PL-025 | Open | Phase 7 not started |
-| PL-026 | Open | Phase 7 not started |
-| PL-027 | Open | Phase 7 not started |
-| PL-028 | Open | Phase 7 not started |
-| PL-029 | Open | Phase 7 not started |
-| PL-030 | Open | Phase 7 not started |
-| PL-031 | Open | Phase 7 not started |
-| PL-032 | Open | Phase 7 not started |
-| PL-033 | Open | Phase 7 not started |
-| PL-034 | Open | Phase 7 not started |
-| PL-035 | Open | Phase 7 not started |
-| PL-036 | Open | Phase 7 not started |
-| PL-037 | Open | Phase 7 not started |
-| PL-038 | Open | Phase 7 not started |
-| PL-039 | Open | Phase 7 not started |
-| PL-040 | Open | Phase 7 not started |
-| PL-041 | Open | Phase 7 not started |
-| PL-042 | Open | Phase 7 not started |
-| PL-043 | Open | Phase 7 not started |
-| PL-044 | Open | Phase 7 not started |
-| PL-045 | Open | Phase 7 not started |
-| PL-046 | Open | Phase 7 not started |
-| PL-047 | Open | Phase 7 not started |
-| PL-048 | Open | Phase 7 not started |
-| PL-049 | Open | Phase 7 not started |
-| PL-050 | Open | Phase 7 not started |
-| PL-051 | Open | Phase 7 not started |
-| PL-052 | Open | Phase 7 not started |
-| PL-053 | Open | Phase 7 not started |
-| PL-054 | Open | Phase 7 not started |
-| PL-055 | Open | Phase 7 not started |
-| PL-056 | Open | Phase 7 not started |
-| PL-057 | Open | Phase 7 not started |
-| PL-058 | Open | Phase 7 not started |
-| PL-059 | Open | Phase 7 not started |
-| PL-060 | Open | Phase 7 not started |
-| PL-061 | Open | Phase 7 not started |
-| PL-062 | Open | Phase 7 not started |
-| PL-063 | Open | Phase 7 not started |
-| PL-064 | Open | Phase 7 not started |
-| PL-065 | Open | Phase 7 not started |
-| PL-066 | Open | Phase 7 not started |
-| PL-067 | Open | Phase 7 not started |
-| PL-068 | Open | Phase 7 not started |
-| PL-069 | Open | Phase 7 not started |
-| PL-070 | Open | Phase 7 not started |
-| PL-071 | Open | Phase 7 not started |
-| PL-072 | Open | Phase 7 not started |
-| PL-073 | Open | Phase 7 not started |
-| PL-074 | Open | Phase 7 not started |
+| PL-001 | Open | Fixed by `54c1e5c318` (#1522), in no image yet. The keyboard walk is owed. |
+| PL-002 | Open | Fixed, in no image yet. Commits naming it: `581145018d`, `86e700b7ae`. QA log: `2026-11-29-1526-pl002-match`. |
+| PL-003 | Open | Fixed, in no image yet. Commits naming it: `86e700b7ae`. QA log: `2026-11-29-1526-pl002-match`. |
+| PL-004 | Open | Fixed, in no image yet. Commits naming it: `63cb4bdd3f`. QA log: `2026-11-29-1526-pl004-dolphin-card`. |
+| PL-005 | Open | Fixed, in no image yet. Commits naming it: `9838a3a0b2`. |
+| PL-006 | Open | Fixed, in no image yet. Commits naming it: `3dd7196865`, `8c2a48184b`. QA log: `2026-11-29-1526-pl006-admission`. |
+| PL-007 | Open | Fixed, in no image yet. Commits naming it: ES `3eb03111b`. |
+| PL-008 | Open | Fixed, in no image yet. Commits naming it: `598ebe888f`. QA log: `2026-11-29-1526-pl008-009-phone-delivery`. |
+| PL-009 | Open | Fixed, in no image yet. Commits naming it: `a29c434cf9`, `2b2ffea653`. QA log: `2026-11-29-1526-pl008-009-phone-delivery`. |
+| PL-010 | Open | Fixed, in no image yet. Commits naming it: ES `48cbcab42`, `4f37b275e`. |
+| PL-011 | Open | Fixed, in no image yet. Commits naming it: ES `3edf0bcfc`. |
+| PL-012 | Open | Fixed, in no image yet. Commits naming it: ES `94acd05ca`. |
+| PL-013 | Open | Fixed, in no image yet. Commits naming it: `6c7e8ebe51`, `1897cf2a43`. QA log: `2026-11-29-1526-pl013-exit-hotkey`. |
+| PL-014 | Open | Fixed, in no image yet. Commits naming it: `432fdd044d`. QA log: `2026-11-29-1526-pl014-settings-upload`. |
+| PL-015 | Open | Fixed, in no image yet. Commits naming it: `212fed3ff5`; ES `62863458e`. QA log: `2026-11-29-1526-pl015-bucket-saves`. |
+| PL-016 | Open | Fixed, in no image yet. Commits naming it: `b9f2a42528`; ES `1fa1c97d6`. QA log: `2026-11-29-1526-pl016-saves-card`. |
+| PL-017 | Open | Fixed, in no image yet. Commits naming it: `6bf2398fa5`, `ff34eb1e49`. QA log: `2026-11-29-1526-pl017-steam-extract`. |
+| PL-018 | Open | Fixed, in no image yet. Commits naming it: `a49d9212a9`. QA log: `2026-11-29-1526-pl018-steam-root`. |
+| PL-019 | Open | Fixed, in no image yet. Commits naming it: ES `126f9bcb7`. QA log: `2026-11-29-1526-pl019-media-credentials`. |
+| PL-020 | Open | Fixed, in no image yet. Commits naming it: `dfb55d9c5e`. QA log: `2026-11-29-1526-pl020-057-build-identity`. |
+| PL-021 | Open | Fixed, in no image yet. Commits naming it: `dd19dc34a7`. |
+| PL-022 | Open | Fixed, in no image yet. Commits naming it: `9a05aa9888`. QA log: `2026-11-29-1526-pl022-mangohud-sources`. |
+| PL-023 | Open | Fixed by `63cb4bdd3f`, merged by `fd3fdab21e`, which names it; in no image yet. QA log `2026-11-29-1526-pl004-dolphin-card`. |
+| PL-024 | Open | Fixed, in no image yet. Commits naming it: `fff98aafd8`. QA log: `2026-11-29-1526-pl024-ssh-mdns`. |
+| PL-025 | Open | Fixed, in no image yet. Commits naming it: `c8b4eec48d`. QA log: `2026-11-29-1526-pl025-028-050-071-launch-ra`. |
+| PL-026 | Open | Fixed, in no image yet. Commits naming it: `4d062da570`. QA log: `2026-11-29-1526-pl025-028-050-071-launch-ra`. |
+| PL-027 | Open | Fixed, in no image yet. Commits naming it: `2fef925c20`. QA log: `2026-11-29-1526-pl025-028-050-071-launch-ra`. |
+| PL-028 | Open | Fixed, in no image yet. Commits naming it: `252a813cee`. QA log: `2026-11-29-1526-pl025-028-050-071-launch-ra`. |
+| PL-029 | Open | Fixed, in no image yet. Commits naming it: `902ce6a999`, `e56ceff0df`. QA log: `2026-11-29-1526-pl029-035-cloud-saves`. |
+| PL-030 | Open | Fixed, in no image yet. Commits naming it: `8c0d480e5d`. QA log: `2026-11-29-1526-pl030-capture-journal`. |
+| PL-031 | Open | The ES half (the reason passed through) by ES `1fa1c97d6`; the distribution half (the archive list, not the folder) by `432fdd044d`, PL-014's commit, which does not name it. A suite case for the rotated archives, with a control at the round, is being added. In no image yet. |
+| PL-032 | Open | Fixed, in no image yet. Commits naming it: `170f570d4a`. QA log: `2026-11-29-1526-pl029-035-cloud-saves`. |
+| PL-033 | Open | Fixed, in no image yet. Commits naming it: `bb837cd544`. QA log: `2026-11-29-1526-pl029-035-cloud-saves`. |
+| PL-034 | Open | Fixed, in no image yet. Commits naming it: `a29c434cf9`. QA log: `2026-11-29-1526-pl029-035-cloud-saves`. |
+| PL-035 | Open | Fixed, in no image yet. Commits naming it: `ea268c8d5b`. QA log: `2026-11-29-1526-pl029-035-cloud-saves`. |
+| PL-036 | Open | Fixed, in no image yet. Commits naming it: `effa9c61f7`. QA logs: `2026-11-29-1526-pl036-042-053`, `2026-11-29-1526-pl037-capture-copy`. |
+| PL-037 | Open | Fixed, in no image yet. Commits naming it: `8af9bd4a9d`, `88572c9f51`. QA logs: `2026-11-29-1526-pl037-capture-copy`, `2026-11-29-1526-pl036-042-053`. |
+| PL-038 | Open | Fixed, in no image yet. Commits naming it: `86e700b7ae`. QA log: `2026-11-29-1526-pl002-match`. |
+| PL-039 | Open | Fixed, in no image yet. Commits naming it: `4260f1c848`. QA log: `2026-11-29-1526-pl039-media-folders`. |
+| PL-040 | Open | Fixed, in no image yet. Commits naming it: `7acab3db42`, `1e9d681030`. QA logs: `2026-11-29-1526-pl040-041-043-content`, `2026-11-29-1526-pl045-redaction`. |
+| PL-041 | Open | Fixed, in no image yet. Commits naming it: `1e9d681030`. QA log: `2026-11-29-1526-pl040-041-043-content`. |
+| PL-042 | Open | Fixed, in no image yet. Commits naming it: `1e42e0ef48`. QA logs: `2026-11-29-1526-pl036-042-053`, `2026-11-29-1526-pl037-capture-copy`. |
+| PL-043 | Open | Fixed, in no image yet. Commits naming it: `1e9d681030`. QA log: `2026-11-29-1526-pl040-041-043-content`. |
+| PL-044 | Open | Fixed, in no image yet. Commits naming it: `86e700b7ae`. QA log: `2026-11-29-1526-pl002-match`. |
+| PL-045 | Open | Fixed, in no image yet. Commits naming it: `7acab3db42`. QA log: `2026-11-29-1526-pl045-redaction`. |
+| PL-046 | Open | Fixed, in no image yet. Commits naming it: `041f0fca2f`. QA log: `2026-11-29-1526-pl046-sync-choice`. |
+| PL-047 | Open | Fixed, in no image yet. Commits naming it: `ba669cfd60`; ES `63d506388`. QA log: `2026-11-29-1526-pl047-nested-folders`. |
+| PL-048 | Open | Fixed, in no image yet. Commits naming it: `dd19dc34a7`, `53f7c884af`. QA log: `2026-11-29-1526-pl048-052-boot-check`. |
+| PL-049 | Open | Fixed, in no image yet. Commits naming it: `c41cc7c813`, `770ee5db1d`. QA log: `2026-11-29-1526-pl049-restore-flush`. |
+| PL-050 | Open | Fixed, in no image yet. Commits naming it: `d013c77747`. QA log: `2026-11-29-1526-pl025-028-050-071-launch-ra`. |
+| PL-051 | Open | Fixed, in no image yet. Commits naming it: `c41cc7c813`. |
+| PL-052 | Open | Fixed, in no image yet. Commits naming it: `53f7c884af`. QA log: `2026-11-29-1526-pl048-052-boot-check`. |
+| PL-053 | Open | Fixed, in no image yet. Commits naming it: `97996b9d84`, `2bff4c70ce`. QA logs: `2026-11-29-1526-pl036-042-053`, `2026-11-29-1526-pl037-capture-copy`. |
+| PL-054 | Open | Fixed, in no image yet. Commits naming it: `515fd4d0f0`. QA log: `2026-11-29-1526-pl054-hang-policy`. |
+| PL-055 | Open | Fixed, in no image yet. Commits naming it: `24dc965a78`. QA log: `2026-11-29-1526-pl055-059-steam`. |
+| PL-056 | Open | Fixed, in no image yet. Commits naming it: `da991f2b45`. QA log: `2026-11-29-1526-pl055-059-steam`. |
+| PL-057 | Open | Fixed, in no image yet. Commits naming it: `05b5d82851`. QA log: `2026-11-29-1526-pl020-057-build-identity`. |
+| PL-058 | Open | Fixed, in no image yet. Commits naming it: `a4522e5c85`. QA log: `2026-11-29-1526-pl055-059-steam`. |
+| PL-059 | Open | Fixed, in no image yet. Commits naming it: `6bf2398fa5`. QA log: `2026-11-29-1526-pl055-059-steam`. |
+| PL-060 | Open | Fixed, in no image yet. Commits naming it: ES `9d7cefa6b`. QA log: `2026-11-29-1526-pl060-069-es`. |
+| PL-061 | Open | Fixed, in no image yet. Commits naming it: ES `87ba812fc` (D-SYS-015). QA log: `2026-11-29-1526-pl061-retirement-reobserve`. |
+| PL-062 | Open | Fixed, in no image yet. Commits naming it: ES `a321d8186`. QA log: `2026-11-29-1526-pl060-069-es`. |
+| PL-063 | Open | Fixed, in no image yet. Commits naming it: ES `012fe9693`. QA log: `2026-11-29-1526-pl060-069-es`. |
+| PL-064 | Open | Fixed, in no image yet. Commits naming it: ES `3f8310c83`. QA logs: `2026-11-29-1526-pl048-052-boot-check`, `2026-11-29-1526-pl060-069-es`, `2026-11-29-1526-pl064-wifi-typed-join`. |
+| PL-065 | Open | Fixed, in no image yet. Commits naming it: ES `3d8a35d0c`. QA log: `2026-11-29-1526-pl060-069-es`. |
+| PL-066 | Open | Fixed, in no image yet. Commits naming it: ES `bb07a6409`. |
+| PL-067 | Open | Fixed, in no image yet. Commits naming it: ES `5023f970e`, `f0b65bede`. QA log: `2026-11-29-1526-pl060-069-es`. |
+| PL-068 | Open | Fixed, in no image yet. Commits naming it: ES `5023f970e`. QA log: `2026-11-29-1526-pl060-069-es`. |
+| PL-069 | Open | Fixed, in no image yet. Commits naming it: ES `b54d91144`. QA log: `2026-11-29-1526-pl060-069-es`. |
+| PL-070 | Deferred | #1531, the owner's decision D-NET-020: the sign-in window ships in 0.0.1 as it is, and its hardening goes into the next release. |
+| PL-071 | Open | Fixed, in no image yet. Commits naming it: `c0fc1885a3`. QA log: `2026-11-29-1526-pl025-028-050-071-launch-ra`. |
+| PL-072 | Open | Phase 7 not started. |
+| PL-073 | Open | Phase 7 not started. |
+| PL-074 | Open | Phase 7 not started. |

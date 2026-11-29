@@ -1,0 +1,7 @@
+batch 6, head 97996b9d84 (rc 1, rc file 2026-11-29T23:37:49Z, PASS 1358, FAIL 1)
+PASS  #1526 PL-053: a profile a killed attempt left is removed at the next connect to that network, and one whose attempt still runs is left (rc 0)
+FAIL  #1526 PL-037: rc 0; recorded 80185f5c9eee; stage holds none
+
+batch 6 control, BASE_REF=62f4d5c5dd --old (rc 1, rc file 2026-11-29T23:47:25Z, PASS 1357, FAIL 2)
+FAIL  #1526 PL-053: rc 0; profiles: Home Wi-Fi|Wired connection 1|Cafe: Guest.wifictl-946412|Cafe: Guest.wifictl-946413|Cafe: Guest|; deleted: NETPLAY_AP|Cafe: Guest| -- the killed attempt's profile, the key in it, is still saved
+FAIL  #1526 PL-037: rc 0; recorded 80185f5c9eee; stage holds none

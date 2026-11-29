@@ -1444,3 +1444,11 @@ cleanup helper is archived in
 `docs/qa-logs/2026-10-13-es-trim-comparison/fixtures/clear-owned-mounts.py`; it
 accepts only that disposable guest's named paths, not arbitrary live-device
 mounts. Never replay its retired owner.
+
+The guest's busybox `mount -o private <file>` refuses a file bind
+("can't find in fstab", EINVAL). Make it private with `mount(2)`
+(`MS_PRIVATE`, through Python's ctypes), as the PL-061 measurement did
+(`docs/qa-logs/2026-11-29-1526-pl061-retirement-reobserve/`, #1526). A
+wrapper over a helper that pins its own sha256 at a ticket's start, as
+`game_retirement` does, is mounted or rewritten only while no ticket is
+active.

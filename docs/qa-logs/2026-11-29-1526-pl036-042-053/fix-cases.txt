@@ -1,0 +1,10 @@
+PASS  #1526 PL-042: a 1 MB stats stream reaches stdout whole (1069188 bytes) while the guard's trace peaks at 178003 bytes, under 256 KiB
+PASS  #1526 PL-042: and a transfer that goes silent is still ended (124), the guard's folder gone
+PASS  #1526 PL-053: a connect that fails keeps the saved profile it was for (rc 1)
+PASS  #1526 PL-053: a connect that succeeds leaves one profile under the network's name, active, and no temporary one (rc 0)
+PASS  #1526 PL-053: a first connect to a new network saves it under its name (rc 0)
+PASS  #318 D-UI-118: connect with wifi.ssid=Cafe and no key brings the saved profile up (connection up id Cafe), deletes nothing and rebuilds nothing -- the key the profile holds is kept
+PASS  #318 D-UI-118: a keyed connect of a network with no profile goes straight to device wifi connect (no connection up tried) and then sets wifi-sec.psk-flags 0 on the new profile, which holds the key
+PASS  #318 D-UI-118: a keyed connect of a saved network (the picker's WI-FI KEY page for a network whose key changed) replaces its profile with the typed key: deleted, device wifi connect, psk-flags 0, the profile holds the new key
+PASS  #1526 PL-036: ten replaced-saves folders at rest, not one -- this run's and the nine newest others by name; the oldest (2020_01_01) pruned
+PASS  #1526 PL-036: and ten local replaced folders at rest, the oldest by name pruned
