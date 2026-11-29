@@ -41,3 +41,9 @@
 - **What is committed:**
   - The packets' `.diff` files are **not committed or pushed**. The round's head and the EmulationStation source are not published, and publication is Max's decision. Sending them to the two seats is the audit itself, as in September and October.
   - Only the text records go on `next`: this log, the notes, the briefs, the source manifests and the probes. Each manifest carries its packet's sha256.
+
+### [Phase 2] 05:05 — The 32 calls started
+
+- **Build 29** (the PC image of `ab3dc40407`, run `20261129T015638Z-f922c8f6`) ended rc 0 at 05:02 UTC, 649/649. Its EmulationStation binary (`emulationstation-m7-20261129-ffabb248901c`, stamped 04:14 UTC) carries the #1518 strings, so the fix the packets show has now been through a compiler.
+- **The dispatch started at 05:03:08 UTC**, four calls at a time: `/workspace/tmp/rocknix-session/audit-dispatch/dispatch.sh`, pid 682993 (setsid), progress in `progress.log` beside it, its end in `rc` and `ok-count`. Harness waiter `bpg4g9105` fires when `rc` is written or the dispatch dies. If the session ends the waiter goes with it; the script resumes, skipping calls that hold rc 0.
+- **Started later than it could have:** the waiter for the EmulationStation step looked for `[DONE] build emulationstation:target`, and the log writes `install` for a package built as a dependency. It fell through to the build's end, about 48 minutes after the step. Friction line, #1520.
