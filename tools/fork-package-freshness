@@ -13,8 +13,8 @@
 # LOCAL; 1 when any is BEHIND; 2 when any could not be checked (UNKNOWN):
 # a check that cannot run has not passed (engineering-practices.md).
 #
-# Which packages: every package.mk on HEAD_REF (next) that is absent on
-# BASE_REF (upstream/next) -- the fork added it -- plus EXTRA_PACKAGES,
+# Which packages: every package.mk on HEAD_REF (the tree's HEAD) that is
+# absent on BASE_REF (upstream/next) -- the fork added it -- plus EXTRA_PACKAGES,
 # recipes the fork owns although upstream carries a copy. Maintainer,
 # 2026-09-20 (fork #227, D-WORKFLOW-024): "we should also make sure that
 # packages we're introducing into the system are up to date ... it's a good
@@ -41,7 +41,14 @@ set -uo pipefail
 # FRESHNESS_ROOT: the working tree whose recipes are read (rc-preflight
 # --tree passes it with FRESHNESS_HEAD and FRESHNESS_BASE, #1460).
 ROOT=${FRESHNESS_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
-HEAD_REF=${FRESHNESS_HEAD:-next}
+# The list is the tree's own HEAD against upstream/next. Until #1521 the head
+# defaulted to `next` while the recipes came from ROOT, so the tool run from
+# a build tree listed next's packages and reported 26 of them as having no
+# package.mk (#1460's defect, met again on 2026-11-29). In the primary
+# checkout on next, HEAD is next and the list is unchanged.
+HEAD_REF=${FRESHNESS_HEAD:-$(git -C "$ROOT" rev-parse --verify -q HEAD)} \
+    || { echo "fork-package-freshness: $ROOT has no HEAD to list packages from; set FRESHNESS_HEAD" >&2; exit 2; }
+[ -n "$HEAD_REF" ] || { echo "fork-package-freshness: $ROOT has no HEAD to list packages from; set FRESHNESS_HEAD" >&2; exit 2; }
 BASE_REF=${FRESHNESS_BASE:-upstream/next}
 EXTRA_PACKAGES="projects/ROCKNIX/packages/network/rclone"
 

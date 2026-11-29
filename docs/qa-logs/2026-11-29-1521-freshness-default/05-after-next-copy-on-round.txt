@@ -1,0 +1,31 @@
+$ FRESHNESS_ROOT=<round> tools/fork-package-freshness --list   # next's copy, after
+packages/compress/brotli
+packages/devel/ruby
+packages/devel/unifdef
+packages/graphics/openjpeg
+packages/graphics/woff2
+packages/network/glib-networking
+packages/security/libtasn1
+packages/sysutils/dmidecode
+packages/sysutils/qrencode
+packages/sysutils/ryzenadj
+packages/web/libpsl
+packages/web/libsoup
+packages/web/webkitgtk
+projects/ROCKNIX/devices/GENERIC_X64/packages/atk
+projects/ROCKNIX/packages/apps/gamescope-glm
+projects/ROCKNIX/packages/apps/gamescope-stb
+projects/ROCKNIX/packages/apps/mangohud-vulkan-headers
+projects/ROCKNIX/packages/apps/mangohud-vulkan-utility-libraries
+projects/ROCKNIX/packages/graphics/glslang
+projects/ROCKNIX/packages/graphics/harfbuzz-icu
+projects/ROCKNIX/packages/graphics/spirv-headers
+projects/ROCKNIX/packages/multimedia/gstreamer/gst-plugins-bad
+projects/ROCKNIX/packages/network/cloud-signin-window
+projects/ROCKNIX/packages/network/raofflineproxy-libchdr
+projects/ROCKNIX/packages/network/raofflineproxy-rcheevos
+projects/ROCKNIX/packages/network/raofflineproxy
+projects/ROCKNIX/packages/rust/cbindgen
+projects/ROCKNIX/packages/security/gnutls
+projects/ROCKNIX/packages/network/rclone
+exit 0

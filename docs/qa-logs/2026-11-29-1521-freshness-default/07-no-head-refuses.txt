@@ -1,0 +1,3 @@
+$ FRESHNESS_ROOT=<a repository with no commit> tools/fork-package-freshness --list   # refuses
+fork-package-freshness: /workspace/tmp/fpf-nohead.8XOV has no HEAD to list packages from; set FRESHNESS_HEAD
+exit 2
