@@ -8,7 +8,7 @@ Read the [M7 milestone](https://github.com/pixelelated/distribution/milestone/7)
 
 ## Current focus
 
-**00000000000000000000000000000000000000000000000. Newest (2026-11-29T14:06Z): Phase 7 of the release audit (#1526): eleven Highs fixed on local branches, each with a VM or host proof; nothing ticked until the rebuilt image.**
+**00000000000000000000000000000000000000000000000. Newest (2026-11-29T14:06Z): Phase 7 of the release audit (#1526): the Critical (#1522) and 14 of the 18 Highs have fixes on local branches (PL-002, 003, 005, 006, 007, 010, 011, 012, 013, 014, 015, 017, 018, 019); PL-004, 008, 009 and 016 are open; nothing ticked until the rebuilt image.**
 - **Fix branches (local, not pushed):** distribution `feature/m7-audit-fixes-20261129` (worktree `m7-audit-fixes-20261129`, head `86ecf32061`); ES `m7/audit-fixes-es-20261129` (worktree `~/Development/emulationstation-next.worktrees/m7-audit-fixes-es-20261129`, head `48cbcab42`).
 - **Done today, with the QA log on next (`docs/qa-logs/2026-11-29-1526-*`):**
   - PL-002/003/038/044 MATCH;
