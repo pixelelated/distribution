@@ -8,6 +8,30 @@ Read the [M7 milestone](https://github.com/pixelelated/distribution/milestone/7)
 
 ## Current focus
 
+**00000000000000000000000000000000000000000000000. Newest (2026-11-29T14:06Z): Phase 7 of the release audit (#1526): eleven Highs fixed on local branches, each with a VM or host proof; nothing ticked until the rebuilt image.**
+- **Fix branches (local, not pushed):** distribution `feature/m7-audit-fixes-20261129` (worktree `m7-audit-fixes-20261129`, head `86ecf32061`); ES `m7/audit-fixes-es-20261129` (worktree `~/Development/emulationstation-next.worktrees/m7-audit-fixes-es-20261129`, head `48cbcab42`).
+- **Done today, with the QA log on next (`docs/qa-logs/2026-11-29-1526-*`):**
+  - PL-002/003/038/044 MATCH;
+  - PL-013 exit hotkey;
+  - PL-014 settings upload;
+  - PL-006 gate (patch 040 and a lifecycle case);
+  - PL-015 bucket saves folder (rule corrected);
+  - PL-017 Steam extractor (agent, merged; follow-up pins #1529);
+  - PL-018 Steam folder order;
+  - PL-019 ScreenScraper media verification (D-NET-019).
+- **Done today, ES, syntax-checked, walks owed:** PL-010 worker lifetimes (an ASan race test owed), PL-011 play-through permission, PL-012 index setting.
+- **Running:** two agents in their own worktrees. PL-004 Dolphin card adoption is on `feature/m7-pl004-dolphin-card`. PL-008 and the PIN and French parts of PL-009 are on `feature/m7-pl008-phone-delivery`. When each reports, verify its harness yourself, merge into the fix branch, file the QA log on next, and remove the worktree with `tools/fork-worktree remove`.
+- **Next:**
+  - PL-016: an on-device way out of the changed-card refusal. This is interface work that refines D-CLOUD-054 and needs a register row and French.
+  - The walks: PL-001 keyboard, PL-007 CREATE IT, PL-011, PL-012.
+  - The Mediums in the fork's lanes.
+  - Then: a new ES route and round head; swap the arm64 DuckStation copy back (#1511); a cold build of the set; vm-qa and frame-diff; the rehearsals; an audit of the fixes; `rc-preflight`.
+- **Filed today:** #1527 (the round's and next's fork tools drift; 24 tools), #1528 (incident: `set -e` stops nothing in the Bash tool; the rule is in `engineering-practices.md`), #1529 (the Steam installer's remaining pins). **Closed:** #1524.
+- **NEEDS MAX:**
+  - 13:32Z: remove the stray `/home/max/.git` (4.0 GB) that an empty `cd` left. The harness refused my removal.
+  - D-NET-012 is still open.
+- **No QEMU is up.** Backends: WebDAV :9010, MinIO :9012.
+
 **0000000000000000000000000000000000000000000000. Newest (2026-11-29T13:01Z): the release audit's Phases 4.5 to 6 are done; punch list #1526 (74 items); Phase 7 (the fixes) is next. #1455 closed.**
 - **Audit (#555):** records in `docs/audits/2026_11_29-milestone-m7-release-candidate/` on `next` (`c63be5726a`, `37240dbeb8`). Both seats' blind passes (1,261 findings) and refutation passes (3 calls) are graded, with eight VM runs on build 29.
   - **Punch list:** #1526, 74 items: 1 Critical (#1522, fix `54c1e5c318` prepared, uncompiled), 18 High, 52 Medium, 3 Low sweeps.
