@@ -1,0 +1,13 @@
+=== 05:14:04 case cleared, language fr, candidate pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261129T015640Z.gab3dc4040700-from-ROCKNIX.tar
+up: a (pid 758590, ssh :10022, serial /tmp/rocknix-qemu-serial.sock, mac 52:54:00:52:4E:58)
+up: b (pid 758768, ssh :10023, serial /tmp/rocknix-qemu-serial-b.sock, mac 52:54:00:52:4E:59)
+ready: a on bcc866f1f3 over ssh :10022 (answered after 0s)
+ready: b on bcc866f1f3 over ssh :10023 (answered after 0s)
+=== 05:14:49 old BUILD_ID bcc866f1f3143b3040947777f5e9098cecdaf8b4
+=== 05:14:50 seeded: global.bootgame.path=/storage/roms/Bootgame.nes global.bootgame.cmd=/usr/bin/runemu.sh /storage/roms/Bootgame.nes -Pnes --core=nestopia --emulator=retroarch --controllers="%CONTROLLERSCONFIG%" system.
+=== 05:16:19 first boot after the update: BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983
+captured /workspace/tmp/rocknix-session/1518-proof/cleared-fr/first-boot.png
+=== 05:16:29 keys after: ...
+down: owned QEMU exited (pid 758590)
+down: owned QEMU exited (pid 758768)
+=== 05:16:29 done
