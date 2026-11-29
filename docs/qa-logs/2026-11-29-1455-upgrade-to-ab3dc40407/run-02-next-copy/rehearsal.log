@@ -1,0 +1,83 @@
+=== 05:19:12 backend: running: webdav /home/max/.cache/rocknix-cloud-qa/data port 9010 (11 files)
+up: webdav already serving /home/max/.cache/rocknix-cloud-qa/data on port 9010
+=== 05:19:12 pair up from pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261128T222143Z.gbcc866f1f314-from-ROCKNIX.img.gz
+up: a (pid 793423, ssh :10022, serial /tmp/rocknix-qemu-serial.sock, mac 52:54:00:52:4E:58)
+up: b (pid 793485, ssh :10023, serial /tmp/rocknix-qemu-serial-b.sock, mac 52:54:00:52:4E:59)
+ready: a on bcc866f1f3 over ssh :10022 (answered after 0s)
+ready: b on bcc866f1f3 over ssh :10023 (answered after 0s)
+old build id: bcc866f1f3143b3040947777f5e9098cecdaf8b4
+PASS old build id read
+PASS storage ready in boot 51d85daa-7647-412a-955d-8a061f57c68b after 1 poll(s)
+=== 05:19:56 seed state on guest a
+896328f710dfdca44b7eb460c7d07929ef6ae0b8c500d421cf092983bb606e01  savestates/nes/Rehearsal.state.auto
+87150510fb0b9ff7ad2a58772668f9b9ec228d89d478b1c057458b65072b6cdf  savestates/nes/Rehearsal.state1
+f396db6c38ec6e2d235392ba5fe2ec03fe19b0b959ce5f49b841d5ccca004007  savestates/nes/Rehearsal.state2
+86ed4e07c7bbc7930d36b5d1965c23deb0fb40033a4dfad5f22aafa1658aa1b2  nes/Rehearsal.srm
+PASS four seeded files exist
+PASS set_setting is a function on the guest
+PASS setting reads back before the update
+=== 05:19:56 link the local WebDAV backend
+PASS backend gave an rclone.conf
+remote: qa-cloud:
+PASS guest sees one remote
+OK /Rehearsal/Saves
+saves remote before: SAVES_REMOTE="/Rehearsal/Saves" (/storage/.config/cloud_sync.conf)
+PASS saves remote set before the update
+PASS rclone (previous) lists the remote
+=== 05:19:58 a settings backup
+2026_11_29-001958-GENERIC-X64-ROCKNIX_SETTINGS.tar.gz
+backups before: 1
+=== 05:19:59 seed what the retired GENERIC_X64 quirks left in /storage (#307 PL-019)
+PASS retired quirk files seeded before the update
+=== 05:19:59 seed a RetroArch cfg an owner changed, on a vulkan-era cfg (#307 PL-034, #308 claude F-VM-11)
+PASS RetroArch cfg seeded before the update
+=== 05:19:59 seed what older builds left that the new one reads differently (#1455 criterion 3)
+2026/11/29 00:19:59 NOTICE: webdav root 'Rehearsal': --checksum is in use but the source and destination have no hashes in common; falling back to --size-only
+PASS older-state seeds in place before the update
+PASS the seeded migration record is readable before the update
+PASS a boot game stored with no proof before the update (#1518)
+NOTE new default save rules merged: already true before the update, so this previous image does not exercise it
+=== 05:20:00 stage pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261129T015640Z.gab3dc4040700-from-ROCKNIX.tar and reboot guest a
+total 2106952
+drwxr-xr-x    2 root     root          4096 Nov 29 00:20 .
+drwxr-xr-x   20 root     root          4096 Nov 29 00:19 ..
+-rw-r--r--    1 root     root     2157506560 Nov 29 00:20 pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261129T015640Z.gab3dc4040700-from-ROCKNIX.tar
+kex_exchange_identification: read: Connection reset by peer
+=== 05:21:28 guest a back after 3 polls
+PASS new build id is ab3dc40407
+PASS storage ready in boot dacb2819-08c5-44a8-a336-57db859edae0 after 1 poll(s)
+PASS saves and save states byte-identical
+PASS marker file kept
+PASS setting kept
+PASS active rclone remote kept
+PASS active selection bytes/presence kept
+PASS rclone (new) lists the remote
+PASS saves remote kept
+PASS cloud conf gained the new defaults, kept the old values
+PASS backup archive kept
+PASS update queue empty
+PASS retired quirk files taken back after the update (#307 PL-019)
+PASS and the owner's file beside them kept
+PASS RetroArch fullscreen size set by hand kept, driver moved to gl (#307 PL-034, #308 claude F-VM-11)
+PASS retired cloud move's record left untouched
+PASS cloud layout marker left as it was
+PASS dropped LAYOUT_KEEP kept as the owner's line
+PASS every system.cfg line from before the update kept (but system.suspend.dpms, #1457, and the boot game's command, #1518)
+PASS legacy soundenable migrated, the old keys kept
+PASS missing hide_cursor appended
+PASS ES collection list saved under the old default kept
+PASS a boot game stored with no proof is sealed again for the next boot, path kept (#1518)
+PASS and its old command was not started at the first boot (#1518)
+system.cfg after: ngpc.integerscale 0, wifi.country 0 (no merge of new defaults is expected)
+=== 05:21:31 a saves backup on the updated guest, over the older state
+cloud_backup --saves-only rc: 0
+PASS saves backup completes on the updated guest
+PASS new default save rules merged
+PASS owner's rule kept, ahead of the catch-all
+PASS release check #226: one libcairo.so.2.* (pango's fetched cairo is gone)
+PASS release check #226: libcairo.so.2 is a link to that one file (#226 box 1; the seat's G-10 under #258)
+rclone after: rclone v1.76.0
+=== 05:21:41 pair down
+down: owned QEMU exited (pid 793423)
+down: owned QEMU exited (pid 793485)
+=== 05:21:41 RESULT PASS
