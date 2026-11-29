@@ -8,6 +8,29 @@ Read the [M7 milestone](https://github.com/pixelelated/distribution/milestone/7)
 
 ## Current focus
 
+**0000000000000000000000000000000000000000000000. Newest (2026-11-29T13:01Z): the release audit's Phases 4.5 to 6 are done; punch list #1526 (74 items); Phase 7 (the fixes) is next. #1455 closed.**
+- **Audit (#555):** records in `docs/audits/2026_11_29-milestone-m7-release-candidate/` on `next` (`c63be5726a`, `37240dbeb8`). Both seats' blind passes (1,261 findings) and refutation passes (3 calls) are graded, with eight VM runs on build 29.
+  - **Punch list:** #1526, 74 items: 1 Critical (#1522, fix `54c1e5c318` prepared, uncompiled), 18 High, 52 Medium, 3 Low sweeps.
+  - **The generator:** `/workspace/tmp/rocknix-session/audit-m7-punch.py`. Edit its lists, then rerun it into `05-punch-list.md`, so the Markdown and the YAML index stay one source.
+  - **Working notes:** `/workspace/tmp/rocknix-session/audit-verification.md`. Its sections are folded into 02.
+  - **VM proof scripts and logs:** `/workspace/tmp/rocknix-session/vm-owed/` (n-3, f-d6a-03, g-05, f-d7-06 + case C, n-1, n-5, n-1b).
+  - **Lint:** `tools/lint-audit-artifacts --phase pre-issue --issue 1526` passes everything but the review plan's shape (#1525, filed).
+- **Waiting on Max:** D-NET-012, the phone keyboard page's plain HTTP (NEEDS MAX at 09:15Z, comment on #316).
+- **Watch item:** N-5 (one sign-in refused after a reboot; not reproduced in a six-step diagnosis or an exact replay).
+- **Filed today after 06:30:** #1524 (the rehearsal tool's copies diverged; merged on `next` `006d2f1965`; the fix-branch criterion is open), #1525, #1526.
+- **Closed:** #1455 (all three devices pass `rc-preflight --only upgrade-start` over build 29).
+- **672a7c995f PC:** accepted (two PC-only bootloader FAILs, as build 29); admission consumed (`eb9e7404`).
+- **Friction logged:** the usage-limit stall from about 10:00 to 12:30 UTC (too many parallel Opus agents; one nested six more); the VM harness failures (a QA leftover folder, a `set -u` helper); the rehearsal tool's two copies; audit figures typed before they were counted.
+- **Next (Phase 7):** fixes on `feature/m7-audit-fixes-20261129` (worktree `m7-audit-fixes-20261129`) in #1526's order:
+  1. #1522, then the keyboard walk;
+  2. the match group, in G-02's order;
+  3. the gate (N-1, F-D3c-01);
+  4. the other Highs;
+  5. the Mediums in the fork's lanes.
+  
+  Every new piece of work gets its issue (#1526's items carry it). Then: a new ES route and round head, swap the arm64 DuckStation copy back (#1511), a cold build of the set (PC, H700, SM8550), the VM proofs, and the rehearsals again.
+- **No QEMU is up; no build is running.** Backends up: WebDAV :9010 and MinIO :9012 (`tools/cloud-test-backend`).
+
 **000000000000000000000000000000000000000000000. Newest (2026-11-29T06:30Z): #1518 closed; the audit's verification under way (#1522 crash proved); the PC image of `672a7c995f` building; handheld builds wait for the punch list.**
 - **Running:**
   - **Build `672a7c995f` PC** (#1455, D-WORKFLOW-256): worktree `m7-generic-x64-672a7c995f-20261129`, run `.build-runs/20261129T062659Z-d56d115a`, owner `conflict-resolution/.build-runs/m7-generic-x64-672a7c995f-20261129-02-owner` (the `-owner` without `-02` is the refused first attempt). Job 1480565, command 1480750, watcher 1480629; harness waiter `bauiabitd`. No guests while it runs. **On rc 0:** `tools/image-acceptance` (expect the two PC bootloader FAILs, #1523's last criterion), write `ACCEPTANCE-*.json`, `build-admission consume`; then rehearse from it to build 29's tar with both rehearsal copies; then `rc-preflight --only upgrade-start` (needs the set).
