@@ -1,0 +1,11 @@
+ok    PL-048 1: live cut after an = (passes valid) is the start of a whole .tmp: the .tmp is put in place, not swept
+ok    PL-048 2: live cut mid-key, the start of a whole .tmp, beside a good record: the .tmp wins, as the interface chooses
+ok    PL-048 3: an empty live file beside a whole .tmp and a good record: the .tmp wins, as the interface chooses
+ok    PL-048 4 (unchanged): a damaged live file that is not the .tmp's start: the record wins and the .tmp is swept
+ok    PL-048 5 (unchanged): a live file that ends in a line end is its own, even when a longer .tmp begins with it: the .tmp is swept
+ok    PL-048 6: the .tmp that cannot be moved into place is kept, and no restore writes through it
+ok    PL-064 (unchanged): a cut live file with no record and a whole .tmp takes the .tmp
+ok    PL-052 1: a system.cfg with a comment and an indented line is usable: verify leaves it, no restore
+ok    PL-052 2: and the shutdown's backup records it
+ok    PL-052 3 (unchanged): a kept line with no = is still damaged: the record is restored
+wrong: 0 of 10

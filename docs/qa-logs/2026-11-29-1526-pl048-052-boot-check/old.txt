@@ -1,0 +1,11 @@
+WRONG PL-048 1: live cut after an = (passes valid) is the start of a whole .tmp: the .tmp is put in place, not swept -- live [system.hostname=X|a.b=1|c.d=2] tmp [(none)] record [system.hostname=X|a.b=0|]
+WRONG PL-048 2: live cut mid-key, the start of a whole .tmp, beside a good record: the .tmp wins, as the interface chooses -- live [system.hostname=REC|] tmp [(none)] record [system.hostname=REC|]
+WRONG PL-048 3: an empty live file beside a whole .tmp and a good record: the .tmp wins, as the interface chooses -- live [system.hostname=REC|] tmp [(none)] record [system.hostname=REC|]
+ok    PL-048 4 (unchanged): a damaged live file that is not the .tmp's start: the record wins and the .tmp is swept
+ok    PL-048 5 (unchanged): a live file that ends in a line end is its own, even when a longer .tmp begins with it: the .tmp is swept
+WRONG PL-048 6: the .tmp that cannot be moved into place is kept, and no restore writes through it -- live [system.hostn] tmp [(none)] record [system.hostname=REC|]
+ok    PL-064 (unchanged): a cut live file with no record and a whole .tmp takes the .tmp
+WRONG PL-052 1: a system.cfg with a comment and an indented line is usable: verify leaves it, no restore -- live [system.hostname=OLD|] tmp [(none)] record [system.hostname=OLD|]
+WRONG PL-052 2: and the shutdown's backup records it -- live [system.hostname=X|# my note|  indented=1|a.b=1|] tmp [(none)] record [system.hostname=OLD|]
+ok    PL-052 3 (unchanged): a kept line with no = is still damaged: the record is restored
+wrong: 6 of 10

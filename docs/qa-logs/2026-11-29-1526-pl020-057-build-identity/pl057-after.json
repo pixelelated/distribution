@@ -1,0 +1,124 @@
+{
+  "checks": [
+    {
+      "name": "engineering default dev",
+      "passed": true
+    },
+    {
+      "name": "reject qualifier alpha.1",
+      "passed": true
+    },
+    {
+      "name": "reject qualifier beta.1",
+      "passed": true
+    },
+    {
+      "name": "reject qualifier rc",
+      "passed": true
+    },
+    {
+      "name": "reject qualifier rc.0",
+      "passed": true
+    },
+    {
+      "name": "reject qualifier rc.01",
+      "passed": true
+    },
+    {
+      "name": "reject qualifier rc.-1",
+      "passed": true
+    },
+    {
+      "name": "reject qualifier rc.1.2",
+      "passed": true
+    },
+    {
+      "name": "reject qualifier rc.1+extra",
+      "passed": true
+    },
+    {
+      "name": "reject qualifier stable",
+      "passed": true
+    },
+    {
+      "name": "reject qualifier bad/",
+      "passed": true
+    },
+    {
+      "name": "reject override {'OS_VERSION': '01.0.1'}",
+      "passed": true
+    },
+    {
+      "name": "reject override {'BUILD_TIMESTAMP': '20260230T120000Z'}",
+      "passed": true
+    },
+    {
+      "name": "reject override {'CUSTOM_VERSION': 'bad'}",
+      "passed": true
+    },
+    {
+      "name": "reject override {'CUSTOM_IMAGE_NAME': 'bad'}",
+      "passed": true
+    },
+    {
+      "name": "reject override {'CUSTOM_GIT_HASH': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}",
+      "passed": true
+    },
+    {
+      "name": "dirty build identified",
+      "passed": true
+    },
+    {
+      "name": "failed git status refuses the identity",
+      "passed": true
+    },
+    {
+      "name": "clean again once status reads",
+      "passed": true
+    },
+    {
+      "name": "reused identity refused before the prune",
+      "passed": true
+    },
+    {
+      "name": "a new identity prunes as before",
+      "passed": true
+    },
+    {
+      "name": "rc1 one sidecar",
+      "passed": true
+    },
+    {
+      "name": "rc1 actual filename and sidecar",
+      "passed": true
+    },
+    {
+      "name": "rc1 installed metadata contract",
+      "passed": true
+    },
+    {
+      "name": "rc1 duplicate output refused without replacement",
+      "passed": true
+    },
+    {
+      "name": "rc1 public plan accepted: PASS candidate bundle /tmp/pix-build-identity-4y25uqv2/d587f998666a9fe486de3fd07cb4fe7327269ad0e136a7342f1f8bcf4c7e0edf\nrelease transaction: selected-state inspection refused a firmware asset",
+      "passed": false
+    },
+    {
+      "name": "harness completed",
+      "passed": false,
+      "error": "rc1 public plan accepted: PASS candidate bundle /tmp/pix-build-identity-4y25uqv2/d587f998666a9fe486de3fd07cb4fe7327269ad0e136a7342f1f8bcf4c7e0edf\nrelease transaction: selected-state inspection refused a firmware asset"
+    }
+  ],
+  "passed": 25,
+  "failed": 2,
+  "examples": {},
+  "synthetic_only": true,
+  "assembled_image_tested": false,
+  "source_sha256": {
+    "config/build-identity": "e92de656cafd8fa343ac30734fa3402c7e569e2b48f09eb7e7c814a801363043",
+    "scripts/image": "4c5d26ea688c6c033cd80af6dcb7eae944b3d67bb3b410d54d6856d2651f8fee",
+    "tools/fork-publish-release": "20c83efa111356405aa1c0489bc9eb8f242beca6f1b0110cdd4094ef4e1be49c",
+    "tools/build-identity-test": "f4388e63ab1878e588472f1458f8b49b54ca786b0b5d8cc31d72fb9be01788d1"
+  }
+}

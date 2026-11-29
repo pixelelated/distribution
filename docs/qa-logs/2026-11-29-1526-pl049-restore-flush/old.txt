@@ -1,0 +1,23 @@
+ok    1. the restore ran and f1 is the backup's again (rc 0)
+WRONG 2. before the first extraction: the copy flushed before its rename (sync ...PRE_RESTORE....partial)
+      calls: tar -xzf /storage/roms/backup/2026_11_29-150820-ROCKNIX_SETTINGS.tar.gz|sync |
+      out: RESTORING SETTINGS...|SETTINGS RESTORED. WI-FI AND ACCOUNT PASSWORDS ARE NOT PART OF A BACKUP AND MUST BE ENTERED AGAIN.|
+WRONG 3. and its folder after (sync .../archive)
+      calls: tar -xzf /storage/roms/backup/2026_11_29-150820-ROCKNIX_SETTINGS.tar.gz|sync |
+      out: RESTORING SETTINGS...|SETTINGS RESTORED. WI-FI AND ACCOUNT PASSWORDS ARE NOT PART OF A BACKUP AND MUST BE ENTERED AGAIN.|
+WRONG 4. the mark flushed before its rename (sync .../.restore-in-progress.tmp)
+      calls: tar -xzf /storage/roms/backup/2026_11_29-150820-ROCKNIX_SETTINGS.tar.gz|sync |
+      out: RESTORING SETTINGS...|SETTINGS RESTORED. WI-FI AND ACCOUNT PASSWORDS ARE NOT PART OF A BACKUP AND MUST BE ENTERED AGAIN.|
+WRONG 5. and its folder after (sync /storage/.config)
+      calls: tar -xzf /storage/roms/backup/2026_11_29-150820-ROCKNIX_SETTINGS.tar.gz|sync |
+      out: RESTORING SETTINGS...|SETTINGS RESTORED. WI-FI AND ACCOUNT PASSWORDS ARE NOT PART OF A BACKUP AND MUST BE ENTERED AGAIN.|
+WRONG 6. a mark whose flush fails stops the restore: rc non-zero (0), f1 untouched, no mark left, no extraction
+      calls: tar -xzf /storage/roms/backup/2026_11_29-150820-ROCKNIX_SETTINGS.tar.gz|sync |
+      out: RESTORING SETTINGS...|SETTINGS RESTORED. WI-FI AND ACCOUNT PASSWORDS ARE NOT PART OF A BACKUP AND MUST BE ENTERED AGAIN.|
+WRONG 7. and the screen says the copy could not be kept, nothing changed
+      calls: tar -xzf /storage/roms/backup/2026_11_29-150820-ROCKNIX_SETTINGS.tar.gz|sync |
+      out: RESTORING SETTINGS...|SETTINGS RESTORED. WI-FI AND ACCOUNT PASSWORDS ARE NOT PART OF A BACKUP AND MUST BE ENTERED AGAIN.|
+WRONG 8. a copy whose flush fails stops the restore the same way (rc 0, f1 untouched, no mark left)
+      calls: tar -xzf /storage/roms/backup/2026_11_29-150820-ROCKNIX_SETTINGS.tar.gz|sync |
+      out: RESTORING SETTINGS...|SETTINGS RESTORED. WI-FI AND ACCOUNT PASSWORDS ARE NOT PART OF A BACKUP AND MUST BE ENTERED AGAIN.|
+wrong: 7 of 8

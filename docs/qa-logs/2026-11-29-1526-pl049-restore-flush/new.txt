@@ -1,0 +1,9 @@
+ok    1. the restore ran and f1 is the backup's again (rc 0)
+ok    2. before the first extraction: the copy flushed before its rename (sync ...PRE_RESTORE....partial)
+ok    3. and its folder after (sync .../archive)
+ok    4. the mark flushed before its rename (sync .../.restore-in-progress.tmp)
+ok    5. and its folder after (sync /storage/.config)
+ok    6. a mark whose flush fails stops the restore: rc non-zero (1), f1 untouched, no mark left, no extraction
+ok    7. and the screen says the copy could not be kept, nothing changed
+ok    8. a copy whose flush fails stops the restore the same way (rc 1, f1 untouched, no mark left)
+wrong: 0 of 8
