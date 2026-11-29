@@ -1,0 +1,136 @@
+control: verify-old.sh
+fix:     verify-merged.sh
+fixture base: 55 members; shims: available(), probe_directory(), check_probe()
+1. the accepted 55-member shape
+  control ok   EXTRACTED  [expected EXTRACTED]
+          control staged: steam=0o755, steamclient.so=0o644, libs/libcurl.so=link->libcurl.so.4.8.0, libmiles.so=0o644
+  fix     ok   EXTRACTED  [expected EXTRACTED]
+          fix staged: steam=0o755, steamclient.so=0o644, libs/libcurl.so=link->libcurl.so.4.8.0, libmiles.so=0o644
+2. plus one extra member steamrtarm64/newlib.so
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   EXTRACTED  [expected EXTRACTED]
+          fix staged: steam=0o755, steamclient.so=0o644, libs/libcurl.so=link->libcurl.so.4.8.0, newlib.so=0o644, libmiles.so=0o644
+2b. one non-core member dropped (libmiles.so)
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   EXTRACTED  [expected EXTRACTED]
+          fix staged: steam=0o755, steamclient.so=0o644, libs/libcurl.so=link->libcurl.so.4.8.0
+2c. a steamrtarm64/ folder entry and a new Unix-made folder with a stored file
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   EXTRACTED  [expected EXTRACTED]
+3. steamwebhelper re-attributed: Unix host, mode 0o100755
+  control ok   REFUSED (Unsupported Steam file attributes.)  [expected REFUSED]
+  fix     ok   EXTRACTED  [expected EXTRACTED]
+          fix staged: steam=0o755, steamclient.so=0o644, libs/libcurl.so=link->libcurl.so.4.8.0, libmiles.so=0o644
+3b. one file stored instead of deflated
+  control ok   REFUSED (Unsupported Steam file attributes.)  [expected REFUSED]
+  fix     ok   EXTRACTED  [expected EXTRACTED]
+4. path-escaping member 'steamrtarm64/../evil' (in place of libaudio.so)
+  control ok   REFUSED (Unexpected or duplicate Steam ZIP path.)  [expected REFUSED]
+  fix     ok   REFUSED (Unexpected Steam client path.)  [expected REFUSED]
+4. path-escaping member '/abs' (in place of libaudio.so)
+  control ok   REFUSED (Unexpected or duplicate Steam ZIP path.)  [expected REFUSED]
+  fix     ok   REFUSED (Unexpected Steam client path.)  [expected REFUSED]
+4. path-escaping member 'steamrtarm64\\..\\x' (in place of libaudio.so)
+  control ok   REFUSED (Unexpected or duplicate Steam ZIP path.)  [expected REFUSED]
+  fix     ok   REFUSED (Unexpected Steam client path.)  [expected REFUSED]
+4. path-escaping member 'other/x' (in place of libaudio.so)
+  control ok   REFUSED (Unexpected or duplicate Steam ZIP path.)  [expected REFUSED]
+  fix     ok   REFUSED (Unexpected Steam client path.)  [expected REFUSED]
+4. path-escaping member 'steamrtarm64/./x' (in place of libaudio.so)
+  control ok   REFUSED (Unexpected or duplicate Steam ZIP path.)  [expected REFUSED]
+  fix     ok   REFUSED (Unexpected Steam client path.)  [expected REFUSED]
+4. path-escaping member 'steamrtarm64//x' (in place of libaudio.so)
+  control ok   REFUSED (Unexpected or duplicate Steam ZIP path.)  [expected REFUSED]
+  fix     ok   REFUSED (Unexpected Steam client path.)  [expected REFUSED]
+4. path-escaping member 'steamrtarm64/bad\x01name' (in place of libaudio.so)
+  control ok   REFUSED (Unexpected or duplicate Steam ZIP path.)  [expected REFUSED]
+  fix     ok   REFUSED (Unexpected Steam client path.)  [expected REFUSED]
+4b. a raw and a canonical libcurl.so (duplicate after NAME_MAP)
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   REFUSED (Unexpected or duplicate Steam ZIP path.)  [expected REFUSED]
+5. link libs/libcurl.so -> '../steam'
+  control ok   REFUSED (Steam link target is outside the validated client.)  [expected REFUSED]
+  fix     ok   REFUSED (Steam link target is outside the validated client.)  [expected REFUSED]
+5. link libs/libcurl.so -> 'libmissing.so'
+  control ok   REFUSED (Steam link target is outside the validated client.)  [expected REFUSED]
+  fix     ok   REFUSED (Steam link target is outside the validated client.)  [expected REFUSED]
+5. link libs/libcurl.so -> '/etc/passwd'
+  control ok   REFUSED (Steam link target is outside the validated client.)  [expected REFUSED]
+  fix     ok   REFUSED (Steam link target is outside the validated client.)  [expected REFUSED]
+5. link libs/libcurl.so -> 'libnghttp2.so.14'
+  control ok   REFUSED (Steam link target is outside the validated client.)  [expected REFUSED]
+  fix     ok   REFUSED (Steam link target is outside the validated client.)  [expected REFUSED]
+6. core file steamrtarm64/steamclient.so missing
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   REFUSED (The Steam client archive lacks a core client file.)  [expected REFUSED]
+6. core file steamrtarm64/steam missing
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   REFUSED (The Steam client archive lacks a core client file.)  [expected REFUSED]
+6. core file steamrtarm64/steamui.so missing
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   REFUSED (The Steam client archive lacks a core client file.)  [expected REFUSED]
+6. core file steamrtarm64/steamwebhelper missing
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   REFUSED (The Steam client archive lacks a core client file.)  [expected REFUSED]
+6. core file steamrtarm64/libtier0_s.so missing
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   REFUSED (The Steam client archive lacks a core client file.)  [expected REFUSED]
+6b. new-only structural refusals (control refuses all of these too, by its pin)
+    character device mode
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   REFUSED (Unsupported Steam file attributes.)  [expected REFUSED]
+    FIFO mode
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   REFUSED (Unsupported Steam file attributes.)  [expected REFUSED]
+    S_IFLNK from an MS-DOS host
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   REFUSED (Unexpected stored Steam link.)  [expected REFUSED]
+    S_IFDIR mode without a trailing /
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   REFUSED (Unsupported Steam file attributes.)  [expected REFUSED]
+    folder with content
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   REFUSED (Unexpected Steam directory attributes.)  [expected REFUSED]
+    file that is also an implied folder
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   REFUSED (Steam ZIP paths conflict.)  [expected REFUSED]
+    241 members (count bound)
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+    240 members in 241 nodes (node bound)
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   REFUSED (Unsupported Steam client inventory.)  [expected REFUSED]
+    148 members in 242 nodes, one folder per file
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   REFUSED (Unsupported Steam client inventory.)  [expected REFUSED]
+6c. at the bound: 239 members in 240 nodes
+  control ok   REFUSED (Unsupported Steam ZIP directory.)  [expected REFUSED]
+  fix     ok   EXTRACTED  [expected EXTRACTED]
+7. recovery journal (journal_schema) after an extraction
+  fix journal for fixture 2: 67 rows, policy arm64-bootstrap-v3, ops ['header', 'inventory', 'prepared', 'stage', 'transfer-start', 'transfer-stopped']
+  inventory row at 7, first payload stage row at 8, 57 inventory nodes
+7a. control on its own fixture-1 journal (policy arm64-bootstrap-55-v2)
+  control ok   ACCEPTED  [expected ACCEPTED]
+  control ok   ACCEPTED  [expected ACCEPTED]
+  control ok   REFUSED (Unrecognized stage ownership record.)  [expected REFUSED]
+     (full, killed mid-staging, mid-staging + unrecorded payload/steamrtarm64/evil.so)
+7b. fix on its own fixture-2 journal (newlib.so recorded in the inventory)
+  fix     ok   ACCEPTED  [expected ACCEPTED]
+  fix     ok   ACCEPTED  [expected ACCEPTED]
+  fix     ok   REFUSED (Unrecognized stage ownership record.)  [expected REFUSED]
+  fix     ok   REFUSED (Unrecognized stage ownership record.)  [expected REFUSED]
+  fix     ok   REFUSED (Unrecognized stage ownership record.)  [expected REFUSED]
+  fix     ok   REFUSED (Unrecognized stage ownership record.)  [expected REFUSED]
+  fix     ok   REFUSED (Ambiguous client inventory record.)  [expected REFUSED]
+     (full, mid, + unrecorded file, recorded path wrong kind, payload/../evil, inventory row removed, inventory row twice)
+  fix     ok   REFUSED (Unrecognized prepared client inventory.)  [expected REFUSED]
+  fix     ok   REFUSED (Unrecognized stage ownership record.)  [expected REFUSED]
+     (prepared tree with an extra path, link row retargeted to ../steam)
+7c. fix reads a journal the control (55-member installer) left behind
+  fix     ok   ACCEPTED  [expected ACCEPTED]
+  fix     ok   ACCEPTED  [expected ACCEPTED]
+  fix     ok   REFUSED (Unrecognized stage ownership record.)  [expected REFUSED]
+  fix     ok   REFUSED (Ambiguous client inventory record.)  [expected REFUSED]
+7d. control reads the fix's journal (a downgrade)
+  control ok   REFUSED (Unsupported client ownership policy was kept.)  [expected REFUSED]
+RESULT: 83 of 83 outcomes as expected
