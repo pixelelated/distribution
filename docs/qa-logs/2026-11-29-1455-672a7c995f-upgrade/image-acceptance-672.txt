@@ -1,0 +1,47 @@
+== image-acceptance GENERIC_X64.x86_64 at 672a7c995f8b3b204897994eb57da648d3b576b8 (build/m7-generic-x64-672a7c995f-20261129); run /workspace/repos/rocknix.worktrees/m7-generic-x64-672a7c995f-20261129/.build-runs/20261129T062659Z-d56d115a; read 2026-11-29T09:31:39Z
+   claims: none (0 for GENERIC_X64)
+-- the run
+PASS    build.rc is 0
+PASS    runner-result.json's channels are all 0
+PASS    build.pid 1480565 has exited
+PASS    command.pid 1480750 has exited
+PASS    watcher.pid 1480629 has exited
+-- the outputs
+PASS    pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261129T062700Z.g672a7c995f8b-from-ROCKNIX.img.gz sha256 matches its .sha256
+PASS    pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261129T062700Z.g672a7c995f8b-from-ROCKNIX.tar sha256 matches its .sha256
+   update tar SYSTEM e62a674fe09230442fbaa51e8214062e63248d870e1145db3c275082361e8cc2, KERNEL d8cbc8128b892dad73ad5694de4d97a7418f75b86f52f81417a491cc12e58545, 5 bootloader files
+   SYSTEM listing: 66145 entries
+-- os-release
+PASS    OS_NAME is pixelelated
+PASS    BUILD_ID is 672a7c995f8b3b204897994eb57da648d3b576b8
+PASS    BUILD_DIRTY is no
+PASS    BUILD_BRANCH is build/m7-generic-x64-672a7c995f-20261129
+PASS    HW_DEVICE is GENERIC_X64
+PASS    HW_ARCH is x86_64
+PASS    BUILD_VERSION names the head
+PASS    identity.json names the head and the version
+-- the worktree
+PASS    no tracked or untracked changes
+-- userland
+PASS    usr/bin/emulationstation is ELF64/LE/x86_64
+PASS    usr/bin/retroarch is ELF64/LE/x86_64
+-- the ARM handoff
+SKIPPED the ARM handoff: x86_64 image
+-- the disk images
+PASS    pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261129T062700Z.g672a7c995f8b-from-ROCKNIX.img.gz: a gpt partition table, the first partition from sector ≥ 2048
+   pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261129T062700Z.g672a7c995f8b-from-ROCKNIX.img.gz: boot partition holds 10 files
+PASS    pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261129T062700Z.g672a7c995f8b-from-ROCKNIX.img.gz: the boot partition's SYSTEM equals the update tar's
+PASS    pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261129T062700Z.g672a7c995f8b-from-ROCKNIX.img.gz: the boot partition's KERNEL equals the update tar's
+FAIL    pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261129T062700Z.g672a7c995f8b-from-ROCKNIX.img.gz: the boot partition's ldlinux.c32 equals the tar's
+        want:  56f93e410bc7efa04e51508c848a2830687ac3e8932fe17efa333b3d6d04814d
+        found: 5cef9ad0d0ca04097262241686c6c3a7306ab9b9cdf24b9d4ee3b16af01a5af2
+FAIL    pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261129T062700Z.g672a7c995f8b-from-ROCKNIX.img.gz: every bootloader file of the tar is on the boot partition, but update.sh, a raw-written u-boot and its ATF (none)
+        found: not on the partition: bootx64.efi
+        found: not on the partition: gptmbr.bin
+        found: not on the partition: ldlinux.e64
+        found: not on the partition: mbr.bin
+        found: the partition holds: ['EFI/BOOT/bootx64.efi', 'EFI/BOOT/grub.cfg', 'EFI/BOOT/ldlinux.e64', 'KERNEL', 'KERNEL.md5', 'SYSTEM', 'SYSTEM.md5', 'ldlinux.c32', 'ldlinux.sys', 'syslinux.cfg']
+        expectation from: the update tar's 3rdparty/bootloader against the image (October acceptance: the bootloader files on the FAT)
+   pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261129T062700Z.g672a7c995f8b-from-ROCKNIX.img.gz: in the tar only: ['bootx64.efi', 'gptmbr.bin', 'ldlinux.e64', 'mbr.bin']
+-- claims
+== FAIL: 21 passed, 2 failed, 0 could not run; ended 2026-11-29T09:31:50Z

@@ -1,0 +1,57 @@
+=== 09:31:50 backend: running: webdav /home/max/.cache/rocknix-cloud-qa/data port 9010 (21 files)
+=== 09:31:50 pair up from pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261129T062700Z.g672a7c995f8b-from-ROCKNIX.img.gz
+old build id: 672a7c995f8b3b204897994eb57da648d3b576b8
+PASS old build id read
+PASS storage ready in boot 26242f38-f372-45a7-9c0b-81d434a4c352 after 1 poll(s)
+=== 09:32:32 seed state on guest a
+PASS four seeded files exist
+PASS set_setting is a function on the guest
+PASS setting reads back before the update
+PASS DPMS opt-in reads back before the update
+=== 09:32:33 link the local WebDAV backend
+PASS backend gave an rclone.conf
+PASS guest sees one remote
+PASS saves remote set before the update
+PASS rclone (previous) lists the remote
+=== 09:32:35 seed a second connection with its own folders (#1111)
+PASS second connection seeded beside the QA remote (#1111)
+PASS selection back on the QA remote after seeding (#1111)
+=== 09:32:36 a settings backup
+=== 09:32:37 seed what the retired GENERIC_X64 quirks left in /storage (#307 PL-019)
+PASS retired quirk files seeded before the update
+=== 09:32:37 seed a RetroArch cfg an owner changed, on a vulkan-era cfg (#307 PL-034, #308 claude F-VM-11)
+PASS RetroArch cfg seeded before the update
+=== 09:32:37 seed mGBA's saved interframe blending at OFF, as every earlier RetroArch wrote it (D-LAUNCH-009, #1423)
+PASS mGBA options seeded at OFF before the update
+=== 09:32:38 stage pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261129T015640Z.gab3dc4040700-from-ROCKNIX.tar and reboot guest a
+=== 09:34:06 guest a back after 3 polls
+PASS new build id is ab3dc40407
+PASS storage ready in boot 11085bde-98b1-43e0-9f52-ee343667a626 after 1 poll(s)
+PASS saves and save states byte-identical
+PASS marker file kept
+PASS setting kept
+PASS DPMS opt-in kept through the update (#1457)
+PASS active rclone remote kept
+PASS active selection bytes/presence kept
+PASS rclone (new) lists the remote
+PASS saves remote kept
+PASS cloud conf gained the new defaults, kept the old values
+FAIL saved connections kept, the same list and selection (#1111 C05): got 'STATE=active
+REHEARSAL_TWO	alias	saved		
+qa-cloud	webdav	active		' want 'STATE=active
+REHEARSAL_TWO	alias	saved	
+qa-cloud	webdav	active	'
+PASS connection profiles kept byte for byte (#1111 C05/C09)
+PASS backup archive kept
+PASS update queue empty
+PASS retired quirk files taken back after the update (#307 PL-019)
+PASS and the owner's file beside them kept
+PASS RetroArch fullscreen size set by hand kept, driver moved to gl (#307 PL-034, #308 claude F-VM-11)
+PASS mGBA's saved OFF became mix_smart, its other options kept, and a game's OFF left alone (D-LAUNCH-009, #1423)
+PASS the second connection's own folders kept, selection put back (#1111 C05)
+PASS release check #226: one libcairo.so.2.* (pango's fetched cairo is gone)
+PASS release check #226: libcairo.so.2 is a link to that one file (#226 box 1; the seat's G-10 under #258)
+rclone after: rclone v1.76.0
+=== 09:34:10 pair down
+=== 09:34:11 RESULT FAIL
+/workspace/artifacts/rocknix-images/qa-ab3dc40407-upgrade-from-previous-20261129-0931
