@@ -1,0 +1,33 @@
+up: a (pid 3422337, ssh :10022, serial /tmp/rocknix-qemu-serial.sock, mac 52:54:00:52:4E:58)
+ready: a on ab3dc40407 over ssh :10022 (answered after 0s)
+=== 13:52:07 BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983
+STATE_start share=absent steam=absent library=absent
+FRESH=yes library_was=absent
+ORDER_old VERIFY_RC=0
+ORDER_old made /storage/.local/share/fex-emu (what FEX's preparation makes)
+ORDER_old link: Steam folder check: The Steam folder or storage changed. Try again when it is available.
+ORDER_old LINK_RC=1
+STATE_after_old share=present steam=absent library=absent
+STATE_after_undo share=absent steam=absent library=absent
+ORDER_new VERIFY_RC=0
+ORDER_new made /storage/.local/share/fex-emu after the link
+ORDER_new LINK_RC=0
+STATE_after_new share=present steam=link->/storage/games-internal/roms/steam library=present
+STATE_end share=absent steam=absent library=absent
+GUEST_RC=0
+down: owned QEMU exited (pid 3422337)
+PL-018 on build 29 (BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983); the installer's steam_root_layout, 1587d63ed8cc3754
+  STATE_start share=absent steam=absent library=absent
+  FRESH=yes library_was=absent
+  ORDER_old VERIFY_RC=0
+  ORDER_old made /storage/.local/share/fex-emu (what FEX's preparation makes)
+  ORDER_old link: Steam folder check: The Steam folder or storage changed. Try again when it is available.
+  ORDER_old LINK_RC=1
+  STATE_after_old share=present steam=absent library=absent
+  STATE_after_undo share=absent steam=absent library=absent
+  ORDER_new VERIFY_RC=0
+  ORDER_new made /storage/.local/share/fex-emu after the link
+  ORDER_new LINK_RC=0
+  STATE_after_new share=present steam=link->/storage/games-internal/roms/steam library=present
+  STATE_end share=absent steam=absent library=absent
+=== 13:52:17 done

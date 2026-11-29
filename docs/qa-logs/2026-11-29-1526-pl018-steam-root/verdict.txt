@@ -1,0 +1,14 @@
+PL-018 on build 29 (BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983); the installer's steam_root_layout, 1587d63ed8cc3754
+  STATE_start share=absent steam=absent library=absent
+  FRESH=yes library_was=absent
+  ORDER_old VERIFY_RC=0
+  ORDER_old made /storage/.local/share/fex-emu (what FEX's preparation makes)
+  ORDER_old link: Steam folder check: The Steam folder or storage changed. Try again when it is available.
+  ORDER_old LINK_RC=1
+  STATE_after_old share=present steam=absent library=absent
+  STATE_after_undo share=absent steam=absent library=absent
+  ORDER_new VERIFY_RC=0
+  ORDER_new made /storage/.local/share/fex-emu after the link
+  ORDER_new LINK_RC=0
+  STATE_after_new share=present steam=link->/storage/games-internal/roms/steam library=present
+  STATE_end share=absent steam=absent library=absent
