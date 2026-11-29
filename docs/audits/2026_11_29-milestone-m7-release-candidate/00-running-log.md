@@ -89,3 +89,10 @@
 - **P-03 (from #1518's trace):** STOP LAUNCHING THIS GAME AT STARTUP leaves the proof key. Low.
 - **#1518 closed as completed** (07739fb587: the kept game starts on the next boot through the launch policy).
 - **The handheld builds wait for the punch list.** Confirmed High findings in the fork's own cloud code mean the head moves; H700 and SM8550 (whose build roots were already gone) are built once, from the head with the fixes. The PC image of `672a7c995f` (the RG SP's and the Nova's build) runs now: `m7-generic-x64-672a7c995f-20261129/.build-runs/20261129T062659Z-d56d115a`, submitted 06:26:59 UTC after #1523 (nine unconsumed reservations refused the first launch).
+
+### [Phase 4.5] 06:46 — The GPT seat complete and graded; three VM runs owed
+
+- **GPT-6 Astra: 16 of 16 blind calls**, each `outcome=success`, served model from the provider response, effort verification PASS; upstream $55.21 in all. Every Critical and High it raised is graded (working notes).
+- **Batch C** (eight Highs from es-01, es-02, es-04, es-05 and Fable's dist-03-c) graded by a third read-only agent; the toggle gate re-read at the proxy as built (the cached 40201a2a tarball with its 37 patches). New and kept High: **N-1**, the offline-achievements toggle's `submit()` gate also refuses the cloud sign-in window after a hardcore-mode change, until reboot.
+- **#1522's fix prepared** (`54c1e5c318` on `feature/m7-audit-fixes-20261129`, local, uncompiled: the host has no GTK headers).
+- **VM runs owed once the `672a7c995f` build is off the machine:** F-D7-06 (MinIO CREATE FOLDERS at the default path), N-1 (toggle, change HARDCORE MODE, open a sign-in), N-2 (an open saved network, then ENABLE WI-FI off and on). Each turns a reading into a VM verdict before the punch list.
