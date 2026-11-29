@@ -1,272 +1,299 @@
 {
-  "schema_version": 1,
-  "depth": "independent",
-  "written": "2026-11-29T05:11Z",
-  "written_note": "Written after the blind calls were dispatched (05:03:08 UTC); the skill asks for it before dispatch. The dispatch's plan was recorded in 00-running-log.md (Phase 0 and Phase 1) before it ran. Recorded in the friction log.",
-  "release_rule": "release-candidates.md step 4 and D-QA-048 require both Fable 5.2 and GPT-6 Astra over everything going upstream, so the Anthropic reviewer is kept although the primary is also Anthropic; GPT-6 Astra is the reviewer from a different lab (D-WORKFLOW-137).",
-  "primary": {
-    "harness": "Claude Code",
-    "model": "claude-opus-5-5",
-    "lab": "anthropic",
-    "identity_source": "session metadata (the harness names the model as Opus 5.5, claude-opus-5-5)"
-  },
-  "blind_pass_shape": "Each blind call reads one packet of the upstream-bound diff (16 packets: dist-01..09, es-01..07) with its rule files, and returns its own findings; it sees no verdicts of ours. The refutation call comes after Phase 4.5 with our findings and the blind lists.",
-  "reviewers": [
+ "schema_version": 1,
+ "depth": "independent",
+ "written": "2026-11-29T05:11Z",
+ "written_note": "Written after the blind calls were dispatched (05:03:08 UTC); the skill asks for it before dispatch. The dispatch's plan was recorded in 00-running-log.md (Phase 0 and Phase 1) before it ran. Recorded in the friction log.",
+ "release_rule": "release-candidates.md step 4 and D-QA-048 require both Fable 5.2 and GPT-6 Astra over everything going upstream, so the Anthropic reviewer is kept although the primary is also Anthropic; GPT-6 Astra is the reviewer from a different lab (D-WORKFLOW-137).",
+ "primary": {
+  "harness": "Claude Code",
+  "model": "claude-opus-5-5",
+  "lab": "anthropic",
+  "identity_source": "session metadata (the harness names the model as Opus 5.5, claude-opus-5-5)"
+ },
+ "blind_pass_shape": "Each blind call reads one packet of the upstream-bound diff (16 packets: dist-01..09, es-01..07) with its rule files, and returns its own findings; it sees no verdicts of ours. The refutation call comes after Phase 4.5 with our findings and the blind lists.",
+ "reviewers": [
+  {
+   "member": "gpt",
+   "model": "openai/gpt-6-astra",
+   "lab": "openai",
+   "effort": "max",
+   "provider": "openrouter, OpenAI pinned, no fallbacks",
+   "probe": "seats/probes/",
+   "calls": [
     {
-      "member": "gpt",
-      "model": "openai/gpt-6-astra",
-      "lab": "openai",
-      "effort": "max",
-      "provider": "openrouter, OpenAI pinned, no fallbacks",
-      "probe": "seats/probes/",
-      "calls": [
-        {
-          "phase": "blind",
-          "packet": "dist-01",
-          "brief": "seats/dist-01.brief.md",
-          "source_manifest": "seats/dist-01.manifest.json",
-          "output": "seats/dist-01-gpt.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "dist-02",
-          "brief": "seats/dist-02.brief.md",
-          "source_manifest": "seats/dist-02.manifest.json",
-          "output": "seats/dist-02-gpt.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "dist-03",
-          "brief": "seats/dist-03.brief.md",
-          "source_manifest": "seats/dist-03.manifest.json",
-          "output": "seats/dist-03-gpt.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "dist-04",
-          "brief": "seats/dist-04.brief.md",
-          "source_manifest": "seats/dist-04.manifest.json",
-          "output": "seats/dist-04-gpt.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "dist-05",
-          "brief": "seats/dist-05.brief.md",
-          "source_manifest": "seats/dist-05.manifest.json",
-          "output": "seats/dist-05-gpt.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "dist-06",
-          "brief": "seats/dist-06.brief.md",
-          "source_manifest": "seats/dist-06.manifest.json",
-          "output": "seats/dist-06-gpt.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "dist-07",
-          "brief": "seats/dist-07.brief.md",
-          "source_manifest": "seats/dist-07.manifest.json",
-          "output": "seats/dist-07-gpt.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "dist-08",
-          "brief": "seats/dist-08.brief.md",
-          "source_manifest": "seats/dist-08.manifest.json",
-          "output": "seats/dist-08-gpt.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "dist-09",
-          "brief": "seats/dist-09.brief.md",
-          "source_manifest": "seats/dist-09.manifest.json",
-          "output": "seats/dist-09-gpt.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "es-01",
-          "brief": "seats/es-01.brief.md",
-          "source_manifest": "seats/es-01.manifest.json",
-          "output": "seats/es-01-gpt.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "es-02",
-          "brief": "seats/es-02.brief.md",
-          "source_manifest": "seats/es-02.manifest.json",
-          "output": "seats/es-02-gpt.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "es-03",
-          "brief": "seats/es-03.brief.md",
-          "source_manifest": "seats/es-03.manifest.json",
-          "output": "seats/es-03-gpt.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "es-04",
-          "brief": "seats/es-04.brief.md",
-          "source_manifest": "seats/es-04.manifest.json",
-          "output": "seats/es-04-gpt.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "es-05",
-          "brief": "seats/es-05.brief.md",
-          "source_manifest": "seats/es-05.manifest.json",
-          "output": "seats/es-05-gpt.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "es-06",
-          "brief": "seats/es-06.brief.md",
-          "source_manifest": "seats/es-06.manifest.json",
-          "output": "seats/es-06-gpt.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "es-07",
-          "brief": "seats/es-07.brief.md",
-          "source_manifest": "seats/es-07.manifest.json",
-          "output": "seats/es-07-gpt.md"
-        },
-        {
-          "phase": "refutation",
-          "output": "second-opinions/gpt-audit.md",
-          "brief": "second-opinions/gpt-brief.md",
-          "status": "planned after Phase 4.5"
-        }
-      ]
+     "phase": "blind",
+     "packet": "dist-01",
+     "brief": "seats/dist-01.brief.md",
+     "source_manifest": "seats/dist-01.manifest.json",
+     "output": "seats/dist-01-gpt.md"
     },
     {
-      "member": "claude",
-      "model": "anthropic/claude-fable-5.2",
-      "lab": "anthropic",
-      "effort": "xhigh",
-      "provider": "openrouter",
-      "probe": "seats/probes/",
-      "calls": [
-        {
-          "phase": "blind",
-          "packet": "dist-01",
-          "brief": "seats/dist-01.brief.md",
-          "source_manifest": "seats/dist-01.manifest.json",
-          "output": "seats/dist-01-claude.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "dist-02",
-          "brief": "seats/dist-02.brief.md",
-          "source_manifest": "seats/dist-02.manifest.json",
-          "output": "seats/dist-02-claude.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "dist-03",
-          "brief": "seats/dist-03.brief.md",
-          "source_manifest": "seats/dist-03.manifest.json",
-          "output": "seats/dist-03-claude.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "dist-04",
-          "brief": "seats/dist-04.brief.md",
-          "source_manifest": "seats/dist-04.manifest.json",
-          "output": "seats/dist-04-claude.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "dist-05",
-          "brief": "seats/dist-05.brief.md",
-          "source_manifest": "seats/dist-05.manifest.json",
-          "output": "seats/dist-05-claude.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "dist-06",
-          "brief": "seats/dist-06.brief.md",
-          "source_manifest": "seats/dist-06.manifest.json",
-          "output": "seats/dist-06-claude.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "dist-07",
-          "brief": "seats/dist-07.brief.md",
-          "source_manifest": "seats/dist-07.manifest.json",
-          "output": "seats/dist-07-claude.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "dist-08",
-          "brief": "seats/dist-08.brief.md",
-          "source_manifest": "seats/dist-08.manifest.json",
-          "output": "seats/dist-08-claude.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "dist-09",
-          "brief": "seats/dist-09.brief.md",
-          "source_manifest": "seats/dist-09.manifest.json",
-          "output": "seats/dist-09-claude.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "es-01",
-          "brief": "seats/es-01.brief.md",
-          "source_manifest": "seats/es-01.manifest.json",
-          "output": "seats/es-01-claude.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "es-02",
-          "brief": "seats/es-02.brief.md",
-          "source_manifest": "seats/es-02.manifest.json",
-          "output": "seats/es-02-claude.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "es-03",
-          "brief": "seats/es-03.brief.md",
-          "source_manifest": "seats/es-03.manifest.json",
-          "output": "seats/es-03-claude.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "es-04",
-          "brief": "seats/es-04.brief.md",
-          "source_manifest": "seats/es-04.manifest.json",
-          "output": "seats/es-04-claude.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "es-05",
-          "brief": "seats/es-05.brief.md",
-          "source_manifest": "seats/es-05.manifest.json",
-          "output": "seats/es-05-claude.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "es-06",
-          "brief": "seats/es-06.brief.md",
-          "source_manifest": "seats/es-06.manifest.json",
-          "output": "seats/es-06-claude.md"
-        },
-        {
-          "phase": "blind",
-          "packet": "es-07",
-          "brief": "seats/es-07.brief.md",
-          "source_manifest": "seats/es-07.manifest.json",
-          "output": "seats/es-07-claude.md"
-        },
-        {
-          "phase": "refutation",
-          "output": "second-opinions/claude-audit.md",
-          "brief": "second-opinions/claude-brief.md",
-          "status": "planned after Phase 4.5"
-        }
-      ]
+     "phase": "blind",
+     "packet": "dist-02",
+     "brief": "seats/dist-02.brief.md",
+     "source_manifest": "seats/dist-02.manifest.json",
+     "output": "seats/dist-02-gpt.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "dist-03",
+     "brief": "seats/dist-03.brief.md",
+     "source_manifest": "seats/dist-03.manifest.json",
+     "output": "seats/dist-03-gpt.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "dist-04",
+     "brief": "seats/dist-04.brief.md",
+     "source_manifest": "seats/dist-04.manifest.json",
+     "output": "seats/dist-04-gpt.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "dist-05",
+     "brief": "seats/dist-05.brief.md",
+     "source_manifest": "seats/dist-05.manifest.json",
+     "output": "seats/dist-05-gpt.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "dist-06",
+     "brief": "seats/dist-06.brief.md",
+     "source_manifest": "seats/dist-06.manifest.json",
+     "output": "seats/dist-06-gpt.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "dist-07",
+     "brief": "seats/dist-07.brief.md",
+     "source_manifest": "seats/dist-07.manifest.json",
+     "output": "seats/dist-07-gpt.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "dist-08",
+     "brief": "seats/dist-08.brief.md",
+     "source_manifest": "seats/dist-08.manifest.json",
+     "output": "seats/dist-08-gpt.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "dist-09",
+     "brief": "seats/dist-09.brief.md",
+     "source_manifest": "seats/dist-09.manifest.json",
+     "output": "seats/dist-09-gpt.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "es-01",
+     "brief": "seats/es-01.brief.md",
+     "source_manifest": "seats/es-01.manifest.json",
+     "output": "seats/es-01-gpt.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "es-02",
+     "brief": "seats/es-02.brief.md",
+     "source_manifest": "seats/es-02.manifest.json",
+     "output": "seats/es-02-gpt.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "es-03",
+     "brief": "seats/es-03.brief.md",
+     "source_manifest": "seats/es-03.manifest.json",
+     "output": "seats/es-03-gpt.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "es-04",
+     "brief": "seats/es-04.brief.md",
+     "source_manifest": "seats/es-04.manifest.json",
+     "output": "seats/es-04-gpt.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "es-05",
+     "brief": "seats/es-05.brief.md",
+     "source_manifest": "seats/es-05.manifest.json",
+     "output": "seats/es-05-gpt.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "es-06",
+     "brief": "seats/es-06.brief.md",
+     "source_manifest": "seats/es-06.manifest.json",
+     "output": "seats/es-06-gpt.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "es-07",
+     "brief": "seats/es-07.brief.md",
+     "source_manifest": "seats/es-07.manifest.json",
+     "output": "seats/es-07-gpt.md"
+    },
+    {
+     "phase": "refutation",
+     "output": "second-opinions/gpt-audit.md",
+     "brief": "second-opinions/gpt-brief.md",
+     "status": "planned after Phase 4.5"
+    },
+    {
+     "phase": "refutation",
+     "brief": "second-opinions/gpt-brief.md",
+     "source_manifest": "second-opinions/refutation.manifest.json",
+     "output": "second-opinions/gpt-audit.md",
+     "ids_refuted": 55
     }
-  ]
+   ]
+  },
+  {
+   "member": "claude",
+   "model": "anthropic/claude-fable-5.2",
+   "lab": "anthropic",
+   "effort": "xhigh",
+   "provider": "openrouter",
+   "probe": "seats/probes/",
+   "calls": [
+    {
+     "phase": "blind",
+     "packet": "dist-01",
+     "brief": "seats/dist-01.brief.md",
+     "source_manifest": "seats/dist-01.manifest.json",
+     "output": "seats/dist-01-claude.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "dist-02",
+     "brief": "seats/dist-02.brief.md",
+     "source_manifest": "seats/dist-02.manifest.json",
+     "output": "seats/dist-02-claude.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "dist-03",
+     "brief": "seats/dist-03.brief.md",
+     "source_manifest": "seats/dist-03.manifest.json",
+     "output": "seats/dist-03-claude.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "dist-04",
+     "brief": "seats/dist-04.brief.md",
+     "source_manifest": "seats/dist-04.manifest.json",
+     "output": "seats/dist-04-claude.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "dist-05",
+     "brief": "seats/dist-05.brief.md",
+     "source_manifest": "seats/dist-05.manifest.json",
+     "output": "seats/dist-05-claude.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "dist-06",
+     "brief": "seats/dist-06.brief.md",
+     "source_manifest": "seats/dist-06.manifest.json",
+     "output": "seats/dist-06-claude.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "dist-07",
+     "brief": "seats/dist-07.brief.md",
+     "source_manifest": "seats/dist-07.manifest.json",
+     "output": "seats/dist-07-claude.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "dist-08",
+     "brief": "seats/dist-08.brief.md",
+     "source_manifest": "seats/dist-08.manifest.json",
+     "output": "seats/dist-08-claude.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "dist-09",
+     "brief": "seats/dist-09.brief.md",
+     "source_manifest": "seats/dist-09.manifest.json",
+     "output": "seats/dist-09-claude.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "es-01",
+     "brief": "seats/es-01.brief.md",
+     "source_manifest": "seats/es-01.manifest.json",
+     "output": "seats/es-01-claude.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "es-02",
+     "brief": "seats/es-02.brief.md",
+     "source_manifest": "seats/es-02.manifest.json",
+     "output": "seats/es-02-claude.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "es-03",
+     "brief": "seats/es-03.brief.md",
+     "source_manifest": "seats/es-03.manifest.json",
+     "output": "seats/es-03-claude.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "es-04",
+     "brief": "seats/es-04.brief.md",
+     "source_manifest": "seats/es-04.manifest.json",
+     "output": "seats/es-04-claude.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "es-05",
+     "brief": "seats/es-05.brief.md",
+     "source_manifest": "seats/es-05.manifest.json",
+     "output": "seats/es-05-claude.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "es-06",
+     "brief": "seats/es-06.brief.md",
+     "source_manifest": "seats/es-06.manifest.json",
+     "output": "seats/es-06-claude.md"
+    },
+    {
+     "phase": "blind",
+     "packet": "es-07",
+     "brief": "seats/es-07.brief.md",
+     "source_manifest": "seats/es-07.manifest.json",
+     "output": "seats/es-07-claude.md"
+    },
+    {
+     "phase": "refutation",
+     "output": "second-opinions/claude-audit.md",
+     "brief": "second-opinions/claude-brief.md",
+     "status": "planned after Phase 4.5"
+    },
+    {
+     "phase": "refutation",
+     "part": "A",
+     "brief": "second-opinions/claude-brief-a.md",
+     "source_manifest": "second-opinions/refutation.manifest.json",
+     "output": "second-opinions/claude-audit-a.md",
+     "ids_refuted": 29,
+     "new_findings": "whole packet"
+    },
+    {
+     "phase": "refutation",
+     "part": "B",
+     "brief": "second-opinions/claude-brief-b.md",
+     "source_manifest": "second-opinions/refutation.manifest.json",
+     "output": "second-opinions/claude-audit-b.md",
+     "ids_refuted": 26,
+     "new_findings": "none (see call A)"
+    }
+   ]
+  }
+ ],
+ "refutation_written": "2026-11-29T09:11Z",
+ "refutation_note": "Written before the refutation calls were dispatched. Fable's refutation is split in two calls on the same packet (its blind full-size attempts spent the 128,000-token ceiling on reasoning); GPT's is one call."
 }
