@@ -70,3 +70,9 @@
 - **`dist-02-claude` attempt 2 and `dist-03-claude` attempt 1 ran out again:** 126,109 and 123,277 reasoning tokens, content cut off (`truncated_content`). The guard stopped each at that failure (05:44 and 05:39 UTC; rc 143). Across the four full-size attempts, one finished.
 - **Correction to the 05:26 entry:** "these packets are about 130,000 tokens" was GPT's count (`dist-01-gpt`: 129,085 prompt tokens). Fable counts the same packet as 249,274. So October's Fable 5.1 call (325,533) was larger still, and the difference is the model's reasoning, not only the size.
 - **The Fable sub-packets** (`seats/claude/`, 53 at up to 130 KB of diff each, by file, a file larger than that by hunk and then by line, the strict reassembly check passing; diffs excluded from git like the first cut). One single-attempt probe on `dist-02-a` (102 KB) has run since 05:33 UTC (harness waiter `bzooxc3p5`); the fan-out waits for it.
+
+### [Phase 4.6 blind] 05:51 — The Fable probe passed; the Fable fan-out started
+
+- **Probe `dist-02-a`** (102 KB of diff), one attempt: success, `anthropic/claude-fable-5.2` from the provider response, effort PASS; 61,162 prompt tokens, 95,151 reasoning, 29,929 bytes, 18 findings, 1,028 s, upstream $4.78. Reasoning stayed near 95,000 on a quarter of the packet, so a call still has about 33,000 tokens of margin, not more.
+- **`dispatch-fable.sh`** (pid 1111227, from 05:51:33 UTC): the other 48 sub-packets (dist-01's four are not run), three at a time, `--max-retries 1` (two attempts each), outputs `seats/claude/<sub>-claude.md`. Harness waiter `bwff55pk6`. Beside it the GPT seat's dispatch, 6 of its 13 done by 05:47.
+- **Cost, projected:** GPT about $60 for 16 calls ($3.70 each); Fable about $230 for 48 sub-packets at about $4.80, plus the failed full-size attempts (at most about $31) and dist-01's read ($6.93); then the two refutation calls. About $330-380 in all, inside the $300-450 put to Max.
