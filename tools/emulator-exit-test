@@ -19,6 +19,9 @@
 #   B  three presses in a row (a held combo): the same outcome -- the repeats are dropped
 #   C  the window closes: on a generic target, a press 4 s after the first goes through
 #   D  the exit-hotkey marker never outlives a launch
+#   E  a hung game -- one that cannot act on SIGTERM -- is still ended by one
+#      press, by the SIGKILL five seconds later that upstream's execute_kill
+#      sends and the fork's merge had lost (#1526 PL-013, audit G-12)
 #
 # It fails against an input_sense without the debounce -- B finds no .srm, C
 # finds the repeat went through -- which is what makes it a regression gate
@@ -34,7 +37,7 @@
 # pass it for a handheld. Nothing else on the device is changed, and every
 # file this writes is removed at the end.
 set -u
-HOST=root@127.0.0.1; PORT=22; KEY=""; VM=0; ONLY=ABCD
+HOST=root@127.0.0.1; PORT=22; KEY=""; VM=0; ONLY=ABCDE
 while [ $# -gt 0 ]; do
   case "$1" in
     --host) HOST=$2; shift 2 ;;
@@ -91,18 +94,16 @@ scp -q "${SSHO[@]/#-p/-P}" "$TMP/ExitProbe.gb" "$HOST:/tmp/ExitProbe.gb" 2>/dev/
 S 'mkdir -p /storage/roms/gb && mv /tmp/ExitProbe.gb '"$ROM"' && cat > /tmp/exit-press <<"H"
 #!/bin/bash
 DEBUG=false; log() { :; }
-eval "$(sed -n "/^execute_kill()/,/^}/p" /usr/bin/input_sense)"
+eval "$(sed -n "/^game_pids()/,/^}/p;/^execute_kill()/,/^}/p" /usr/bin/input_sense)"
 for i in $(seq 1 "${1:-1}"); do execute_kill; [ "${1:-1}" -gt 1 ] && [ "${2:-0}" != 0 ] && sleep "${2}"; done
 H
-chmod +x /tmp/exit-press
-cat > /tmp/exit-launch <<"H"
-#!/bin/bash
-# launch through runemu.sh exactly as es_systems.cfg does, record its exit code
-rm -f /tmp/exit-rc
-/usr/bin/runemu.sh "$1" -Pgb --core=gambatte --emulator=retroarch --controllers= >/tmp/exit-launch.log 2>&1
-echo $? > /tmp/exit-rc
-H
-chmod +x /tmp/exit-launch; echo helpers-ready'
+chmod +x /tmp/exit-press; echo helpers-ready'
+
+# The ROM was copied after the interface indexed the systems at boot, and
+# /launch answers 200 and launches nothing for a file it does not know, so the
+# game lists are reloaded once; launch() then waits for the interface to be
+# idle (#1465: "System gb has no games! Ignoring it" at boot, no exec.log).
+S "curl -s -o /dev/null -m 60 http://127.0.0.1:1234/reloadgames" >/dev/null 2>&1; sleep 3
 
 VD=""
 if [ "$VM" = 1 ]; then
@@ -115,10 +116,20 @@ cleanup() {
 }
 trap 'cleanup; rm -rf "$TMP"' EXIT
 
-launch() {  # start the game, wait for RetroArch, give the cartridge time to write
-  S "rm -f $SRM; nohup /tmp/exit-launch $ROM >/dev/null 2>&1 &"
-  local i; for i in $(seq 1 45); do S 'pgrep -f "^/usr/bin/retroarch" >/dev/null' && break; sleep 2; done
-  S 'pgrep -f "^/usr/bin/retroarch" >/dev/null' || { echo "  RetroArch never started (see /tmp/exit-launch.log on the device)"; return 1; }
+launch() {  # start the game through EmulationStation, wait for RetroArch, give the cartridge time to write
+  # Since #1430 runemu.sh refuses a launch without the frontend's managed
+  # launch ticket ("runemu: verified managed launch ticket required"), and only
+  # EmulationStation's process tree can be issued one, so the game is started
+  # the way pressing A starts it: POST /launch, once the interface is idle
+  # (/launch answers 200 and launches nothing while a hasher or a page is busy).
+  # runemu.sh writes /var/log/exec.log afresh per launch; it goes first, so an
+  # outcome read later is this launch's (#1465).
+  S "rm -f $SRM /var/log/exec.log"
+  local i http
+  for i in $(seq 1 60); do [ "$(S "curl -s -o /dev/null -w '%{http_code}' -m 5 http://127.0.0.1:1234/isIdle" 2>/dev/null)" = 200 ] && break; sleep 1; done
+  http=$(S "curl -s -o /dev/null -w '%{http_code}' -m 20 -X POST -H 'Content-Type: text/plain' --data '$ROM' http://127.0.0.1:1234/launch")
+  for i in $(seq 1 45); do S 'pgrep -f "^/usr/bin/retroarch" >/dev/null' && break; sleep 2; done
+  S 'pgrep -f "^/usr/bin/retroarch" >/dev/null' || { echo "  RetroArch never started (POST /launch -> HTTP ${http:-?}; see /var/log/exec.log on the device)"; return 1; }
   # The cartridge writes its byte in its first frames, but RetroArch has to
   # get there first: on an RG35XX SP the first launch after a boot spends
   # longer than four seconds loading the core and compiling shaders, so a
@@ -141,20 +152,24 @@ launch() {  # start the game, wait for RetroArch, give the cartridge time to wri
   done
   sleep 3
 }
-wait_exit() {  # until runemu.sh has returned
-  local i; for i in $(seq 1 30); do S 'test -f /tmp/exit-rc' && return 0; sleep 1; done; return 1
+wait_exit() {  # until runemu.sh has returned: neither RetroArch nor runemu.sh is running
+  local i; for i in $(seq 1 30); do S 'pgrep -f "^/usr/bin/retroarc[h]" >/dev/null || pgrep -f "/usr/bin/runemu[.]sh" >/dev/null' || return 0; sleep 1; done; return 1
+}
+exit_rc() {  # runemu.sh's outcome, from the exec.log it wrote: 1 on "exiting with N" or an unknown
+             # retirement (#1430), 0 otherwise, nothing when there is no log (a FAIL, not a pass)
+  S "if test -f /var/log/exec.log; then grep -q -E 'exiting with|managed game retirement unknown' /var/log/exec.log && echo 1 || echo 0; fi"
 }
 # What the save holds, said either way (#1506): absent, its first byte, or that it could not be read.
 srm_state() { S "if [ -f $SRM ]; then echo \"first byte \$(head -c1 $SRM | od -An -tx1 | tr -d ' ')\"; else echo absent; fi" 2>/dev/null || echo "not read (ssh failed)"; }
-# The launch failed: the reason is the device's launch log, which the next launch replaces, so it is printed here.
-launch_failed() { echo "  FAIL  launch: want RetroArch running within 45 polls 2 s apart, found it not running; the launch log's last lines:"; FAILS=$((FAILS+1))
-  S 'tail -n 15 /tmp/exit-launch.log 2>/dev/null || echo "(no /tmp/exit-launch.log)"' 2>&1 | sed -E 's/((token|key|passw[a-z]*|psk|user)[=:])[^ ]*/\1***/Ig; s/^/        /'; }
+# The launch failed: the reason is the device's launch record, which the next launch replaces, so it is printed here (#1506).
+launch_failed() { echo "  FAIL  launch: want RetroArch running within 45 polls 2 s apart, found it not running; exec.log's last lines:"; FAILS=$((FAILS+1))
+  S 'tail -n 15 /var/log/exec.log 2>/dev/null || echo "(no /var/log/exec.log)"' 2>&1 | sed -E 's/((token|key|passw[a-z]*|psk|user)[=:])[^ ]*/\1***/Ig; s/^/        /'; }
 
 case "$ONLY" in *A*)
 echo "A  one press ends the game cleanly and the save is written"
 if launch; then
-  S '/tmp/exit-press 1'; wait_exit; rc=$(S 'cat /tmp/exit-rc 2>/dev/null')
-  check "$([ "$rc" = 0 ]; echo $?)" "runemu.sh exit code is 0 (got ${rc:-none})"
+  S '/tmp/exit-press 1'; wait_exit; rc=$(exit_rc)
+  check "$([ "$rc" = 0 ]; echo $?)" "runemu.sh ended clean by its exec.log (got ${rc:-no log})"
   st=$(srm_state); check "$([ "$st" = "first byte 55" ]; echo $?)" ".srm: want first byte 55, found $st"
   check "$(S 'test ! -e /tmp/.process-kill-requested'; echo $?)" "the exit-hotkey marker was consumed"
 else launch_failed; fi ;; esac
@@ -162,8 +177,8 @@ else launch_failed; fi ;; esac
 case "$ONLY" in *B*)
 echo "B  a held combo: three presses back to back end the game once, save intact"
 if launch; then
-  S '/tmp/exit-press 3 0'; wait_exit; rc=$(S 'cat /tmp/exit-rc 2>/dev/null')
-  check "$([ "$rc" = 0 ]; echo $?)" "runemu.sh exit code is 0 (got ${rc:-none})"
+  S '/tmp/exit-press 3 0'; wait_exit; rc=$(exit_rc)
+  check "$([ "$rc" = 0 ]; echo $?)" "runemu.sh ended clean by its exec.log (got ${rc:-no log})"
   st=$(srm_state); check "$([ "$st" = "first byte 55" ]; echo $?)" ".srm: want first byte 55, found $st -- without the debounce there is no .srm"
 else launch_failed; fi ;; esac
 
@@ -177,7 +192,7 @@ S 'cp /tmp/.process-kill-data /tmp/.process-kill-data.saved 2>/dev/null; printf 
 cat > /tmp/exit-window <<"H"
 #!/bin/bash
 DEBUG=false; log() { :; }
-eval "$(sed -n "/^execute_kill()/,/^}/p" /usr/bin/input_sense)"
+eval "$(sed -n "/^game_pids()/,/^}/p;/^execute_kill()/,/^}/p" /usr/bin/input_sense)"
 n() { pgrep -x xprobe | wc -l; }
 (/tmp/xprobe >/dev/null 2>&1 </dev/null &); sleep 0.5
 execute_kill; sleep 0.5; echo "n1=$(n)"
@@ -192,6 +207,24 @@ check "$([ "${n1:-x}" = 0 ]; echo $?)" "first press kills the target (survivors:
 check "$([ "${n2:-x}" = 1 ]; echo $?)" "a repeat inside 3 s is dropped (survivors: ${n2:-?})"
 check "$([ "${n3:-x}" = 0 ]; echo $?)" "a press after the window goes through (survivors: ${n3:-?})"
 [ "${n1:-x}${n2:-x}${n3:-x}" = "010" ] || { echo "  --- raw:"; sed 's/^/  | /' "$TMP/c.out"; } ;; esac
+
+case "$ONLY" in *E*)
+echo "E  a hung game is still ended by one press, within 10 s (the SIGKILL 5 s after the SIGTERM)"
+# Hung is made, not waited for: SIGSTOP leaves RetroArch unable to act on the
+# SIGTERM, which stays pending, so only a SIGKILL ends it. Without the
+# escalation the press does nothing and the game never ends: that is the
+# failing control (the round's ab3dc40407 input_sense).
+if launch; then
+  S 'kill -STOP $(pgrep -f "^/usr/bin/retroarch" | head -1)'
+  t0=$(date +%s); S '/tmp/exit-press 1'
+  gone=no; for i in $(seq 1 10); do S 'pgrep -f "^/usr/bin/retroarch" >/dev/null' || { gone=yes; break; }; sleep 1; done
+  el=$(( $(date +%s) - t0 ))
+  check "$([ "$gone" = yes ]; echo $?)" "the stopped RetroArch is gone within 10 s of one press (gone: $gone after ${el}s)"
+  # a failed check leaves the stopped process behind; end it either way, then wait for runemu.sh
+  S 'for p in $(pgrep -f "^/usr/bin/retroarch"); do kill -CONT $p; kill -9 $p; done 2>/dev/null; true'
+  wait_exit; we=$?; rc=$(exit_rc)
+  check "$([ "$we" = 0 ] && [ -n "$rc" ]; echo $?)" "runemu.sh returned and wrote its exec.log (returned: $([ "$we" = 0 ] && echo yes || echo no); log: $([ -n "$rc" ] && echo present || echo absent))"
+else launch_failed; fi ;; esac
 
 case "$ONLY" in *D*)
 echo "D  the marker never outlives a launch"

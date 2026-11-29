@@ -1,0 +1,20 @@
+PL-014 on build 29 (BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983); the edited cloud_backup dd1a80e15c589610
+old / alone: rc 0; SUMMARY: Settings backup: COMPLETED
+  in the cloud: 2026_11_29-082400-ROCKNIX_BACKUP.zip device.json 
+  upstream zips in the cloud: 1; marker lines: 1
+  LOG: [INFO] [cloud_backup] Uploading ROCKNIX_BACKUP.zip as 2026_11_29-082400-ROCKNIX_BACKUP.zip
+old / beside: rc 0; SUMMARY: Settings backup: COMPLETED
+  in the cloud: 2026_11_29-082401-GENERIC-X64-ROCKNIX_SETTINGS.tar.gz 2026_11_29-082403-ROCKNIX_BACKUP.zip device.json 
+  upstream zips in the cloud: 1; marker lines: 1
+  LOG: [INFO] [cloud_backup] Uploading ROCKNIX_BACKUP.zip as 2026_11_29-082403-ROCKNIX_BACKUP.zip
+  LOG: [INFO] [cloud_backup] Uploading 2026_11_29-082401-GENERIC-X64-ROCKNIX_SETTINGS.tar.gz as 2026_11_29-082401-GENERIC-X64-ROCKNIX_SETTINGS.tar.gz
+new / alone: rc 0; SUMMARY: Settings backup: SKIPPED - NOTHING TO SEND YET
+  in the cloud: 
+  upstream zips in the cloud: 0; marker lines: 0
+  LOG: [WARN] [cloud_backup] Not sending ROCKNIX_BACKUP.zip: only this OS's dated *_SETTINGS.tar.gz archives go up, and this one may hold sign-ins
+  LOG: [WARN] [cloud_backup] no settings archive of this OS's at the root of /storage/roms/backup
+new / beside: rc 0; SUMMARY: Settings backup: COMPLETED
+  in the cloud: 2026_11_29-082406-GENERIC-X64-ROCKNIX_SETTINGS.tar.gz device.json 
+  upstream zips in the cloud: 0; marker lines: 0
+  LOG: [WARN] [cloud_backup] Not sending ROCKNIX_BACKUP.zip: only this OS's dated *_SETTINGS.tar.gz archives go up, and this one may hold sign-ins
+  LOG: [INFO] [cloud_backup] Uploading 2026_11_29-082406-GENERIC-X64-ROCKNIX_SETTINGS.tar.gz as 2026_11_29-082406-GENERIC-X64-ROCKNIX_SETTINGS.tar.gz

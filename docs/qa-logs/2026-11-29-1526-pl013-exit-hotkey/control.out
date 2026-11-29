@@ -1,0 +1,10 @@
+helpers-ready
+A  one press ends the game cleanly and the save is written
+  PASS  runemu.sh ended clean by its exec.log (got 0)
+  PASS  .srm: want first byte 55, found first byte 55
+  PASS  the exit-hotkey marker was consumed
+E  a hung game is still ended by one press, within 10 s (the SIGKILL 5 s after the SIGTERM)
+  FAIL  the stopped RetroArch is gone within 10 s of one press (gone: no after 11s)
+  PASS  runemu.sh returned and wrote its exec.log (returned: yes; log: present0)
+
+FAILED (1)

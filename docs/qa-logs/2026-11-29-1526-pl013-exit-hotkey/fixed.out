@@ -1,0 +1,19 @@
+helpers-ready
+A  one press ends the game cleanly and the save is written
+  PASS  runemu.sh ended clean by its exec.log (got 0)
+  PASS  .srm: want first byte 55, found first byte 55
+  PASS  the exit-hotkey marker was consumed
+B  a held combo: three presses back to back end the game once, save intact
+  PASS  runemu.sh ended clean by its exec.log (got 0)
+  PASS  .srm: want first byte 55, found first byte 55 -- without the debounce there is no .srm
+C  the window closes: a press 4 s after the first goes through
+  PASS  first press kills the target (survivors: 0)
+  PASS  a repeat inside 3 s is dropped (survivors: 1)
+  PASS  a press after the window goes through (survivors: 0)
+E  a hung game is still ended by one press, within 10 s (the SIGKILL 5 s after the SIGTERM)
+  PASS  the stopped RetroArch is gone within 10 s of one press (gone: yes after 5s)
+  PASS  runemu.sh returned and wrote its exec.log (returned: yes; log: present0)
+D  the marker never outlives a launch
+  PASS  no /tmp/.process-kill-requested left behind
+
+PASSED
