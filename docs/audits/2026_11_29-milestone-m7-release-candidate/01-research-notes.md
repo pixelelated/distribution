@@ -25,6 +25,7 @@ No audit has read the work merged since 2026-10-16, which is most of M7. Milesto
   - **`raofflineproxy` is BEHIND:** 10 commits behind `4db6eb1bcf` (2026-11-25).
   - **26 UNKNOWN,** each "no package.mk in the working tree": the tool's list names fork packages the round's tree no longer carries.
   - This is release step 0's packages item, not a code finding. It is on #555's step 0 (#1456, #1460), and it must be brought current or accepted by a register row before the call. It is carried as **P-02**: step 0 is not clean at the audit's head.
+  - **Withdrawn at 05:07 UTC: P-02 was wrong.** The run above was the tool by hand from the round's worktree, and with no `FRESHNESS_HEAD` it lists `next`'s packages (#1460's defect, which was fixed in `rc-preflight` only). The 26 UNKNOWN are `next`'s overrides, and the one BEHIND, `raofflineproxy`, is accepted in `docs/releases/rc-accept.txt` by D-RA-054 (the 10 commits change only `gradle/` and `lambda/`, the Android app and a payment function; upstream's head is still `4db6eb1bcf`). `tools/rc-preflight --tree <round> --only packages` at `ab3dc40407` reads **PASS**: 1 behind (accepted), 15 current, 4 inherited, 2 local, 6 pinned. The tool's default is #1521. There is no P-02.
 
 ## 1.4 Still to run (Phase 1)
 

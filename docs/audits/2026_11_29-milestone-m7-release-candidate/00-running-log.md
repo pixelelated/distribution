@@ -47,3 +47,7 @@
 - **Build 29** (the PC image of `ab3dc40407`, run `20261129T015638Z-f922c8f6`) ended rc 0 at 05:02 UTC, 649/649. Its EmulationStation binary (`emulationstation-m7-20261129-ffabb248901c`, stamped 04:14 UTC) carries the #1518 strings, so the fix the packets show has now been through a compiler.
 - **The dispatch started at 05:03:08 UTC**, four calls at a time: `/workspace/tmp/rocknix-session/audit-dispatch/dispatch.sh`, pid 682993 (setsid), progress in `progress.log` beside it, its end in `rc` and `ok-count`. Harness waiter `bpg4g9105` fires when `rc` is written or the dispatch dies. If the session ends the waiter goes with it; the script resumes, skipping calls that hold rc 0.
 - **Started later than it could have:** the waiter for the EmulationStation step looked for `[DONE] build emulationstation:target`, and the log writes `install` for a package built as a dependency. It fell through to the build's end, about 48 minutes after the step. Friction line, #1520.
+
+### [Phase 1, correction] 05:07 — P-02 withdrawn
+
+- The 02:16 entry's freshness run was the tool by hand from the round's worktree. With no `FRESHNESS_HEAD` it reads `next`'s package list (#1460's defect, second encounter; the tool's default is now #1521). `tools/rc-preflight --tree <round> --only packages` at `ab3dc40407`: **PASS**, 1 behind and accepted (`raofflineproxy`, D-RA-054), 15 current, 4 inherited, 2 local, 6 pinned. P-02 is withdrawn in `01-research-notes.md`; step 0's packages item is clean.
