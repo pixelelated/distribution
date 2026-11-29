@@ -76,3 +76,16 @@
 - **Probe `dist-02-a`** (102 KB of diff), one attempt: success, `anthropic/claude-fable-5.2` from the provider response, effort PASS; 61,162 prompt tokens, 95,151 reasoning, 29,929 bytes, 18 findings, 1,028 s, upstream $4.78. Reasoning stayed near 95,000 on a quarter of the packet, so a call still has about 33,000 tokens of margin, not more.
 - **`dispatch-fable.sh`** (pid 1111227, from 05:51:33 UTC): the other 48 sub-packets (dist-01's four are not run), three at a time, `--max-retries 1` (two attempts each), outputs `seats/claude/<sub>-claude.md`. Harness waiter `bwff55pk6`. Beside it the GPT seat's dispatch, 6 of its 13 done by 05:47.
 - **Cost, projected:** GPT about $60 for 16 calls ($3.70 each); Fable about $230 for 48 sub-packets at about $4.80, plus the failed full-size attempts (at most about $31) and dist-01's read ($6.93); then the two refutation calls. About $330-380 in all, inside the $300-450 put to Max.
+
+### [Phase 4.5] 06:29 — Verification so far; a crash proved on the VM
+
+- **Working notes:** `/workspace/tmp/rocknix-session/audit-verification.md` (folded into `04-analysis.md` at synthesis). Every Critical and High item from the outputs in by 06:28 UTC is graded: dist-01 to dist-06 by the orchestrator against the round; dist-07 to dist-09 by two read-only agents whose cited lines were spot-checked; the eight Highs from es-01, es-02, es-04, es-05 and Fable's dist-03-c are with a third.
+- **The shape so far.** Most seat Criticals and Highs are real defects in a narrower case than claimed, and re-grade to Medium or Low once reachability is read (who can write the input, what guard follows, how likely the trigger). Those kept at High or above:
+  - **F-D3-01 (both seats, independently): the sign-in window's on-screen ENTER kills it. Proved on build 29** (`docs/qa-logs/2026-11-29-signin-osk-enter/`): 4,768 Return events in one millisecond, the process gone. DEL closes the keyboard instead of deleting. **Critical; #1522.**
+  - F-D6-03: match removes scraped folders the metadata list misses (fanart, boxart, wheel, mix, maps, screenshots). High.
+  - F-D6-01: reserved folders (savefiles, backup, themes...) offered as systems when the cloud's ROMs/ holds them. High.
+  - F-D2b-01: dolphin-save-paths refuses every GameCube and Wii launch on a raw memory card upstream's launcher left as a file. High (upstream fit).
+  - F-D7-06: the layout check refuses a fresh S3/MinIO folder at the default path. High by reading; one MinIO VM run owed, after the build.
+- **P-03 (from #1518's trace):** STOP LAUNCHING THIS GAME AT STARTUP leaves the proof key. Low.
+- **#1518 closed as completed** (07739fb587: the kept game starts on the next boot through the launch policy).
+- **The handheld builds wait for the punch list.** Confirmed High findings in the fork's own cloud code mean the head moves; H700 and SM8550 (whose build roots were already gone) are built once, from the head with the fixes. The PC image of `672a7c995f` (the RG SP's and the Nova's build) runs now: `m7-generic-x64-672a7c995f-20261129/.build-runs/20261129T062659Z-d56d115a`, submitted 06:26:59 UTC after #1523 (nine unconsumed reservations refused the first launch).
