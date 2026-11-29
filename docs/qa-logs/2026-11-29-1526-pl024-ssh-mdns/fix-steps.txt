@@ -1,0 +1,10 @@
+1 ssh inactive: []
+2 ssh active: [eth0;GENERIC-X64-15ca;_sftp-ssh._tcp eth0;GENERIC-X64-15ca;_ssh._tcp lo;GENERIC-X64-15ca;_sftp-ssh._tcp lo;GENERIC-X64-15ca;_ssh._tcp ]
+3 ssh inactive: []
+Loading service file /etc/avahi/services/sftp-ssh.service.
+open("/etc/avahi/services/sftp-ssh.service", O_RDONLY): No such file or directory
+Failed to load service group file /etc/avahi/services/sftp-ssh.service, ignoring.
+Loading service file /etc/avahi/services/ssh.service.
+open("/etc/avahi/services/ssh.service", O_RDONLY): No such file or directory
+Failed to load service group file /etc/avahi/services/ssh.service, ignoring.
+4 ssh active, avahi restarted after it: [eth0;GENERIC-X64-15ca;_sftp-ssh._tcp eth0;GENERIC-X64-15ca;_ssh._tcp lo;GENERIC-X64-15ca;_sftp-ssh._tcp lo;GENERIC-X64-15ca;_ssh._tcp ]
