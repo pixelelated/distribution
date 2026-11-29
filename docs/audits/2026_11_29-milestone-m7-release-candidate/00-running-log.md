@@ -122,3 +122,19 @@
 - **A release decision, not a code fix: D-NET-012 is still open.** The phone keyboard page crosses the LAN in plain HTTP, PIN included (F-D6c-02, F-D6d-01, both Medium as code findings). The September audit asked for a row deciding it; none was written. It goes to Max with the punch list.
 - **Decision drift found:** D-CLOUD-110 (the seal stage shrinks to one cache) is not implemented (F-D5b-01, Medium).
 - **New VM run owed:** whether the image's rclone exits from `rclone delete --max-delete` once the cap is hit (host 1.60.1 did not); the match's remove branch is not under the inactivity bound. It runs with F-D6a-03's proof after the build.
+
+### [Phase 3-4.6] 09:11 — 02, 03 and 04 written; the refutation calls started
+
+- **`02-forward-audit.md`:** the index of all 1,261 blind findings (`audit-m7-collect.py --table`) and § Verification, the working notes folded in, one row per Critical and High.
+- **`03-retrospective.md`:** across the epics. Copies of one guard drift apart (`conf_valid` three times, two listing tests, reserved names on one side only). Success over a no-op recurs six times after September's rule. The offline-achievements gate has four clients and no recovery short of a reboot.
+  - **#596's six fixes are in the round by content.** PL-004 and PL-006 arrived without their commit (`d9054efc46` is not an ancestor; its lines are present).
+  - **#307 PL-001's rule fails in two listings** (F-D6-02, F-D6a-02).
+- **`04-analysis.md`, through § Finding Verification:**
+  - Of 103 filed Critical and High items: 1 Critical and 6 High stand (with N-1, 7 High); 46 go to Medium, 47 to Low, and 6 are disagreed.
+  - The orchestrator graded 45 directly; read-only agents graded 58, with decisive lines re-read.
+- **Phase 4.6, the refutation pass, dispatched 09:11:34 UTC**, after `review-plan.json` gained the three calls (committed first, `9a7e8a86f0`; the blind pass's plan was written late, and this time it was not). The calls:
+  - GPT-6 Astra, one call refuting all 55 of our Medium-or-above findings;
+  - Fable 5.2, two calls on the same packet (A: new findings and our dist-01 to dist-06 items; B: dist-07 to dist-09 and EmulationStation), so neither spends its ceiling.
+
+  Packet: 02, 03 and 04 (`refutation.manifest.json`, 242 KB). Dispatcher `dispatch-refute.sh` (setsid), harness waiter `b4dvgoibf`.
+- **Still running:** the `672a7c995f` PC build at 648/654; waiter `bauiabitd`.
