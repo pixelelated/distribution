@@ -26,6 +26,8 @@ Read the [M7 milestone](https://github.com/pixelelated/distribution/milestone/7)
   4. Run `tools/vm-qa` on the new image.
   5. Swap the arm64 DuckStation copy back (#1511), then build H700 and SM8550 from `ab3dc40407` (one BUILD_ID).
   6. Re-cut the audit's Phase 0 packets at the new heads (ES `3582ac97ce`).
+  7. Build a PC image of `672a7c995f` (the RG SP's and the Nova's build, from the action log; its November 5 image was released on 11-25). Rehearse from it to the new tar, then run `tools/rc-preflight --only upgrade-start --build-set <targets>`, which must PASS for all three devices (D-WORKFLOW-256, `6d1bdd7b6f`).
+- **#1455:** criteria 1, 2 and 5 are ticked; 3 and 4 wait on the boot-game seed's run on build 29.
 - **Filed:** #1518 (bug) and #1519 (device-build's prune). The steward's 01:55 friction line is assigned to #1515.
 
 **000000000000000000000000000000000000000000. Newest (2026-11-29T01:45Z): #1455's start image is built and kept, and the rehearsal from `bcc866f1f3` passes in both copies of the tool. It found #1518, a known bug in the candidate. Nothing is running.**
