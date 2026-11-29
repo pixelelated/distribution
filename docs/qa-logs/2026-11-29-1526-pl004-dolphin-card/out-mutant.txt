@@ -1,0 +1,30 @@
+== d2-flat: as d2, without the nested recovery sweep (used for the mutant control)
+  N=1   os.mkdir /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/st | S=file:55895b0dc5ad C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=2   os.mkdir /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/st | S=file:ea7e102ffff2 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=3   os.mkdir /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/st | S=file:167093c9176d C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=4   os.mkdir /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/st | S=file:68c77990f736 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=5   os.mkdir /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/st | S=file:e9498f172659 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=6   os.mkdir /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/st | S=file:8a12046de146 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=7   os.mkdir /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/st | S=file:f84091904b23 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=8   os.mkdir /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/st | S=file:336cfe9154f3 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=9   renameat2 /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/s | S=file:eb00c87b0da6 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=10  os.fsync 5                                                     | S=absent C=absent K=193518206:file:aaffba141945                          | data at-second-name | next: prepare 0 OK
+  N=11  os.copy_file_range 5 6 8388608                                 | S=absent C=file:e3b0c44298fc K=193518206:file:b2d8eecdab32               | data at-second-name | next: check 250 FAIL ['config card is absent, not a link to the canonical card', 'canonical card missing or bytes differ', "leftovers: ['.config/dolphin-emu/GC/.MemoryCardA.USA.raw.193518206.dolphin-old']"]
+  N=12  os.sendfile 6 5 0 8388608                                      | S=absent C=file:e3b0c44298fc K=193518206:file:2a3fe2cfa03f               | data at-second-name | next: check 250 FAIL ['config card is absent, not a link to the canonical card', 'canonical card missing or bytes differ', "leftovers: ['.config/dolphin-emu/GC/.MemoryCardA.USA.raw.193518206.dolphin-old']"]
+  N=13  os.sendfile 6 5 2109497 8388608                                | S=absent C=file:ee59119a0dca K=193518206:file:ee59119a0dca               | data at-second-name | next: prepare 0 OK
+  N=14  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/ | S=absent C=file:8b8bbf679448 K=193518206:file:8b8bbf679448               | data at-second-name | next: prepare 0 OK
+  N=15  os.fsync 5                                                     | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:c3adfec46b8b K=19351 | data at-second-name | next: prepare 0 OK
+  N=16  os.unlink /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/s | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:b24c061c3c15 K=19351 | data at-second-name | next: prepare 0 OK
+  N=17  os.fsync 5                                                     | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:2db7c6675c05         | data behind-link    | next: prepare 0 OK
+  N=18  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/ | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:5659faa9f10f         | data behind-link    | next: prepare 0 OK
+  N=19  renameat2 /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/s | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:f74fb467331c         | data behind-link    | next: prepare 0 OK
+  N=20  os.unlink /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/s | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:c1466df44498         | data behind-link    | next: prepare 0 OK
+  N=21  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/ | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:f7281068746a         | data behind-link    | next: prepare 0 OK
+  N=22  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/ | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:d03978aee5f9         | data behind-link    | next: prepare 0 OK
+  N=23  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/ | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:3b6c04220acc         | data behind-link    | next: prepare 0 OK
+  N=24  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/ | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:1145ac750876         | data behind-link    | next: prepare 0 OK
+  N=25  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d2-flat/ | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:feac91da1cf2         | data behind-link    | next: prepare 0 OK
+  run completes after 25 state-changing calls; swept kill points 1..25
+  FAIL every one of 25 kill points: data intact after the kill, next launch exit 0, adopted
+
+SUMMARY: 1 cases, FAILED: d2-flat

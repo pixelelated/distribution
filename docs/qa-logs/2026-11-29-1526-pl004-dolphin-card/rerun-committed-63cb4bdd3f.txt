@@ -1,0 +1,318 @@
+== a: prepare gamecube, raw config card, roms on another filesystem (tmpfs), roms/bios absent
+  seed card sha256 2164b8356c61 (2109497 bytes); config dev 66304, roms dev 133
+  control  check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/.config/dolphin-emu/GC/MemoryCardA.USA.raw
+             path: <S>/roms/bios/GC/MemoryCardA.USA.raw
+  PASS control refuses with exit 250, card untouched at its first name
+  fix      prepare exit 0
+  after fix: S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:2164b8356c61
+  PASS fix exit 0; link to roms/bios/GC/MemoryCardA.USA.raw; sha256 equal to seed; no second name or temporary left 
+
+== a-upstream: prepare gamecube on the tree upstream's launcher leaves (region/state links, bios/GC present)
+  seed card sha256 594ac078a6c1 (2109497 bytes); config dev 66304, roms dev 133
+  control  check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/.config/dolphin-emu/GC/MemoryCardA.USA.raw
+             path: <S>/roms/bios/GC/MemoryCardA.USA.raw
+  PASS control refuses with exit 250, card untouched at its first name
+  fix      prepare exit 0
+  after fix: S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:594ac078a6c1
+  PASS fix exit 0; link to roms/bios/GC/MemoryCardA.USA.raw; sha256 equal to seed; no second name or temporary left 
+
+== a-samefs: as a, roms a bind mount on the same filesystem as the config folder
+  seed card sha256 6c9aea0dd75d (2109497 bytes); config dev 66304, roms dev 66304
+  control  check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/.config/dolphin-emu/GC/MemoryCardA.USA.raw
+             path: <S>/roms/bios/GC/MemoryCardA.USA.raw
+  PASS control refuses with exit 250, card untouched at its first name
+  fix      prepare exit 0
+  after fix: S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:6c9aea0dd75d
+  PASS fix exit 0; link to roms/bios/GC/MemoryCardA.USA.raw; sha256 equal to seed; no second name or temporary left 
+
+== b: prepare wii, same seed as a
+  seed card sha256 c0ede67d5e24 (2109497 bytes); config dev 66304, roms dev 133
+  control  check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/.config/dolphin-emu/GC/MemoryCardA.USA.raw
+             path: <S>/roms/bios/GC/MemoryCardA.USA.raw
+  PASS control refuses with exit 250, card untouched at its first name
+  fix      prepare exit 0
+  after fix: S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:c0ede67d5e24
+  PASS fix exit 0; link to roms/bios/GC/MemoryCardA.USA.raw; sha256 equal to seed; no second name or temporary left 
+
+== b-upstream: prepare wii on the upstream-shaped tree
+  seed card sha256 154d13fa4585 (2109497 bytes); config dev 66304, roms dev 133
+  control  check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/.config/dolphin-emu/GC/MemoryCardA.USA.raw
+             path: <S>/roms/bios/GC/MemoryCardA.USA.raw
+  PASS control refuses with exit 250, card untouched at its first name
+  fix      prepare exit 0
+  after fix: S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:154d13fa4585
+  PASS fix exit 0; link to roms/bios/GC/MemoryCardA.USA.raw; sha256 equal to seed; no second name or temporary left 
+
+== c: card in both places, different bytes (gamecube, then wii)
+  config card df72f673d00c, canonical card afcd0fbabf28
+  control  check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/.config/dolphin-emu/GC/MemoryCardA.USA.raw
+             path: <S>/roms/bios/GC/MemoryCardA.USA.raw
+  control  prepare (direct) exit 250
+  PASS control refuses (check and prepare), both cards unchanged, nothing moved
+  fix      check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/.config/dolphin-emu/GC/MemoryCardA.USA.raw
+             path: <S>/roms/bios/GC/MemoryCardA.USA.raw
+  fix      prepare (direct) exit 250
+  PASS fix refuses (check and prepare), both cards unchanged, nothing moved
+  config card 75e2c235a192, canonical card afe8d37a58b6
+  control  check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/.config/dolphin-emu/GC/MemoryCardA.USA.raw
+             path: <S>/roms/bios/GC/MemoryCardA.USA.raw
+  control  prepare (direct) exit 250
+  PASS control refuses (check and prepare), both cards unchanged, nothing moved
+  fix      check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/.config/dolphin-emu/GC/MemoryCardA.USA.raw
+             path: <S>/roms/bios/GC/MemoryCardA.USA.raw
+  fix      prepare (direct) exit 250
+  PASS fix refuses (check and prepare), both cards unchanged, nothing moved
+
+== c-equal: card in both places, identical bytes
+  config card 73d244a6cd0d, canonical card 73d244a6cd0d
+  control  check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/.config/dolphin-emu/GC/MemoryCardA.USA.raw
+             path: <S>/roms/bios/GC/MemoryCardA.USA.raw
+  control  prepare (direct) exit 250
+  PASS control refuses (check and prepare), both cards unchanged, nothing moved
+  fix      check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/.config/dolphin-emu/GC/MemoryCardA.USA.raw
+             path: <S>/roms/bios/GC/MemoryCardA.USA.raw
+  fix      prepare (direct) exit 250
+  PASS fix refuses (check and prepare), both cards unchanged, nothing moved
+
+== d1: kill before every state-changing call, gamecube, minimal tree (seeding + adoption), nested
+  N=1   os.mkdir <S>                                                   | S=file:0af472aef2f1 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=2   os.mkdir <S>                                                   | S=file:001bd1394763 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=3   os.mkdir <S>                                                   | S=file:faa476740c4c C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=3 at each of its 66 calls; all recovered
+  N=4   os.copy_file_range 5 6 8388608                                 | S=file:3214025e5b19 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=4 at each of its 67 calls; all recovered
+  N=5   os.sendfile 6 5 0 8388608                                      | S=file:9e03394c04e3 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=5 at each of its 67 calls; all recovered
+  N=6   os.sendfile 6 5 25962 8388608                                  | S=file:682b12b4018b C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=6 at each of its 67 calls; all recovered
+  N=7   os.utime <S>                                                   | S=file:a8ef2cb61f12 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=7 at each of its 67 calls; all recovered
+  N=8   os.chmod <S>                                                   | S=file:a0485b00fb12 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=8 at each of its 67 calls; all recovered
+  N=9   os.copy_file_range 5 6 8388608                                 | S=file:e904836c3bd2 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=9 at each of its 68 calls; all recovered
+  N=10  os.sendfile 6 5 0 8388608                                      | S=file:0d19a806027b C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=10 at each of its 68 calls; all recovered
+  N=11  os.sendfile 6 5 1165 8388608                                   | S=file:2b56e159663b C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=11 at each of its 68 calls; all recovered
+  N=12  os.utime <S>                                                   | S=file:675b06e5bca2 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=12 at each of its 68 calls; all recovered
+  N=13  os.chmod <S>                                                   | S=file:86b5a86e1aeb C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=13 at each of its 68 calls; all recovered
+  N=14  os.copy_file_range 5 6 8388608                                 | S=file:28b13a3b4da5 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=14 at each of its 69 calls; all recovered
+  N=15  os.sendfile 6 5 0 8388608                                      | S=file:fa1497d87ec9 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=15 at each of its 69 calls; all recovered
+  N=16  os.sendfile 6 5 4096 8388608                                   | S=file:2cda6a15daff C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=16 at each of its 69 calls; all recovered
+  N=17  os.utime <S>                                                   | S=file:4e2755bf4332 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=17 at each of its 69 calls; all recovered
+  N=18  os.chmod <S>                                                   | S=file:e99c04b2d4b8 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=18 at each of its 69 calls; all recovered
+  N=19  os.copy_file_range 5 6 8388608                                 | S=file:52420c36a150 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=19 at each of its 70 calls; all recovered
+  N=20  os.sendfile 6 5 0 8388608                                      | S=file:e5518b2c6e3e C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=20 at each of its 70 calls; all recovered
+  N=21  os.sendfile 6 5 6478 8388608                                   | S=file:5ef64510e964 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=21 at each of its 70 calls; all recovered
+  N=22  os.utime <S>                                                   | S=file:38a2823fbf81 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=22 at each of its 70 calls; all recovered
+  N=23  os.chmod <S>                                                   | S=file:297caa10cd7f C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=23 at each of its 70 calls; all recovered
+  N=24  os.copy_file_range 5 6 8388608                                 | S=file:49510a8b6839 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=24 at each of its 71 calls; all recovered
+  N=25  os.sendfile 6 5 0 8388608                                      | S=file:dd7736364187 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=25 at each of its 71 calls; all recovered
+  N=26  os.sendfile 6 5 8192 8388608                                   | S=file:7a5dc28861d0 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=26 at each of its 71 calls; all recovered
+  N=27  os.utime <S>                                                   | S=file:1f4e78086620 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=27 at each of its 71 calls; all recovered
+  N=28  os.chmod <S>                                                   | S=file:290752638db8 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=28 at each of its 71 calls; all recovered
+  N=29  os.utime <S>                                                   | S=file:de062799e784 C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=29 at each of its 71 calls; all recovered
+  N=30  os.chmod <S>                                                   | S=file:697f469f833a C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=30 at each of its 71 calls; all recovered
+  N=31  renameat2 /workspace/tmp/rocknix-session/pl-004/runs/d1/storag | S=file:83db19d8da3b C=absent GC-stage                                    | data at-first-name  | next: prepare 0 OK
+      nested: killed the recovery of N=31 at each of its 71 calls; all recovered
+  N=32  os.mkdir <S>                                                   | S=file:3723b5aaf00a C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=33  os.mkdir <S>                                                   | S=file:da8d469186a9 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=34  os.mkdir <S>                                                   | S=file:dd98a3121e16 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=35  os.mkdir <S>                                                   | S=file:51e2198083c7 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=36  os.mkdir <S>                                                   | S=file:067714f8b22e C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=37  os.mkdir <S>                                                   | S=file:c060744a03ee C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=38  os.mkdir <S>                                                   | S=file:015cd4ffdd14 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=39  os.mkdir <S>                                                   | S=file:15279da3c452 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=40  os.mkdir <S>                                                   | S=file:2e18eaedcf0a C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=41  os.mkdir <S>                                                   | S=file:90d107f25b1a C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=42  os.mkdir <S>                                                   | S=file:823e4043a9f9 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=43  os.mkdir <S>                                                   | S=file:4a2495757d4c C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=44  renameat2 /workspace/tmp/rocknix-session/pl-004/runs/d1/storag | S=file:ed7fc12e1924 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=45  os.fsync 5                                                     | S=absent C=absent K=193518465:file:1688b677711e                          | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=45 at each of its 28 calls; all recovered
+  N=46  os.write 5                                                     | S=absent C=absent K=193518465:file:05617a89cac3 T=file:e3b0c44298fc      | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=46 at each of its 30 calls; all recovered
+  N=47  os.write 5                                                     | S=absent C=absent K=193518465:file:e0c02aea52d7 T=file:f9c735155c73      | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=47 at each of its 30 calls; all recovered
+  N=48  os.write 5                                                     | S=absent C=absent K=193518465:file:e20bcf86e417 T=file:81d690e25556      | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=48 at each of its 30 calls; all recovered
+  N=49  os.fsync 5                                                     | S=absent C=absent K=193518465:file:77382ba2b7be T=file:77382ba2b7be      | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=49 at each of its 30 calls; all recovered
+  N=50  renameat2 /workspace/tmp/rocknix-session/pl-004/runs/d1/storag | S=absent C=absent K=193518465:file:569df43c4667 T=file:569df43c4667      | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=50 at each of its 30 calls; all recovered
+  N=51  os.fsync 5                                                     | S=absent C=file:135efd488e33 K=193518465:file:135efd488e33               | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=51 at each of its 22 calls; all recovered
+  N=52  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d1/stora | S=absent C=file:b10e5f720e27 K=193518465:file:b10e5f720e27               | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=52 at each of its 22 calls; all recovered
+  N=53  os.fsync 5                                                     | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:47572b51893f K=19351 | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=53 at each of its 20 calls; all recovered
+  N=54  os.unlink /workspace/tmp/rocknix-session/pl-004/runs/d1/storag | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:dc18a5ba7262 K=19351 | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=54 at each of its 20 calls; all recovered
+  N=55  os.fsync 5                                                     | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:edc47769bd1e         | data behind-link    | next: prepare 0 OK
+  N=56  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d1/stora | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:0cc76f7c1c50         | data behind-link    | next: prepare 0 OK
+  N=57  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d1/stora | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:fd30fe5973a6         | data behind-link    | next: prepare 0 OK
+  N=58  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d1/stora | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:875c480138d5         | data behind-link    | next: prepare 0 OK
+  N=59  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d1/stora | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:1c445dc32b42         | data behind-link    | next: prepare 0 OK
+  N=60  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d1/stora | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:8f7553355811         | data behind-link    | next: prepare 0 OK
+  N=61  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d1/stora | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:4933fb3f8874         | data behind-link    | next: prepare 0 OK
+  N=62  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d1/stora | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:3eea70b8ffd4         | data behind-link    | next: prepare 0 OK
+  N=63  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d1/stora | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:b39ff2827a91         | data behind-link    | next: prepare 0 OK
+  N=64  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d1/stora | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:5a0b46d07f94         | data behind-link    | next: prepare 0 OK
+  N=65  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d1/stora | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:cf4b8725fec9         | data behind-link    | next: prepare 0 OK
+  run completes after 65 state-changing calls; swept kill points 1..65
+  PASS every one of 65 kill points: data intact after the kill, next launch exit 0, adopted
+
+== d2: kill before every state-changing call, wii, upstream-shaped tree, nested
+  N=1   os.mkdir <S>                                                   | S=file:16df51d2e011 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=2   os.mkdir <S>                                                   | S=file:2639e1e1538f C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=3   os.mkdir <S>                                                   | S=file:b10b72265742 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=4   os.mkdir <S>                                                   | S=file:47fba0f83791 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=5   os.mkdir <S>                                                   | S=file:e3ac4cb2cbc8 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=6   os.mkdir <S>                                                   | S=file:2948f5476568 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=7   os.mkdir <S>                                                   | S=file:ec315fb8f44d C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=8   os.mkdir <S>                                                   | S=file:37bb8ad139c3 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=9   renameat2 /workspace/tmp/rocknix-session/pl-004/runs/d2/storag | S=file:553fb1c14921 C=absent                                             | data at-first-name  | next: prepare 0 OK
+  N=10  os.fsync 5                                                     | S=absent C=absent K=193518506:file:4c13de8e26f0                          | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=10 at each of its 26 calls; all recovered
+  N=11  os.write 5                                                     | S=absent C=absent K=193518506:file:d5315d0406a5 T=file:e3b0c44298fc      | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=11 at each of its 28 calls; all recovered
+  N=12  os.write 5                                                     | S=absent C=absent K=193518506:file:60fcd2355763 T=file:7e7c44a0dc85      | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=12 at each of its 28 calls; all recovered
+  N=13  os.write 5                                                     | S=absent C=absent K=193518506:file:bb391c7a0496 T=file:20fbc4f4c717      | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=13 at each of its 28 calls; all recovered
+  N=14  os.fsync 5                                                     | S=absent C=absent K=193518506:file:64b2a8c3e7e0 T=file:64b2a8c3e7e0      | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=14 at each of its 28 calls; all recovered
+  N=15  renameat2 /workspace/tmp/rocknix-session/pl-004/runs/d2/storag | S=absent C=absent K=193518506:file:fb4252b9ab28 T=file:fb4252b9ab28      | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=15 at each of its 28 calls; all recovered
+  N=16  os.fsync 5                                                     | S=absent C=file:9d268e71147d K=193518506:file:9d268e71147d               | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=16 at each of its 20 calls; all recovered
+  N=17  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d2/stora | S=absent C=file:e6c51a3be7df K=193518506:file:e6c51a3be7df               | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=17 at each of its 20 calls; all recovered
+  N=18  os.fsync 5                                                     | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:3423cf9c9c65 K=19351 | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=18 at each of its 18 calls; all recovered
+  N=19  os.unlink /workspace/tmp/rocknix-session/pl-004/runs/d2/storag | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:99705224ed0e K=19351 | data at-second-name | next: prepare 0 OK
+      nested: killed the recovery of N=19 at each of its 18 calls; all recovered
+  N=20  os.fsync 5                                                     | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:ae2fac4b25c4         | data behind-link    | next: prepare 0 OK
+  N=21  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d2/stora | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:6cc2f65a52ae         | data behind-link    | next: prepare 0 OK
+  N=22  renameat2 /workspace/tmp/rocknix-session/pl-004/runs/d2/storag | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:2669504c925d         | data behind-link    | next: prepare 0 OK
+  N=23  os.unlink /workspace/tmp/rocknix-session/pl-004/runs/d2/storag | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:718bbaf62693         | data behind-link    | next: prepare 0 OK
+  N=24  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d2/stora | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:d61cace46bf7         | data behind-link    | next: prepare 0 OK
+  N=25  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d2/stora | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:a2e07a6f485c         | data behind-link    | next: prepare 0 OK
+  N=26  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d2/stora | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:6748e62a8287         | data behind-link    | next: prepare 0 OK
+  N=27  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d2/stora | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:d35c86836592         | data behind-link    | next: prepare 0 OK
+  N=28  os.symlink /workspace/tmp/rocknix-session/pl-004/runs/d2/stora | S=link-><S>/roms/bios/GC/MemoryCardA.USA.raw C=file:ec5b624242fc         | data behind-link    | next: prepare 0 OK
+  run completes after 28 state-changing calls; swept kill points 1..28
+  PASS every one of 28 kill points: data intact after the kill, next launch exit 0, adopted
+
+== e1: F-D2b-03: leftover roms/bios/.GC.dolphin-new, roms/bios/GC absent
+  leftover roms/bios/.GC.dolphin-new (partial copy), roms/bios/GC absent
+  control  check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/roms/bios/.GC.dolphin-new
+  PASS control refuses on the leftover stage
+  fix      prepare exit 0
+  PASS fix removes the stage, seeds roms/bios/GC (shipped files byte-equal), Triforce=dir, card adopted 
+
+== e2: F-D2b-03: leftover roms/bios/GC/.Triforce.dolphin-new, Triforce absent
+  leftover roms/bios/GC/.Triforce.dolphin-new, roms/bios/GC/Triforce absent
+  control  check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/roms/bios/GC/.Triforce.dolphin-new
+  PASS control refuses on the leftover stage
+  fix      prepare exit 0
+  PASS fix removes the stage, seeds roms/bios/GC (shipped files byte-equal), Triforce=dir, card adopted 
+
+== e3: F-D2b-03 negative: leftover .GC.dolphin-new but roms/bios/GC present
+  leftover roms/bios/.GC.dolphin-new while roms/bios/GC exists (must stay refused)
+  fix      check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/roms/bios/.GC.dolphin-new
+             path: <S>/roms/bios/GC
+  PASS fix still refuses; stage and card untouched
+
+== e4: F-D2b-03 negative: .GC.dolphin-new is a symlink
+  roms/bios/.GC.dolphin-new is a symlink to a folder (must stay refused)
+  fix      check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/roms/bios/.GC.dolphin-new
+             path: <S>/roms/bios/GC
+  PASS fix still refuses; stage and card untouched
+
+== f: idempotence: runs after success change nothing
+  fix      prepare exit 0
+  again    prepare exit 0
+  again    prepare exit 0
+  38 entries compared (mode, mtime_ns, inode, link target or sha256)
+  PASS second and third runs exit 0 and change nothing 
+
+== g1: ownership: second-name file whose number is not its inode
+  only .MemoryCardA.USA.raw.193645583.dolphin-old exists (number is not its inode)
+  fix      check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/.config/dolphin-emu/GC/.MemoryCardA.USA.raw.193645583.dolphin-old
+             path: <S>/.config/dolphin-emu/GC/MemoryCardA.USA.raw
+  PASS refused, nothing moved or removed; message names the paths: True
+
+== g2: ownership: staged-name file with no kept original
+  raw config card plus a staged-name file with no kept original
+  fix      check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/roms/bios/GC/.MemoryCardA.USA.raw.193645596.dolphin-new
+  PASS refused, nothing moved or removed; message names the paths: True
+
+== g3: ownership: kept original, canonical holds other bytes
+  proven kept original, canonical card with other bytes (e.g. roms card swapped)
+  fix      check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/.config/dolphin-emu/GC/.MemoryCardA.USA.raw.193645612.dolphin-old
+             path: <S>/roms/bios/GC/MemoryCardA.USA.raw
+  PASS refused, nothing moved or removed; message names the paths: True
+
+== g4: ownership: kept original plus a new card at the first name
+  proven kept original, and a new raw card at the first name
+  fix      check exit 250  | Existing Dolphin data needs attention. Back up these locations, then use the file manager to choose and arrang
+             path: <S>/.config/dolphin-emu/GC/MemoryCardA.USA.raw
+             path: <S>/.config/dolphin-emu/GC/.MemoryCardA.USA.raw.193645628.dolphin-old
+  PASS refused, nothing moved or removed; message names the paths: True
+
+== h: refusal message in French with a reserved path
+  error file (LANGUAGE=fr), storage prefix shown as <S>:
+    | DOLPHIN DID NOT START
+    | DOLPHIN N’A PAS DÉMARRÉ
+    | 
+    | Les données Dolphin existantes nécessitent votre attention. Sauvegardez ces emplacements, puis utilisez le gestionnaire de fichiers pour choisir et organiser les données à conserver avant de réessayer. Aucune donnée sauvegardée n’a été supprimée.
+    | <S>/.config/dolphin-emu/GC/MemoryCardA.USA.raw
+    | <S>/.config/dolphin-emu/GC/.MemoryCardA.USA.raw.193645645.dolphin-old
+  PASS refusal is translated; paths are data and untranslated
+  visible_path /storage/.config/dolphin-emu/GC/MemoryCardA.USA.raw                      -> '/storage/.config/dolphin-emu/GC/\nMemoryCardA.USA.raw'
+  visible_path /storage/.config/dolphin-emu/GC/.MemoryCardA.USA.raw.1234567.dolphin-old -> '/storage/.config/dolphin-emu/GC/\n.MemoryCardA.USA.raw.1234567.dolphin-old'
+  visible_path /storage/roms/bios/GC/.MemoryCardA.USA.raw.1234567.dolphin-new           -> '/storage/roms/bios/GC/\n.MemoryCardA.USA.raw.1234567.dolphin-new'
+  visible_path /storage/roms/bios/GC/MemoryCardA.USA.raw                                -> '/storage/roms/bios/GC/MemoryCardA.USA.raw'
+  visible_path /storage/roms/bios/.GC.dolphin-new                                       -> '/storage/roms/bios/.GC.dolphin-new'
+  PASS the card and the two reserved card names break at their final slash; others unchanged
+
+SUMMARY: 19 cases, all PASS
