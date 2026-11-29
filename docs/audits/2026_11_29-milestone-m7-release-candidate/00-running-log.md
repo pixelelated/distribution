@@ -51,3 +51,8 @@
 ### [Phase 1, correction] 05:07 — P-02 withdrawn
 
 - The 02:16 entry's freshness run was the tool by hand from the round's worktree. With no `FRESHNESS_HEAD` it reads `next`'s package list (#1460's defect, second encounter; the tool's default is now #1521). `tools/rc-preflight --tree <round> --only packages` at `ab3dc40407`: **PASS**, 1 behind and accepted (`raofflineproxy`, D-RA-054), 15 current, 4 inherited, 2 local, 6 pinned. P-02 is withdrawn in `01-research-notes.md`; step 0's packages item is clean.
+
+### [Phase 4.6 plan] 05:11 — The review plan, written late
+
+- `second-opinions/review-plan.json` is written now. The skill asks for it before dispatch; the blind calls went at 05:03 UTC with their plan only in this log's Phase 0 and 1 entries. It records the primary (Claude Opus 5.5, Anthropic, from the session), both reviewers, the 16 blind calls each, and the refutation call each that is still owed.
+- **Still owed after the blind pass:** Phase 4.5 (our own refutation of every finding), then one refutation call per reviewer carrying our findings and the blind lists (Phase 4.6's milestone shape), then `04-analysis.md` § Second opinion. Both reviewers are kept although Fable shares the primary's lab: release step 4 and D-QA-048 name both.
