@@ -8,6 +8,26 @@ Read the [M7 milestone](https://github.com/pixelelated/distribution/milestone/7)
 
 ## Current focus
 
+**0000000000000000000000000000000000000000000. Newest (2026-11-29T02:02Z): #1518's fix is in and build 29, the PC image of the new round head `ab3dc40407`, is running.**
+- **ES fix:** `3582ac97ce` on `m7/rc-round-es-20261125` (local; pushing the round is Max's). The plan is #1518 comment `7249040277`.
+  - A startup game with no proof is never dispatched (D-WORKFLOW-243).
+  - After the systems load, it is sealed the way the menu seals it, or cleared, and the player is told once (two proposed sentences, with French).
+  - `es-syntax-check` and the unit tests could not run (no ES build tree), so **build 29 is the first compiler**.
+- **Route 17** (`m7-20261129-ffabb248901c`; `/workspace/tmp/rocknix-session/route17.json`; supplier `.build-runs/m7-rc-round-20261129-17-es/inputs/es`). It is on the round as `ab3dc40407`, with pkgcheck PASS. The round moved from `6169621a4b` deliberately, for the bug. **Do not commit to the round while the set builds.**
+- **Build 29** (set `m7-round-x64`, moved to `ab3dc40407`): worktree `m7-round-x64-20261125`, run `.build-runs/20261129T015638Z-f922c8f6`, owner `m7-round-x64-29-owner`.
+  - Submitted at 01:56:38Z. Job 4090696, command 4090796, watcher 4090697.
+  - Harness waiter `b5g1qscx0` (ends on `build.rc` or when the job goes; it dies with the session).
+  - Swap refilled to 7 GiB within minutes, from /tmp's pages.
+  - The `6169621a4b` PC images went at launch (`build_distro`'s prune, #1519). The H700 and SM8550 `6169621a4b` images are still in their worktrees.
+- **After build 29:**
+  1. Accept it: rc channels, os-release, `BUILD_DIRTY`.
+  2. Run `/workspace/tmp/rocknix-session/1518-proof/run-case.sh <kept|cleared> <en|fr> <new tar>`, four runs, from the round's tools with `VM_RES=640x480`.
+  3. Run `tools/vm-upgrade-rehearsal` (`next`'s copy, now with the boot-game seed `b42a755ab6`) from `bcc866f1f3` to the new tar, then the round's copy too.
+  4. Run `tools/vm-qa` on the new image.
+  5. Swap the arm64 DuckStation copy back (#1511), then build H700 and SM8550 from `ab3dc40407` (one BUILD_ID).
+  6. Re-cut the audit's Phase 0 packets at the new heads (ES `3582ac97ce`).
+- **Filed:** #1518 (bug) and #1519 (device-build's prune). The steward's 01:55 friction line is assigned to #1515.
+
 **000000000000000000000000000000000000000000. Newest (2026-11-29T01:45Z): #1455's start image is built and kept, and the rehearsal from `bcc866f1f3` passes in both copies of the tool. It found #1518, a known bug in the candidate. Nothing is running.**
 - **#1455 criterion 2 is ticked** (comment `7248885481`).
   - The PC image of `bcc866f1f3`, run `20261128T222142Z-2d7f826c`, ended rc 0 at 01:21:20Z. Its os-release says `BUILD_DIRTY="no"`.
