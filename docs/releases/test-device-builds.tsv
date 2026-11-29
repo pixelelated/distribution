@@ -1,0 +1,8 @@
+# The build each test device runs, for the release's upgrade rehearsal (release-candidates.md step 3, #1455).
+# Read from the device (through the read filter), or else from the device action log
+# (/workspace/artifacts/rocknix-device-actions.log, outside the tree). Update a row the
+# day a device is read or updated. tools/rc-preflight --only upgrade-start reads it.
+# device<TAB>build (40 hex)<TAB>device read | action log<TAB>when (UTC)<TAB>evidence
+RG35XX SP	bcc866f1f3143b3040947777f5e9098cecdaf8b4	device read	2026-11-28T21:59:41Z	docs/qa-logs/2026-11-28-1455-rg35xxsp-read/ (#1455 criterion 1)
+RG SP	672a7c995f8b3b204897994eb57da648d3b576b8	action log	2026-11-06T14:29:54Z	the device action log's November 6 transfer and reboot; the build was not read after it
+Retroid Pocket Nova	672a7c995f8b3b204897994eb57da648d3b576b8	action log	2026-11-06T14:57:22Z	the device action log's November 6 transfer and reboot; it answered on a new boot on 2026-11-22, build not read

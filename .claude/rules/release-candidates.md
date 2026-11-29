@@ -75,7 +75,13 @@ it has its artifact.
    every image's `target/` (`device-builds.md` § One build set, one commit).
 3. **Every test passes on the VM**: `tools/vm-qa` with every suite and
    `frame-diff` against the accepted baseline; the upgrade rehearsal from the
-   previous device build (`tools/vm-upgrade-rehearsal`); and each bumped
+   build each test device runs (`tools/vm-upgrade-rehearsal`), read from the
+   device or else from the device action log and kept in
+   `docs/releases/test-device-builds.tsv`. Never assume the newest build: the
+   RG35XX SP ran an October build while two rehearsals started from November
+   ones (#1455, D-WORKFLOW-256). `tools/rc-preflight --only upgrade-start
+   --build-set <target> ...` reads that list and refuses a device with no
+   passing rehearsal from its build. And each bumped
    package's own proof -- the sign-in window for webkitgtk, `tools/ra-offline-test`
    for the proxy. RECORD.txt written, the catalog regenerated.
    "Passes" has one meaning (D-QA-065, #1469): the image's newest standard

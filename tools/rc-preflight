@@ -16,6 +16,9 @@
 #   tools/rc-preflight --tree <wt> --only ci # did GitHub check this head? (#1450)
 #   tools/rc-preflight --tree <wt> --only vm-qa --build-set <target> ...
 #                                            # step 3: the image's standard run PASSED (#1469)
+#   tools/rc-preflight --tree <wt> --only upgrade-start --build-set <target> ...
+#                                            # step 3: a rehearsal passed from each test
+#                                            # device's own build (#1455)
 #
 # D-WORKFLOW-168 (#344): owner-only engineering testing and public publication
 # have separate readiness lists. This tool retains the RC checks below; it
@@ -109,6 +112,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # RC_ACCEPT names another acceptance file, for proving the check (the guard's positive).
 ACCEPT = os.environ.get("RC_ACCEPT") or os.path.join(ROOT, "docs", "releases", "rc-accept.txt")
 REGISTER = os.path.join(ROOT, "docs", "decision-register.md")
+# RC_DEVICE_BUILDS names another test-device list, for proving the check.
+DEVICE_BUILDS = os.environ.get("RC_DEVICE_BUILDS") or os.path.join(ROOT, "docs", "releases", "test-device-builds.tsv")
 ES_PKG = "projects/ROCKNIX/packages/ui/emulationstation/package.mk"
 PROXY_PKG = "projects/ROCKNIX/packages/network/raofflineproxy"
 STATES = ("CURRENT", "PINNED", "BEHIND", "INHERITED", "LOCAL", "UNKNOWN")
@@ -317,6 +322,63 @@ def check_vm_qa(r, dirs):
         r.add("FAIL", item, "%s passed, but a later partial run did not: %s" % (rel, ", ".join(later_partial_fail)))
     else:
         r.add("PASS", item, "%s: VERDICT: PASS, the standard run, finished %s" % (rel, finished.group(1)))
+
+
+def check_upgrade_start(r, dirs):
+    """A rehearsal to the set's PC image passed from the build each test device runs (#1455).
+
+    The devices and their builds are docs/releases/test-device-builds.tsv: read
+    from the device, or else from the device action log. A run counts when its
+    own log names that build as the old one, the new build as the set's, and
+    ends RESULT PASS with rc 0 -- not by its directory's name, which says
+    `previous` when the start image's folder does not end in a commit.
+    """
+    item = "upgrade start"
+    commit = vm_qa_images(r, item, dirs)
+    if commit is None:
+        return
+    b10 = commit[:10]
+    try:
+        lines = open(DEVICE_BUILDS, encoding="utf-8").read().splitlines()
+    except OSError as exc:
+        r.add("CANNOT", item, "%s: %s" % (DEVICE_BUILDS, exc))
+        return
+    devices = []
+    for n, line in enumerate(lines, 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        f = line.split("\t")
+        if len(f) != 5 or not f[0] or not re.fullmatch(r"[0-9a-f]{40}", f[1]) or f[2] not in ("device read", "action log"):
+            r.add("CANNOT", item, "%s line %d is not: device, 40-hex build, `device read` or `action log`, when, evidence (tab-separated)"
+                  % (os.path.basename(DEVICE_BUILDS), n))
+            return
+        devices.append((f[0], f[1], f[2]))
+    if not devices:
+        r.add("CANNOT", item, "%s names no test device" % DEVICE_BUILDS)
+        return
+    root = os.path.join(os.environ.get("ROCKNIX_ARTIFACTS") or "/workspace/artifacts", "rocknix-images")
+    try:
+        runs = sorted(os.path.join(root, n) for n in os.listdir(root) if n.startswith("qa-%s-upgrade-from-" % b10))
+    except OSError as exc:
+        r.add("CANNOT", item, "%s: %s" % (root, exc))
+        return
+    passed = {}
+    for d in runs:
+        try:
+            rc = open(os.path.join(d, "rc"), encoding="utf-8").read().strip()
+            log = open(os.path.join(d, "rehearsal.log"), encoding="utf-8", errors="replace").read()
+        except OSError:
+            continue
+        old = re.search(r"^old build id: ([0-9a-f]{40})$", log, re.M)
+        if (rc == "0" and old and re.search(r"^PASS new build id is %s" % b10, log, re.M)
+                and re.search(r"RESULT PASS$", log, re.M)):
+            passed.setdefault(old.group(1), os.path.basename(d))
+    have = ["%s from %s: %s" % (dev, b[:10], passed[b]) for dev, b, _ in devices if b in passed]
+    missing = ["%s (%s, by %s)" % (dev, b[:10], src) for dev, b, src in devices if b not in passed]
+    if missing:
+        r.add("FAIL", item, "no passing rehearsal to %s from %s%s" % (b10, "; ".join(missing), ("; passed: " + "; ".join(have)) if have else ""))
+    else:
+        r.add("PASS", item, "; ".join(have))
 
 
 def check_known_failures(r, tree):
@@ -593,7 +655,7 @@ def main():
     ap.add_argument("--es", default=os.path.expanduser("~/Development/emulationstation-next"))
     ap.add_argument("--no-fetch", action="store_true")
     ap.add_argument("--allow-unchecked", action="append", default=[], choices=["device-facts"])
-    ap.add_argument("--only", choices=["proxy-schema", "build-set", "ci", "packages", "vm-qa"], help="run only the named check; not an RC verdict")
+    ap.add_argument("--only", choices=["proxy-schema", "build-set", "ci", "packages", "vm-qa", "upgrade-start"], help="run only the named check; not an RC verdict")
     ap.add_argument("--build-set", action="append", default=[], metavar="TARGET_DIR",
                     help="a target/ directory of one image of the build set (repeat for each)")
     a = ap.parse_args()
@@ -604,16 +666,18 @@ def main():
     print("rc-preflight: %s at %s (%s)" % (tree, head, branch), flush=True)
 
     r = Report()
-    if a.only == "build-set" or (a.build_set and a.only != "vm-qa"):
+    if a.only == "build-set" or (a.build_set and a.only not in ("vm-qa", "upgrade-start")):
         check_build_set(r, tree, [os.path.abspath(d) for d in a.build_set])
     if a.only == "vm-qa" or (a.build_set and not a.only):
         check_vm_qa(r, [os.path.abspath(d) for d in a.build_set])
         check_known_failures(r, tree)
+    if a.only == "upgrade-start" or (a.build_set and not a.only):
+        check_upgrade_start(r, [os.path.abspath(d) for d in a.build_set])
     if a.only == "ci":
         check_ci(r, tree)
     if a.only == "packages":
         check_packages(r, tree, acceptances(decided_ids())[0])
-    if a.only not in ("build-set", "ci", "packages", "vm-qa"):
+    if a.only not in ("build-set", "ci", "packages", "vm-qa", "upgrade-start"):
         check_proxy_schema(r, tree)
     if a.only:
         # Deliberately no MAY BE CUT verdict for a scoped source check.
