@@ -1,0 +1,48 @@
+running: webdav /home/max/.cache/rocknix-cloud-qa/data port 9010 (10 files)
+up: a (pid 3650532, ssh :10022, serial /tmp/rocknix-qemu-serial.sock, mac 52:54:00:52:4E:58)
+ready: a on ab3dc40407 over ssh :10022 (answered after 0s)
+=== 14:28:20 BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983
+OK=qa-dav
+CREATE_RC=0
+CREATE_SECTION=present
+SETTER: OK /pixelelated/Saves/Backups
+SETSETTINGS_RC=0
+CONF: SAVES_REMOTE="/pixelelated/Saves"
+CONF: SETTINGS_REMOTE="/pixelelated/Saves/Backups"
+SETTER: OK /pixelelated/Backups/Saves
+SETSAVES_RC=0
+CONF: SAVES_REMOTE="/pixelelated/Backups/Saves"
+SETTER: OK /pixelelated/Saves
+SETSETTINGS_RC=0
+CONF: SAVES_REMOTE="/pixelelated/Saves"
+CONF: SETTINGS_REMOTE="/pixelelated/Saves"
+SETTER: OK /pixelelated/Archive
+SETSETTINGS_RC=0
+CONF: SAVES_REMOTE="/pixelelated/Saves"
+CONF: SETTINGS_REMOTE="/pixelelated/Archive"
+SETTER: Your saves and settings folders can't be the same folder or inside each other.
+SETSETTINGS_RC=1
+CONF: SAVES_REMOTE="/pixelelated/Saves"
+CONF: SETTINGS_REMOTE="/pixelelated/Backups"
+SETTER: Your saves and settings folders can't be the same folder or inside each other.
+SETSAVES_RC=1
+CONF: SAVES_REMOTE="/pixelelated/Saves"
+SETTER: Your saves and settings folders can't be the same folder or inside each other.
+SETSETTINGS_RC=1
+CONF: SAVES_REMOTE="/pixelelated/Saves"
+CONF: SETTINGS_REMOTE="/pixelelated/Backups"
+SETTER: OK /pixelelated/Archive
+SETSETTINGS_RC=0
+CONF: SAVES_REMOTE="/pixelelated/Saves"
+CONF: SETTINGS_REMOTE="/pixelelated/Archive"
+down: owned QEMU exited (pid 3650532)
+PL-047 on build 29 (BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983); edited cloud_setup b0b5f9708bc1d81d
+old case 1: rc 0; OK /pixelelated/Saves/Backups | SAVES_REMOTE="/pixelelated/Saves" SETTINGS_REMOTE="/pixelelated/Saves/Backups" 
+old case 2: rc 0; OK /pixelelated/Backups/Saves | SAVES_REMOTE="/pixelelated/Backups/Saves" 
+old case 3: rc 0; OK /pixelelated/Saves | SAVES_REMOTE="/pixelelated/Saves" SETTINGS_REMOTE="/pixelelated/Saves" 
+old case 4: rc 0; OK /pixelelated/Archive | SAVES_REMOTE="/pixelelated/Saves" SETTINGS_REMOTE="/pixelelated/Archive" 
+new case 1: rc 1; Your saves and settings folders can't be the same folder or inside each other. | SAVES_REMOTE="/pixelelated/Saves" SETTINGS_REMOTE="/pixelelated/Backups" 
+new case 2: rc 1; Your saves and settings folders can't be the same folder or inside each other. | SAVES_REMOTE="/pixelelated/Saves" 
+new case 3: rc 1; Your saves and settings folders can't be the same folder or inside each other. | SAVES_REMOTE="/pixelelated/Saves" SETTINGS_REMOTE="/pixelelated/Backups" 
+new case 4: rc 0; OK /pixelelated/Archive | SAVES_REMOTE="/pixelelated/Saves" SETTINGS_REMOTE="/pixelelated/Archive" 
+=== 14:28:30 done

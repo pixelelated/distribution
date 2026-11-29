@@ -1,0 +1,9 @@
+PL-047 on build 29 (BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983); edited cloud_setup b0b5f9708bc1d81d
+old case 1: rc 0; OK /pixelelated/Saves/Backups | SAVES_REMOTE="/pixelelated/Saves" SETTINGS_REMOTE="/pixelelated/Saves/Backups" 
+old case 2: rc 0; OK /pixelelated/Backups/Saves | SAVES_REMOTE="/pixelelated/Backups/Saves" 
+old case 3: rc 0; OK /pixelelated/Saves | SAVES_REMOTE="/pixelelated/Saves" SETTINGS_REMOTE="/pixelelated/Saves" 
+old case 4: rc 0; OK /pixelelated/Archive | SAVES_REMOTE="/pixelelated/Saves" SETTINGS_REMOTE="/pixelelated/Archive" 
+new case 1: rc 1; Your saves and settings folders can't be the same folder or inside each other. | SAVES_REMOTE="/pixelelated/Saves" SETTINGS_REMOTE="/pixelelated/Backups" 
+new case 2: rc 1; Your saves and settings folders can't be the same folder or inside each other. | SAVES_REMOTE="/pixelelated/Saves" 
+new case 3: rc 1; Your saves and settings folders can't be the same folder or inside each other. | SAVES_REMOTE="/pixelelated/Saves" SETTINGS_REMOTE="/pixelelated/Backups" 
+new case 4: rc 0; OK /pixelelated/Archive | SAVES_REMOTE="/pixelelated/Saves" SETTINGS_REMOTE="/pixelelated/Archive" 
