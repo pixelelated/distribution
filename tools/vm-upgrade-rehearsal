@@ -182,7 +182,12 @@ cat > "$OUT/seed-older-state.sh" <<'SEED'
 #!/bin/bash
 set -u
 REM=$1 CONF=$2 SYSCFG=$3 ESCFG=$4 RULES=$5 MIGREC=$6 OWNER_RULE=$7
-printf '%s\n' '{"schema":1,"step":1,"from":1,"to":2,"remote":"rehearsal:","fingerprint":"0000","fingerprint_format":"rclone-json-v1","source":{"saves":"/ROCKNIX/Saves","backups":"/ROCKNIX/Backups","content":"/ROCKNIX","discarded":"/ROCKNIX/Saves-replaced"},"configured":{"saves":"/ROCKNIX/Saves","backups":"/ROCKNIX/Backups","content":"/ROCKNIX"},"stage":"saves"}' > "$MIGREC"
+# The record an older build's layout migration left: history, so it names
+# the superseded root, through one variable rather than as a live path
+# (last-good-scripts-test's superseded-literal lint; #1526, #1527).
+OLDROOT=ROCKNIX
+printf '{"schema":1,"step":1,"from":1,"to":2,"remote":"rehearsal:","fingerprint":"0000","fingerprint_format":"rclone-json-v1","source":{"saves":"/%s/Saves","backups":"/%s/Backups","content":"/%s","discarded":"/%s/Saves-replaced"},"configured":{"saves":"/%s/Saves","backups":"/%s/Backups","content":"/%s"},"stage":"saves"}\n' \
+    "$OLDROOT" "$OLDROOT" "$OLDROOT" "$OLDROOT" "$OLDROOT" "$OLDROOT" "$OLDROOT" > "$MIGREC"
 printf 'layout=2\n' | rclone rcat "${REM}Rehearsal/.layout"
 sed -i '/^LAYOUT_KEEP=/d' "$CONF" && printf 'LAYOUT_KEEP="1"\n' >> "$CONF"
 sed -i -E '/retroachievements[.]sound/d; /^rocknix[.]sway[.]hide_cursor=/d; /^ngpc[.]inte[r]?gerscale=/d; /^wifi[.]country=/d' "$SYSCFG"

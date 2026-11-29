@@ -1,0 +1,11 @@
+WRONG [wifi.key=*** pass phrase] wanted [wifi.key=***]
+WRONG [password=***] wanted [password=***]
+WRONG [token = <redacted>&b;c] wanted [token = <redacted>]
+WRONG [  export API_KEY=*** yy] wanted [  export API_KEY=***]
+ok    [GET https://example.invalid/api?token=***]
+ok    [rclone --password <redacted> bar]
+ok    [password = "<redacted>"]
+ok    [password=***]
+ok    [test passed: yes]
+ok    [devpassword=***]
+wrong: 4 of 10
