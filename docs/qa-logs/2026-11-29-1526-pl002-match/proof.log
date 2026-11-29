@@ -1,0 +1,107 @@
+running: webdav /home/max/.cache/rocknix-cloud-qa/data port 9010 (13 files)
+=== 13:09:02 cloud (setup's notes only): ./BIOS/README.txt ./ROMs/README.txt 
+=== 13:09:02 boot guest a (build 29)
+up: a (pid 3224004, ssh :10022, serial /tmp/rocknix-qemu-serial.sock, mac 52:54:00:52:4E:58)
+ready: a on ab3dc40407 over ssh :10022 (answered after 0s)
+=== 13:09:43 BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983
+SUPPORTED_gb=1
+SUPPORTED_gba=1
+SUPPORTED_nes=1
+OK=qa-dav
+CREATE_RC=0
+ACTIVE=qa-dav:
+FOLDER_CONTEXT_ID_LEN=64
+OK /vm-pl002/Content
+SET_CONTENT_RC=0
+CONTENT_REMOTE="/vm-pl002/Content"
+=== 13:09:45 case 1: --set-systems naming themes
+SCRIPT=old 02aea2266cbf34a9
+OK 2 selected
+SET_SYSTEMS_RC=0
+SELECTION_FILE=gb themes 
+SCRIPT=new 47f343594054aa91
+Nothing was changed: "themes" isn't the name of a system folder.
+SET_SYSTEMS_RC=1
+SELECTION_FILE=gb themes 
+=== 13:09:46 case 3 (rule 3): the cloud holds only the setup's notes; a selection of gb with 5 local files
+FILES_gb=5
+SELECTION_FILE=gb 
+SCRIPT=old 02aea2266cbf34a9
+gb|remove|5|115
+PREVIEW_RC=0
+--- plan
+plan2 1795957785 ac9b5b561b34d2f6c5506204e44ccd6d496ffec9b455776507dfb32e716fb34f roms
+gb|remove|5|115
+--- log
+SCRIPT=new 47f343594054aa91
+Refusing to change anything: your cloud's ROMs and BIOS folder looks empty.
+That looks the same whether it really is empty, you're offline, or the
+folder was renamed - so nothing is removed.
+PREVIEW_RC=1
+--- plan
+cat: can't open '/storage/.cache/cloud_sync/content-match-plan': No such file or directory
+--- log
+=== 13:09:48 the cloud gains real content: ROMs/nes/fixture.nes
+=== 13:09:48 case 2: a stored selection naming nes, themes and bezels; local themes (4 files) and bezels (3)
+FILES_themes=4
+FILES_bezels=3
+SELECTION_FILE=nes themes bezels 
+SCRIPT=old 02aea2266cbf34a9
+nes|sync|0|0
+themes|remove|4|92
+bezels|remove|3|69
+PREVIEW_RC=0
+--- plan
+plan2 1795957787 133eb2ae57b8c00cb8c601d21adc7edd4ddbc231acd45877a8f5e570918352b3 roms
+nes|sync|0|0
+themes|remove|4|92
+bezels|remove|3|69
+--- log
+SCRIPT=new 47f343594054aa91
+nes|sync|0|0
+PREVIEW_RC=0
+--- plan
+plan2 1795957788 133eb2ae57b8c00cb8c601d21adc7edd4ddbc231acd45877a8f5e570918352b3 roms
+nes|sync|0|0
+--- log
+=== 13:09:50 case 4: gba with 1,234 local files, absent from the cloud
+FILES_gba=1234
+SELECTION_FILE=gba 
+SCRIPT=old 02aea2266cbf34a9
+gba|remove|1|28382
+PREVIEW_RC=0
+--- plan
+plan2 1795957789 9ebfd4aa999096a6bfe9fc957331faceef1a62ea5aec15f806d958a66b4727fd roms
+gba|remove|1|28382
+--- log
+SCRIPT=new 47f343594054aa91
+gba|remove|1234|28382
+PREVIEW_RC=0
+--- plan
+plan2 1795957790 9ebfd4aa999096a6bfe9fc957331faceef1a62ea5aec15f806d958a66b4727fd roms
+gba|remove|1234|28382
+--- log
+=== 13:09:51 case 5: bios selected with 3 local files; the cloud's BIOS holds only the setup's note
+FILES_bios=3
+SELECTION_FILE=bios 
+SCRIPT=old 02aea2266cbf34a9
+bios|sync|3|69
+PREVIEW_RC=0
+--- plan
+plan2 1795957791 fb578b1400943384585e30351e145991de2b38390d5e21a8e0c7ee3ff8a51a1b roms
+bios|sync|3|69
+--- log
+SCRIPT=new 47f343594054aa91
+PREVIEW_RC=0
+--- plan
+plan2 1795957791 fb578b1400943384585e30351e145991de2b38390d5e21a8e0c7ee3ff8a51a1b roms
+bios|none|0|0
+--- log
+down: owned QEMU exited (pid 3224004)
+PL-002/PL-003 on build 29 (BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983); the edited script 47f343594054aa91
+case 1 --set-systems 'gb themes': old rc=0 selection=[gb...]; new rc=1
+case 3 rule 3, notes only: old rc=0 plan=[gb|remove|5|115 ]; new rc=1 plan=[]
+case 2 nes+themes+bezels: old plan=[nes|sync|0|0 themes|remove|4|92 bezels|remove|3|69 ]; new plan=[nes|sync|0|0 ]
+case 4 gba 1234 files: old plan=[gba|remove|1|28382 ]; new plan=[gba|remove|1234|28382 ]
+case 5 bios, cloud notes only: old plan=[bios|sync|3|69 ]; new plan=[bios|none|0|0 ]
+=== 13:09:53 done

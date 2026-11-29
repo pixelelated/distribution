@@ -1,0 +1,6 @@
+PL-002/PL-003 on build 29 (BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983); the edited script 47f343594054aa91
+case 1 --set-systems 'gb themes': old rc=0 selection=[gb...]; new rc=1
+case 3 rule 3, notes only: old rc=0 plan=[gb|remove|5|115 ]; new rc=1 plan=[]
+case 2 nes+themes+bezels: old plan=[nes|sync|0|0 themes|remove|4|92 bezels|remove|3|69 ]; new plan=[nes|sync|0|0 ]
+case 4 gba 1234 files: old plan=[gba|remove|1|28382 ]; new plan=[gba|remove|1234|28382 ]
+case 5 bios, cloud notes only: old plan=[bios|sync|3|69 ]; new plan=[bios|none|0|0 ]
