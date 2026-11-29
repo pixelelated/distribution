@@ -645,6 +645,18 @@ So:
   that also means "one of your arguments was empty".
 - **`set -o pipefail`** (a subshell keeps it local) wherever a pipeline's first
   stage can fail.
+- **In the agent's Bash tool, `set -e` stops nothing.** Measured 2026-11-29:
+  there, `set -e; false; echo after` prints `after`, and a failed
+  `D=$(ls -d x-*)` carries on with `D` empty, while the same line under a plain
+  `bash -c` ends with rc 2. So gate every step that a later step depends on
+  with `|| exit 1` or `&&`. Write a `cd` to a computed path as
+  `[ -n "$D" ] && cd -- "$D" || exit 1`, because a bare `cd` with an empty
+  argument goes home. Unpack a package's source with
+  `tools/patch-replay --keep`, never by hand. On that day an empty `cd` ran
+  `git init` and `git add -A` in the home folder, and left 4 GB of copies
+  of its files there (#1528). A merge, a pipe, a commit and two self-matching
+  `pgrep`s had gone through the same gap since 2026-09-17, and it was
+  recorded only in one session's private memory.
 - **Quote every expansion** that becomes another command's arguments, or pass
   the list some other way.
 - **`ssh -n` inside a `while read` loop** (or redirect `< /dev/null`). ssh
