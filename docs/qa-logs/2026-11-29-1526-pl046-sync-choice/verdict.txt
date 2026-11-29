@@ -1,0 +1,4 @@
+PL-046 on build 29 (BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983); edited cloud_sync_helper 456326f24d3ad37e
+old: after the first backup (copy) the owner chose sync, marker then absent; second backup: About to execute: rclone copy; BACKUPMETHOD="copy"
+    LOG: [INFO] [cloud_sync_helper] BACKUPMETHOD was 'sync', which deletes other devices' saves from the shared folder; set to 'copy'. Previous config kept as cloud_sync.conf.pre-copy-default until the next run that completes (D-CLOUD-079). This is done once; setting it back to sync will be respected.
+new: after the first backup (copy) the owner chose sync, marker then present; second backup: About to execute: rclone sync; BACKUPMETHOD="sync"

@@ -1,0 +1,46 @@
+running: webdav /home/max/.cache/rocknix-cloud-qa/data port 9010 (10 files)
+up: a (pid 3672072, ssh :10022, serial /tmp/rocknix-qemu-serial.sock, mac 52:54:00:52:4E:58)
+ready: a on ab3dc40407 over ssh :10022 (answered after 1s)
+=== 14:31:05 BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983
+OK=qa-dav
+CREATE_RC=0
+CREATE_SECTION=present
+>>> pid 2015
+OK /pixelelated/Saves
+>>> rc 0
+SEED_SECONDS=0
+SCRIPT=old cloud_sync_helper 9fcdd5516dc72c5e
+FRESH: BACKUPMETHOD="copy" marker absent
+OUT: Game saves: COMPLETED
+BACKUP_RC=0
+CONF_AFTER: BACKUPMETHOD="copy"
+LOG: [INFO] [cloud_backup] About to execute: rclone copy --progress --log-file /var/log/cloud_sync.log --filter-from /storage/.config/cloud_sync-rules.txt --log-level INFO --stats 1s --exclude=bios/** --update --exclude=backup/** --backup-dir=qa-dav:/pixelelated/Saves-replaced/2026_11_29-093106 /storage/roms/ qa-dav:/pixelelated/Saves/
+MARKER=absent
+CONF: BACKUPMETHOD="sync"
+MIGRATION_MARKER=absent
+OUT: Game saves: COMPLETED
+BACKUP_RC=0
+CONF_AFTER: BACKUPMETHOD="copy"
+LOG: [INFO] [cloud_sync_helper] BACKUPMETHOD was 'sync', which deletes other devices' saves from the shared folder; set to 'copy'. Previous config kept as cloud_sync.conf.pre-copy-default until the next run that completes (D-CLOUD-079). This is done once; setting it back to sync will be respected.
+LOG: [INFO] [cloud_backup] About to execute: rclone copy --progress --log-file /var/log/cloud_sync.log --filter-from /storage/.config/cloud_sync-rules.txt --log-level INFO --stats 1s --exclude=bios/** --update --exclude=backup/** --backup-dir=qa-dav:/pixelelated/Saves-replaced/2026_11_29-093108 /storage/roms/ qa-dav:/pixelelated/Saves/
+MARKER=absent
+SCRIPT=new cloud_sync_helper 456326f24d3ad37e
+FRESH: BACKUPMETHOD="copy" marker absent
+OUT: Game saves: COMPLETED
+BACKUP_RC=0
+CONF_AFTER: BACKUPMETHOD="copy"
+LOG: [INFO] [cloud_backup] About to execute: rclone copy --progress --log-file /var/log/cloud_sync.log --filter-from /storage/.config/cloud_sync-rules.txt --log-level INFO --stats 1s --exclude=bios/** --update --exclude=backup/** --backup-dir=qa-dav:/pixelelated/Saves-replaced/2026_11_29-093109 /storage/roms/ qa-dav:/pixelelated/Saves/
+MARKER=absent
+CONF: BACKUPMETHOD="sync"
+MIGRATION_MARKER=present
+OUT: Game saves: COMPLETED
+BACKUP_RC=0
+CONF_AFTER: BACKUPMETHOD="sync"
+LOG: [INFO] [cloud_backup] About to execute: rclone sync --progress --log-file /var/log/cloud_sync.log --filter-from /storage/.config/cloud_sync-rules.txt --log-level INFO --stats 1s --exclude=bios/** --update --exclude=backup/** --backup-dir=qa-dav:/pixelelated/Saves-replaced/2026_11_29-093111 /storage/roms/ qa-dav:/pixelelated/Saves/
+MARKER=absent
+down: owned QEMU exited (pid 3672072)
+PL-046 on build 29 (BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983); edited cloud_sync_helper 456326f24d3ad37e
+old: after the first backup (copy) the owner chose sync, marker then absent; second backup: About to execute: rclone copy; BACKUPMETHOD="copy"
+    LOG: [INFO] [cloud_sync_helper] BACKUPMETHOD was 'sync', which deletes other devices' saves from the shared folder; set to 'copy'. Previous config kept as cloud_sync.conf.pre-copy-default until the next run that completes (D-CLOUD-079). This is done once; setting it back to sync will be respected.
+new: after the first backup (copy) the owner chose sync, marker then present; second backup: About to execute: rclone sync; BACKUPMETHOD="sync"
+=== 14:31:13 done
