@@ -21,7 +21,13 @@ Each kept case rebooted once more. `second-boot.png` (both languages) is a unifo
 
 The script's other second-boot reads came back empty, and they prove nothing either way: it waited for an interface log line ("managed launch") that `launchStartupGame` never writes (it logs nothing on success, and runs before the window exists), and read `exec.log` at a path `runemu.sh` does not use. That was a guess written into the proof instead of a read of the code. Friction line in `docs/friction-log.md`.
 
-`run-case-second-boot.sh` repeats the kept case with the second boot read by process: the game's process with the ROM in its argv, the launch-ticket directory `/run/es-game-retirement`, the interface's process and the journal. It is queued behind the rehearsals and the standard vm-qa run on build 29; its result is added here.
+`run-case-second-boot.sh` repeated the kept case with the second boot read by process (`kept-en-second-boot/`, 06:02:41 to 06:05:25 UTC, rc 0). The first boot again sealed the game (keys after: command regenerated, `global.bootgame.retirement` holding the proof). On the second boot (boot id changed `63361873…` to `4a597089…`), within seconds:
+
+- `game-processes-second-boot.txt`: the interface's launch with `export PIX_GAME_TICKET=…; /usr/bin/runemu.sh /storage/roms/nes/Bootgame.nes -Pnes --core=nestopia --emulator=retroarch …`, and `/usr/bin/retroarch -L /tmp/cores/nestopia_libretro.so … /storage/roms/nes/Bootgame.nes` running;
+- `retirement-dir-second-boot.txt`: `/run/es-game-retirement/active/` holding `entry.json`, `launcher.json`, `command.json` and `request.json`, the launch policy's ticket for a managed launch;
+- `es-process-second-boot.txt`: `emulationstation` running.
+
+So the game the old build stored starts from the next restart, through the launch policy, as the message says.
 
 ## What is not here
 

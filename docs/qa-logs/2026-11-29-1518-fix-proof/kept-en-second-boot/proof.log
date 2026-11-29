@@ -1,0 +1,17 @@
+=== 06:02:41 case kept, language en, candidate pixelelated-GENERIC_X64.x86_64-0.0.1-dev+20261129T015640Z.gab3dc4040700-from-ROCKNIX.tar
+up: a (pid 1163126, ssh :10022, serial /tmp/rocknix-qemu-serial.sock, mac 52:54:00:52:4E:58)
+up: b (pid 1163164, ssh :10023, serial /tmp/rocknix-qemu-serial-b.sock, mac 52:54:00:52:4E:59)
+ready: a on bcc866f1f3 over ssh :10022 (answered after 1s)
+ready: b on bcc866f1f3 over ssh :10023 (answered after 0s)
+=== 06:03:24 old BUILD_ID bcc866f1f3143b3040947777f5e9098cecdaf8b4
+=== 06:03:24 seeded: global.bootgame.path=/storage/roms/nes/Bootgame.nes global.bootgame.cmd=/usr/bin/runemu.sh /storage/roms/nes/Bootgame.nes -Pnes --core=nestopia --emulator=retroarch --controllers="%CONTROLLERSCONFIG%"
+=== 06:04:52 first boot after the update: BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983
+captured /workspace/tmp/rocknix-session/1518-proof/kept-en-second-boot/first-boot.png
+=== 06:05:02 keys after: global.bootgame.cmd=/usr/bin/runemu.sh /storage/roms/nes/Bootgame.nes -Pnes --core=nestopia --emulator=retroarch --controllers="%CONTROLLERSCONFIG%" -autosave 1...
+=== 06:05:02 second reboot: the sealed game should start (evidence: the game's process with the ROM in its argv, the launch ticket directory, a frame)
+=== 06:05:18 second boot id 4a597089-7b74-4405-86c7-1facdefa7491 (was 63361873-1a2e-44dd-b0f1-ffa95fcb0e33)
+=== 06:05:18 game processes: 7 line(s) naming the ROM
+captured /workspace/tmp/rocknix-session/1518-proof/kept-en-second-boot/second-boot.png
+down: owned QEMU exited (pid 1163126)
+down: owned QEMU exited (pid 1163164)
+=== 06:05:25 done
