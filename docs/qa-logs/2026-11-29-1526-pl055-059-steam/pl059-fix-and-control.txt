@@ -1,0 +1,36 @@
+control: /workspace/tmp/rocknix-session/mediums-steam/coord/control.sh
+fix:     /workspace/tmp/rocknix-session/mediums-steam/coord/fix.sh
+shims: available(), probe_directory(), check_probe(), bindings(); restart = boot_id() returns 00000000-0000-4000-8000-000000000001
+1. a transfer that ends normally: the start record precedes the launch
+  control download                         ok   TRANSFERRED  [expected TRANSFERRED]
+  control: curl saw its start record       ok   {"op": "transfer-start", "serial": 1}
+  control: start record names its owner    ok   
+  control recovery check                   ok   ACCEPTED  [expected ACCEPTED]
+  fix download                             ok   TRANSFERRED  [expected TRANSFERRED]
+  fix: curl saw its start record           ok   {"op": "transfer-start", "owner": {"boot_id": "c4092baa-0758-40fb-8729-52b008fac395", "pid": 77268, "start_ticks": 24689142}, "serial": 1}
+  fix: start record names its owner        ok   
+  fix recovery check                       ok   ACCEPTED  [expected ACCEPTED]
+2. the helper killed with SIGKILL mid-download, then checked in the same boot
+  control: helper killed, curl gone (PDEATHSIG) ok   helper rc=-9, curl pid 77605
+  control: journal holds an unmatched start ok   ['header', 'stage', 'transfer-start']
+  control recovery check                   ok   REFUSED (Transfer quiescence is unestablished; client staging was kept for review.)  [expected REFUSED (Transfer quiescence is unestablished]
+  fix, owner still running                 ok   REFUSED (Transfer quiescence is unestablished; client staging was kept for review.)  [expected REFUSED (Transfer quiescence is unestablished]
+  fix: helper killed, curl gone (PDEATHSIG) ok   helper rc=-9, curl pid 77847
+  fix: journal holds an unmatched start    ok   ['header', 'stage', 'transfer-start']
+  fix recovery check                       ok   REFUSED (A Steam download was interrupted. Restart the device, then run Install Steam again.)  [expected REFUSED (A Steam download was interrupted. Restart the device]
+3. the same journals after a restart (substitute: boot_id() reports another boot)
+  control recovery check                   ok   REFUSED (Transfer quiescence is unestablished; client staging was kept for review.)  [expected REFUSED]
+  control install-mode recovery            ok   REFUSED (Transfer quiescence is unestablished; client staging was kept for review.)  [expected REFUSED]
+  control: stage kept                      ok   
+  fix recovery check                       ok   ACCEPTED  [expected ACCEPTED]
+  fix install-mode recovery                ok   RETIRED  [expected RETIRED]
+  fix: stage and journal removed           ok   
+  fix: Steam folder otherwise as it was    ok   []
+4. a start record an earlier installer wrote (no owner), read by the fix after a restart
+  fix recovery check                       ok   REFUSED (Transfer quiescence is unestablished; client staging was kept for review.)  [expected REFUSED (Transfer quiescence is unestablished]
+5. a tampered owner is refused by the fix's journal schema
+  fix: boot id not an id                   ok   REFUSED (Ambiguous transfer ownership record.)  [expected REFUSED (Ambiguous transfer ownership record]
+  fix: pid as text                         ok   REFUSED (Ambiguous transfer ownership record.)  [expected REFUSED (Ambiguous transfer ownership record]
+  fix: extra field                         ok   REFUSED (Ambiguous transfer ownership record.)  [expected REFUSED (Ambiguous transfer ownership record]
+RESULT: 26 of 26 outcomes as expected
+rc=0

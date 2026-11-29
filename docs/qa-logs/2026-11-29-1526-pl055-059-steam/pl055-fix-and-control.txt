@@ -1,0 +1,46 @@
+control: /workspace/tmp/rocknix-session/mediums-steam/coord/control.sh
+fix:     /workspace/tmp/rocknix-session/mediums-steam/coord/fix.sh
+overrides: CONFIG, DEFAULTS, overlay sources, FETCHER -> runs/; setup kills the 2nd install in clean()
+0. the committed journal each installer writes
+     control: phase committed, keys ['config', 'data', 'format', 'new', 'old', 'phase', 'validation']
+  control journal records synced                 ok   synced=None
+     fix: phase committed, keys ['config', 'data', 'format', 'new', 'old', 'phase', 'synced', 'validation']
+  fix journal records synced                     ok   synced=True
+  syncfs barrier in the FEX helper               ok   control: absent, fix: present
+1. 041f0fca2f's journal, cleanup interrupted, nothing changed since
+  control recover                                ok   CLEANED  [expected CLEANED]
+  control superseded copies retired              ok   
+  fix recover                                    ok   CLEANED  [expected CLEANED]
+  fix superseded copies retired                  ok   
+2. 041f0fca2f's journal, then an OS update changes a packaged config file
+  control recover                                ok   REFUSED (Packaged FEX config copy failed validation: AppConfig/steam.json)  [expected REFUSED]
+  control live RootFS untouched by recovery      ok   
+  control next Install Steam (main)              ok   rc=1  [expected rc=1]
+     control stderr: FEX recovery data retained at /workspace/tmp/rocknix-session/mediums-steam/pl055/runs/s2-control/storage/.local/share/fex-emu/.steam-fex-update: Packaged FEX config copy failed validation: AppConfig/steam.json
+  fix recover                                    ok   CLEANED  [expected CLEANED]
+  fix live RootFS untouched by recovery          ok   
+  fix next Install Steam (main)                  ok   rc=0  [expected rc=0]
+  fix: live config carries the new packaged file ok   
+  fix: prepared environment                      ok   VALID  [expected VALID]
+3. 041f0fca2f's journal, then a recorded RootFS file lost its bytes (a write lost to power)
+  control recover                                ok   REFUSED (Missing or wrong-architecture FEX binary: /workspace/tmp/rocknix-session/mediums-steam/pl055/runs/s3-control/storage/.local/share/fex-emu/RootFS/ArchLinux/usr/lib/libc.so.6)  [expected REFUSED]
+  control previous RootFS kept byte for byte     ok   
+  fix recover                                    ok   REFUSED (Committed FEX environment changed; retaining recovery data.)  [expected REFUSED]
+  fix previous RootFS kept byte for byte         ok   
+4. the fix's journal (synced), then a recorded RootFS file changed
+  control recover                                ok   REFUSED (Missing or wrong-architecture FEX binary: /workspace/tmp/rocknix-session/mediums-steam/pl055/runs/s4-control/storage/.local/share/fex-emu/RootFS/ArchLinux/usr/lib/libc.so.6)  [expected REFUSED]
+  fix recover                                    ok   CLEANED  [expected CLEANED]
+     fix stderr: The Steam support environment changed after its last update; preparing it again.
+  fix: next Install Steam (main)                 ok   rc=0  [expected rc=0]
+  fix: prepared again                            ok   VALID  [expected VALID]
+5. the fix's journal, but previous-root is not the tree the update moved aside
+  control recover                                ok   CLEANED  [expected CLEANED]
+  control foreign previous-root removed          ok   
+  fix recover                                    ok   REFUSED (Previous FEX identity changed; retaining recovery data.)  [expected REFUSED]
+  fix foreign previous-root kept                 ok   
+6. the storage barrier fails at commit (fix only; 041f0fca2f has no barrier)
+  fix install with syncfs failing                ok   rc=1  [expected rc=1]
+     fix stderr: FEX refresh failed: [Errno 5] The FEX replacement could not be written to storage: Input/output error
+  fix: previous RootFS restored, scratch gone    ok   
+RESULT: 29 of 29 outcomes as expected
+rc=0

@@ -1,0 +1,347 @@
+test_clear_active_keyword_reaches_exact_keyboard (__main__.BrowserKeyboardClear.test_clear_active_keyword_reaches_exact_keyboard) ... ok
+test_clear_caller_revocation_after_open_prevents_key_down (__main__.BrowserKeyboardClear.test_clear_caller_revocation_after_open_prevents_key_down) ... ok
+test_clear_holder_revocation_after_open_prevents_key_down (__main__.BrowserKeyboardClear.test_clear_holder_revocation_after_open_prevents_key_down) ... ok
+test_clear_wrong_generation_never_opens_keyboard (__main__.BrowserKeyboardClear.test_clear_wrong_generation_never_opens_keyboard) ... ok
+test_default_gamepad_call_needs_no_active_argument (__main__.BrowserKeyboardClear.test_default_gamepad_call_needs_no_active_argument) ... ok
+test_a_different_batch_under_an_applied_number_is_refused (__main__.DeviceBatches.test_a_different_batch_under_an_applied_number_is_refused) ... FAIL
+test_a_gap_is_refused (__main__.DeviceBatches.test_a_gap_is_refused) ... FAIL
+test_a_new_page_refuses_the_old_stream (__main__.DeviceBatches.test_a_new_page_refuses_the_old_stream) ... FAIL
+test_another_window_refuses_the_batch (__main__.DeviceBatches.test_another_window_refuses_the_batch) ... FAIL
+test_bare_text_is_not_typed (__main__.DeviceBatches.test_bare_text_is_not_typed) ... FAIL
+test_resend_is_acknowledged_and_not_typed_again (__main__.DeviceBatches.test_resend_is_acknowledged_and_not_typed_again) ... FAIL
+test_base_pages_are_english_in_french (__main__.FrenchPages.test_base_pages_are_english_in_french) ... ok
+test_every_page_in_french (__main__.FrenchPages.test_every_page_in_french) ...   done               fr: Connected Connected Dropbox is set up on your handheld as qa . Go back to the handheld and choose CONTINUE You
+FAIL
+test_delayed_movement_and_click (__main__.Phone.test_delayed_movement_and_click) ... ok
+test_drag_moves_without_click_and_keys_stay_ordered (__main__.Phone.test_drag_moves_without_click_and_keys_stay_ordered) ... ok
+test_original_source_negative_control (__main__.Phone.test_original_source_negative_control) ... ok
+test_replacement_discards_queued_old_input (__main__.Phone.test_replacement_discards_queued_old_input) ... ok
+test_dropped_post (__main__.PhoneDelivery.test_dropped_post) ...   dropped-post  fixed   box='hunter2' field='huntr2' during='' after=''
+FAIL
+test_dropped_post_base_loses_a_character (__main__.PhoneDelivery.test_dropped_post_base_loses_a_character) ...   dropped-post  base    box='hunter2' field='huntr2' during='' after=''
+ok
+test_dropped_probe (__main__.PhoneDelivery.test_dropped_probe) ...   dropped-probe fixed   box='hunter2!' field='hunter2hunter2!'
+FAIL
+test_dropped_probe_base_doubles_the_box (__main__.PhoneDelivery.test_dropped_probe_base_doubles_the_box) ...   dropped-probe base    box='hunter2!' field='hunter2hunter2!'
+ok
+test_late_copy_base_reorders (__main__.PhoneDelivery.test_late_copy_base_reorders) ...   late-copy     base    box='hunter2' field='huntr2e'
+ok
+test_late_copy_is_applied_once (__main__.PhoneDelivery.test_late_copy_is_applied_once) ...   late-copy     fixed   box='hunter2' field='huntr2e'
+FAIL
+test_lost_reply (__main__.PhoneDelivery.test_lost_reply) ...   lost-reply    fixed   box='hunter2' field='hunter2' during='' after=''
+ok
+test_lost_reply_base (__main__.PhoneDelivery.test_lost_reply_base) ...   lost-reply    base    box='hunter2' field='hunter2' during='' after=''
+ok
+test_refused_stream_is_said_and_enter_held (__main__.PhoneDelivery.test_refused_stream_is_said_and_enter_held) ... ----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 58402)
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 496, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 405, in do_GET
+    device.holder.deliveries.clear()
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'SessionHolder' object has no attribute 'deliveries'
+----------------------------------------
+FAIL
+test_reload_at_the_same_address (__main__.PhoneDelivery.test_reload_at_the_same_address) ...   reload        fixed   box='abcd' field='d'
+FAIL
+test_reload_base_loses_the_box (__main__.PhoneDelivery.test_reload_base_loses_the_box) ...   reload        base    box='abcd' field='d'
+ok
+test_closed_browser_can_reopen (__main__.PhoneStatus.test_closed_browser_can_reopen) ... ok
+test_confirmed_success_survives_broker_teardown_without_more_requests (__main__.PhoneStatus.test_confirmed_success_survives_broker_teardown_without_more_requests) ... ok
+test_failure_can_be_retried_in_same_phone_page (__main__.PhoneStatus.test_failure_can_be_retried_in_same_phone_page) ... ok
+test_finalizing_without_completion_does_not_claim_success (__main__.PhoneStatus.test_finalizing_without_completion_does_not_claim_success) ... ok
+test_invalid_success_never_latches (__main__.PhoneStatus.test_invalid_success_never_latches) ... ok
+test_shipped_source_reproduces_success_overwritten_by_disconnect (__main__.PhoneStatus.test_shipped_source_reproduces_success_overwritten_by_disconnect) ... ok
+test_transient_loss_and_recovery (__main__.PhoneStatus.test_transient_loss_and_recovery) ... ok
+test_base_is_locked_by_a_browser_icon (__main__.PinGate.test_base_is_locked_by_a_browser_icon) ... ok
+test_favicon_and_strays_do_not_lock (__main__.PinGate.test_favicon_and_strays_do_not_lock) ... FAIL
+test_letters_at_the_prompt_are_asked_again_uncounted (__main__.PinGate.test_letters_at_the_prompt_are_asked_again_uncounted) ... FAIL
+test_ten_wrong_pins_still_lock (__main__.PinGate.test_ten_wrong_pins_still_lock) ... ok
+test_explicit_empty_key_never_borrows_old_key (__main__.Wifi.test_explicit_empty_key_never_borrows_old_key) ... ok
+test_mixed_and_absent_fail_closed (__main__.Wifi.test_mixed_and_absent_fail_closed) ... ok
+test_open_escaped_name_connects_without_key_or_delete (__main__.Wifi.test_open_escaped_name_connects_without_key_or_delete) ... ok
+test_protected_and_unknown_do_not_connect_open (__main__.Wifi.test_protected_and_unknown_do_not_connect_open) ... ok
+test_renamed_saved_profile_is_preserved (__main__.Wifi.test_renamed_saved_profile_is_preserved) ... ok
+test_service_failure_does_not_connect (__main__.Wifi.test_service_failure_does_not_connect) ... ok
+
+======================================================================
+FAIL: test_a_different_batch_under_an_applied_number_is_refused (__main__.DeviceBatches.test_a_different_batch_under_an_applied_number_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 711, in test_a_different_batch_under_an_applied_number_is_refused
+    self.assertEqual(self.batch(1, 0, 'abx'), (409, 'conflict 1'))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (204, '') != (409, 'conflict 1')
+
+First differing element 0:
+204
+409
+
+- (204, '')
++ (409, 'conflict 1')
+
+======================================================================
+FAIL: test_a_gap_is_refused (__main__.DeviceBatches.test_a_gap_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 716, in test_a_gap_is_refused
+    self.assertEqual(self.batch(3, 0, 'e'), (409, 'gap 1'))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (204, '') != (409, 'gap 1')
+
+First differing element 0:
+204
+409
+
+- (204, '')
++ (409, 'gap 1')
+
+======================================================================
+FAIL: test_a_new_page_refuses_the_old_stream (__main__.DeviceBatches.test_a_new_page_refuses_the_old_stream)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 723, in test_a_new_page_refuses_the_old_stream
+    self.assertEqual(self.device.probe(self.stream)[1], 'moved')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'moved'
+
+======================================================================
+FAIL: test_another_window_refuses_the_batch (__main__.DeviceBatches.test_another_window_refuses_the_batch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 729, in test_another_window_refuses_the_batch
+    self.assertEqual(self.batch(1, 0, 'abc', generation='b' * 32), (409, 'moved 0'))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (409, '') != (409, 'moved 0')
+
+First differing element 1:
+''
+'moved 0'
+
+- (409, '')
++ (409, 'moved 0')
+
+======================================================================
+FAIL: test_bare_text_is_not_typed (__main__.DeviceBatches.test_bare_text_is_not_typed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 735, in test_bare_text_is_not_typed
+    self.assertEqual((status, self.device.field.text), (400, ''))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (204, 'abc') != (400, '')
+
+First differing element 0:
+204
+400
+
+- (204, 'abc')
++ (400, '')
+
+======================================================================
+FAIL: test_resend_is_acknowledged_and_not_typed_again (__main__.DeviceBatches.test_resend_is_acknowledged_and_not_typed_again)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 702, in test_resend_is_acknowledged_and_not_typed_again
+    self.assertEqual(self.batch(1, 0, 'abc'), (200, 'applied 1'))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (204, '') != (200, 'applied 1')
+
+First differing element 0:
+204
+200
+
+- (204, '')
++ (200, 'applied 1')
+
+======================================================================
+FAIL: test_every_page_in_french (__main__.FrenchPages.test_every_page_in_french)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 891, in test_every_page_in_french
+    self.assertEqual((words, sentences), ([], []), '%s page in French keeps English: %r' % (name, visible(french[name])))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['Connected', 'Go', 'You', 'and', 'as', 'b[227 chars]e.']) != ([], [])
+
+First differing element 0:
+['Connected', 'Go', 'You', 'and', 'as', 'b[86 chars]our']
+[]
+
++ ([], [])
+- (['Connected',
+-   'Go',
+-   'You',
+-   'and',
+-   'as',
+-   'back',
+-   'can',
+-   'choose',
+-   'close',
+-   'handheld',
+-   'is',
+-   'set',
+-   'the',
+-   'this',
+-   'to',
+-   'up',
+-   'your'],
+-  ['Connected Connected Dropbox is set up on your handheld as qa .',
+-   'Go back to the handheld and choose CONTINUE You can close this page.']) : done page in French keeps English: 'Connected Connected Dropbox is set up on your handheld as qa . Go back to the handheld and choose CONTINUE You can close this page.'
+
+======================================================================
+FAIL: test_dropped_post (__main__.PhoneDelivery.test_dropped_post)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 640, in test_dropped_post
+    self.assert_holds(out, 'hunter2')
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 628, in assert_holds
+    self.assertEqual((out['box'], out['field']), (expected, expected),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     'the box and the handheld field part: %r' % out)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('hunter2', 'huntr2') != ('hunter2', 'hunter2')
+
+First differing element 1:
+'huntr2'
+'hunter2'
+
+- ('hunter2', 'huntr2')
++ ('hunter2', 'hunter2')
+?                  +
+ : the box and the handheld field part: {'during': '', 'after': '', 'box': 'hunter2', 'field': 'huntr2', 'pressed': [], 'requests': ['probe', 'text', 'text', 'text', 'text', 'text', 'text', 'text', 'probe', 'probe']}
+
+======================================================================
+FAIL: test_dropped_probe (__main__.PhoneDelivery.test_dropped_probe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 632, in test_dropped_probe
+    self.assert_holds(self.drive(self.current, 'dropped-probe'), 'hunter2!')
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 628, in assert_holds
+    self.assertEqual((out['box'], out['field']), (expected, expected),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     'the box and the handheld field part: %r' % out)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('hunter2!', 'hunter2hunter2!') != ('hunter2!', 'hunter2!')
+
+First differing element 1:
+'hunter2hunter2!'
+'hunter2!'
+
+- ('hunter2!', 'hunter2hunter2!')
+?               -------
+
++ ('hunter2!', 'hunter2!') : the box and the handheld field part: {'box': 'hunter2!', 'field': 'hunter2hunter2!', 'pressed': [], 'requests': ['probe', 'text', 'text', 'text', 'text', 'text', 'text', 'text', 'probe', 'probe', 'text', 'text', 'probe']}
+
+======================================================================
+FAIL: test_late_copy_is_applied_once (__main__.PhoneDelivery.test_late_copy_is_applied_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 664, in test_late_copy_is_applied_once
+    self.assert_holds(out, 'hunter2')
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 628, in assert_holds
+    self.assertEqual((out['box'], out['field']), (expected, expected),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     'the box and the handheld field part: %r' % out)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('hunter2', 'huntr2e') != ('hunter2', 'hunter2')
+
+First differing element 1:
+'huntr2e'
+'hunter2'
+
+- ('hunter2', 'huntr2e')
+?                    -
+
++ ('hunter2', 'hunter2')
+?                  +
+ : the box and the handheld field part: {'box': 'hunter2', 'field': 'huntr2e', 'pressed': [], 'requests': ['probe', 'text', 'text', 'text', 'text', 'text', 'text', 'text', 'probe', 'probe']}
+
+======================================================================
+FAIL: test_refused_stream_is_said_and_enter_held (__main__.PhoneDelivery.test_refused_stream_is_said_and_enter_held)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 679, in test_refused_stream_is_said_and_enter_held
+    out = self.drive(self.current, 'refused')
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 618, in drive
+    self.assertEqual(run.returncode, 0, run.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : TypeError: fetch failed
+
+
+======================================================================
+FAIL: test_reload_at_the_same_address (__main__.PhoneDelivery.test_reload_at_the_same_address)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 672, in test_reload_at_the_same_address
+    self.assert_holds(self.drive(self.current, 'reload'), 'abcd')
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 628, in assert_holds
+    self.assertEqual((out['box'], out['field']), (expected, expected),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     'the box and the handheld field part: %r' % out)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('abcd', 'd') != ('abcd', 'abcd')
+
+First differing element 1:
+'d'
+'abcd'
+
+- ('abcd', 'd')
++ ('abcd', 'abcd')
+?           +++
+ : the box and the handheld field part: {'box': 'abcd', 'field': 'd', 'pressed': [], 'requests': ['probe', 'text', 'text', 'text', 'probe', 'text', 'probe']}
+
+======================================================================
+FAIL: test_favicon_and_strays_do_not_lock (__main__.PinGate.test_favicon_and_strays_do_not_lock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 768, in test_favicon_and_strays_do_not_lock
+    self.assertEqual(set(statuses), {404}, statuses)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+200
+403
+Items in the second set but not the first:
+404 : [200, 200, 200, 200, 200, 200, 200, 200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 403]
+
+======================================================================
+FAIL: test_letters_at_the_prompt_are_asked_again_uncounted (__main__.PinGate.test_letters_at_the_prompt_are_asked_again_uncounted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/repos/rocknix.worktrees/m7-pl008-phone-delivery/tools/cloud-input-test", line 776, in test_letters_at_the_prompt_are_asked_again_uncounted
+    self.assertEqual((status, device.holder.pin_attempts), (200, 0))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (200, 1) != (200, 0)
+
+First differing element 1:
+1
+0
+
+- (200, 1)
+?       ^
+
++ (200, 0)
+?       ^
+
+
+----------------------------------------------------------------------
+Ran 45 tests in 23.720s
+
+FAILED (failures=14)
+rc=1

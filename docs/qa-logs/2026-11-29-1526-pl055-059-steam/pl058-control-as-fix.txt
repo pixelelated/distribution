@@ -1,0 +1,34 @@
+control: /workspace/tmp/rocknix-session/mediums-steam/coord/control.sh
+fix:     /workspace/tmp/rocknix-session/mediums-steam/coord/control.sh
+scaled: control FETCH_SECONDS 900->4, TOTAL_SECONDS 1800->6; fix STALL_SECONDS 300->2, STALL_BYTES 1MiB->64KiB, DOWNLOAD_SECONDS 4h->30, EXTRACT_SECONDS 1200->4, PROGRESS_SECONDS 30->1
+1. a slow, steady download (8 s, 2 MiB) longer than the control's one clock, then a 2 s unpacking
+  control                            ok   STOPPED (FEX fetch/extraction reached its time limit.) after 4.0s  [expected STOPPED (FEX fetch/extraction reached its time limit]
+     control stderr: FEX fetch stopped: FEX fetch/extraction reached its time limit.
+  fix                                FAIL STOPPED (FEX fetch/extraction reached its time limit.) after 4.0s  [expected FINISHED]
+  fix: download progress lines       FAIL 0 lines
+  fix: unpacking progress line       FAIL 
+2. a download that stops growing (two chunks, then nothing)
+  control                            ok   STOPPED (FEX fetch/extraction reached its time limit.) after 4.0s  [expected STOPPED (FEX fetch/extraction reached its time limit]
+     control stderr: FEX fetch stopped: FEX fetch/extraction reached its time limit.
+  fix                                FAIL STOPPED (FEX fetch/extraction reached its time limit.) after 4.0s  [expected STOPPED (FEX download or extraction made no progress]
+     fix stderr: FEX fetch stopped: FEX fetch/extraction reached its time limit.
+3. an unpacking that keeps growing past its own bound (fast download, 8 s unpacking)
+  control                            ok   STOPPED (FEX fetch/extraction reached its time limit.) after 4.0s  [expected STOPPED (FEX fetch/extraction reached its time limit]
+     control stderr: FEX fetch stopped: FEX fetch/extraction reached its time limit.
+  fix                                FAIL STOPPED (FEX fetch/extraction reached its time limit.) after 4.0s  [expected STOPPED (FEX extraction reached its time limit]
+     fix stderr: FEX fetch stopped: FEX fetch/extraction reached its time limit.
+4. the download backstop (fix: DOWNLOAD_SECONDS scaled to 3 against the 8 s steady download)
+  fix                                FAIL STOPPED (FEX fetch/extraction reached its time limit.) after 4.0s  [expected STOPPED (FEX download reached its time limit]
+5. the fetcher's hash check writes nothing: a pause longer than the stall bound stops the fetch
+  fix                                FAIL STOPPED (FEX fetch/extraction reached its time limit.) after 4.0s  [expected STOPPED (FEX download or extraction made no progress]
+6. a whole FEX install (real main()) whose steady download outlasts TOTAL_SECONDS (6)
+  control                            ok   rc=1 after 4.1s  [expected rc=1]
+     control stderr: FEX fetch stopped: FEX fetch/extraction reached its time limit. | FEX refresh failed: FEX download or extraction did not finish.
+  fix                                FAIL rc=1 after 4.0s  [expected rc=0]
+     fix stderr: FEX fetch stopped: FEX fetch/extraction reached its time limit. | FEX refresh failed: FEX download or extraction did not finish.
+6b. the same, with the control's fetch clock raised to 30 so only its TOTAL_SECONDS alarm is left
+  control                            ok   rc=1 after 6.0s  [expected rc=1]
+     control stderr: FEX fetch stopped: FEX updater exited; cancelling its fetcher group. | FEX refresh failed: FEX refresh interrupted by signal 14
+  control: stopped by the total alarm ok   
+RESULT: 6 of 14 outcomes as expected -- FAIL
+rc=1

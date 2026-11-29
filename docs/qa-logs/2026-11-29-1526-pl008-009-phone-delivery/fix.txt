@@ -1,0 +1,83 @@
+test_clear_active_keyword_reaches_exact_keyboard (__main__.BrowserKeyboardClear.test_clear_active_keyword_reaches_exact_keyboard) ... ok
+test_clear_caller_revocation_after_open_prevents_key_down (__main__.BrowserKeyboardClear.test_clear_caller_revocation_after_open_prevents_key_down) ... ok
+test_clear_holder_revocation_after_open_prevents_key_down (__main__.BrowserKeyboardClear.test_clear_holder_revocation_after_open_prevents_key_down) ... ok
+test_clear_wrong_generation_never_opens_keyboard (__main__.BrowserKeyboardClear.test_clear_wrong_generation_never_opens_keyboard) ... ok
+test_default_gamepad_call_needs_no_active_argument (__main__.BrowserKeyboardClear.test_default_gamepad_call_needs_no_active_argument) ... ok
+test_a_different_batch_under_an_applied_number_is_refused (__main__.DeviceBatches.test_a_different_batch_under_an_applied_number_is_refused) ... ok
+test_a_gap_is_refused (__main__.DeviceBatches.test_a_gap_is_refused) ... ok
+test_a_new_page_refuses_the_old_stream (__main__.DeviceBatches.test_a_new_page_refuses_the_old_stream) ... ok
+test_another_window_refuses_the_batch (__main__.DeviceBatches.test_another_window_refuses_the_batch) ... ok
+test_bare_text_is_not_typed (__main__.DeviceBatches.test_bare_text_is_not_typed) ... ok
+test_resend_is_acknowledged_and_not_typed_again (__main__.DeviceBatches.test_resend_is_acknowledged_and_not_typed_again) ... ok
+test_base_pages_are_english_in_french (__main__.FrenchPages.test_base_pages_are_english_in_french) ... ok
+test_every_page_in_french (__main__.FrenchPages.test_every_page_in_french) ...   done               fr: Connecté Connecté Dropbox est configuré sur votre console sous le nom qa . Revenez à la console et choisissez 
+  keyboard           fr: Clavier pour Dropbox Clavier pour Dropbox Vérification de la connexion Masquer l’état ⌫ Tab ↵ Voir Vider le ch
+  locked             fr: Connexion au cloud pixelelated Trop de codes PIN erronés Relancez la connexion sur votre console.
+  no-sign-in         fr: Connecter Dropbox Connecter Dropbox Gardez cette page ouverte. Vous y reviendrez. Aucune connexion n’est en co
+  paste              fr: Connecter Dropbox Connecter Dropbox Gardez cette page ouverte. Vous y reviendrez. 1. Connectez-vous et autoris
+  paste-failure-0    fr: Connecter Dropbox Connecter Dropbox Gardez cette page ouverte. Vous y reviendrez. Rien n’a été collé. Ouvrez l
+  paste-failure-1    fr: Connecter Dropbox Connecter Dropbox Gardez cette page ouverte. Vous y reviendrez. Cette adresse avait déjà exp
+  paste-failure-10   fr: Connecter Dropbox Connecter Dropbox Gardez cette page ouverte. Vous y reviendrez. La connexion ne répond plus.
+  paste-failure-11   fr: Connecter Dropbox Connecter Dropbox Gardez cette page ouverte. Vous y reviendrez. La connexion n’a pas pu être
+  paste-failure-12   fr: Connecter Dropbox Connecter Dropbox Gardez cette page ouverte. Vous y reviendrez. La connexion n’a pas pu être
+  paste-failure-13   fr: Connecter Dropbox Connecter Dropbox Gardez cette page ouverte. Vous y reviendrez. La connexion n’a pas pu être
+  paste-failure-2    fr: Connecter Dropbox Connecter Dropbox Gardez cette page ouverte. Vous y reviendrez. Le service n’a pas accepté c
+  paste-failure-3    fr: Connecter Dropbox Connecter Dropbox Gardez cette page ouverte. Vous y reviendrez. Le service n’a pas accepté c
+  paste-failure-4    fr: Connecter Dropbox Connecter Dropbox Gardez cette page ouverte. Vous y reviendrez. Le service n’a pas répondu à
+  paste-failure-5    fr: Connecter Dropbox Connecter Dropbox Gardez cette page ouverte. Vous y reviendrez. La connexion est terminée. R
+  paste-failure-6    fr: Connecter Dropbox Connecter Dropbox Gardez cette page ouverte. Vous y reviendrez. Vous êtes déjà connecté. Lan
+  paste-failure-7    fr: Connecter Dropbox Connecter Dropbox Gardez cette page ouverte. Vous y reviendrez. Une autre connexion a rempla
+  paste-failure-8    fr: Connecter Dropbox Connecter Dropbox Gardez cette page ouverte. Vous y reviendrez. Cette connexion a été fermée
+  paste-failure-9    fr: Connecter Dropbox Connecter Dropbox Gardez cette page ouverte. Vous y reviendrez. Vos paramètres cloud n’ont p
+  pin                fr: Connexion au cloud pixelelated Presque terminé L’adresse affichée sur la console se termine par quatre chiffre
+  pin-mismatch       fr: Connexion au cloud pixelelated Presque terminé Ce code PIN ne correspond pas. L’adresse affichée sur la consol
+ok
+test_delayed_movement_and_click (__main__.Phone.test_delayed_movement_and_click) ... ok
+test_drag_moves_without_click_and_keys_stay_ordered (__main__.Phone.test_drag_moves_without_click_and_keys_stay_ordered) ... ok
+test_original_source_negative_control (__main__.Phone.test_original_source_negative_control) ... ok
+test_replacement_discards_queued_old_input (__main__.Phone.test_replacement_discards_queued_old_input) ... ok
+test_dropped_post (__main__.PhoneDelivery.test_dropped_post) ...   dropped-post  fixed   box='hunter2' field='hunter2' during="What you typed hasn't reached your handheld yet. It goes across once the connection is back." after=''
+ok
+test_dropped_post_base_loses_a_character (__main__.PhoneDelivery.test_dropped_post_base_loses_a_character) ...   dropped-post  base    box='hunter2' field='huntr2' during='' after=''
+ok
+test_dropped_probe (__main__.PhoneDelivery.test_dropped_probe) ...   dropped-probe fixed   box='hunter2!' field='hunter2!'
+ok
+test_dropped_probe_base_doubles_the_box (__main__.PhoneDelivery.test_dropped_probe_base_doubles_the_box) ...   dropped-probe base    box='hunter2!' field='hunter2hunter2!'
+ok
+test_late_copy_base_reorders (__main__.PhoneDelivery.test_late_copy_base_reorders) ...   late-copy     base    box='hunter2' field='huntr2e'
+ok
+test_late_copy_is_applied_once (__main__.PhoneDelivery.test_late_copy_is_applied_once) ...   late-copy     fixed   box='hunter2' field='hunter2'
+ok
+test_lost_reply (__main__.PhoneDelivery.test_lost_reply) ...   lost-reply    fixed   box='hunter2' field='hunter2' during="What you typed hasn't reached your handheld yet. It goes across once the connection is back." after=''
+ok
+test_lost_reply_base (__main__.PhoneDelivery.test_lost_reply_base) ...   lost-reply    base    box='hunter2' field='hunter2' during='' after=''
+ok
+test_refused_stream_is_said_and_enter_held (__main__.PhoneDelivery.test_refused_stream_is_said_and_enter_held) ...   refused       fixed   box='' field='abc' after='Some of what you typed may not have reached your handheld. Check the field there before typing again.'
+ok
+test_reload_at_the_same_address (__main__.PhoneDelivery.test_reload_at_the_same_address) ...   reload        fixed   box='abcd' field='abcd'
+ok
+test_reload_base_loses_the_box (__main__.PhoneDelivery.test_reload_base_loses_the_box) ...   reload        base    box='abcd' field='d'
+ok
+test_closed_browser_can_reopen (__main__.PhoneStatus.test_closed_browser_can_reopen) ... ok
+test_confirmed_success_survives_broker_teardown_without_more_requests (__main__.PhoneStatus.test_confirmed_success_survives_broker_teardown_without_more_requests) ... ok
+test_failure_can_be_retried_in_same_phone_page (__main__.PhoneStatus.test_failure_can_be_retried_in_same_phone_page) ... ok
+test_finalizing_without_completion_does_not_claim_success (__main__.PhoneStatus.test_finalizing_without_completion_does_not_claim_success) ... ok
+test_invalid_success_never_latches (__main__.PhoneStatus.test_invalid_success_never_latches) ... ok
+test_shipped_source_reproduces_success_overwritten_by_disconnect (__main__.PhoneStatus.test_shipped_source_reproduces_success_overwritten_by_disconnect) ... ok
+test_transient_loss_and_recovery (__main__.PhoneStatus.test_transient_loss_and_recovery) ... ok
+test_base_is_locked_by_a_browser_icon (__main__.PinGate.test_base_is_locked_by_a_browser_icon) ... ok
+test_favicon_and_strays_do_not_lock (__main__.PinGate.test_favicon_and_strays_do_not_lock) ... ok
+test_letters_at_the_prompt_are_asked_again_uncounted (__main__.PinGate.test_letters_at_the_prompt_are_asked_again_uncounted) ... ok
+test_ten_wrong_pins_still_lock (__main__.PinGate.test_ten_wrong_pins_still_lock) ... ok
+test_explicit_empty_key_never_borrows_old_key (__main__.Wifi.test_explicit_empty_key_never_borrows_old_key) ... ok
+test_mixed_and_absent_fail_closed (__main__.Wifi.test_mixed_and_absent_fail_closed) ... ok
+test_open_escaped_name_connects_without_key_or_delete (__main__.Wifi.test_open_escaped_name_connects_without_key_or_delete) ... ok
+test_protected_and_unknown_do_not_connect_open (__main__.Wifi.test_protected_and_unknown_do_not_connect_open) ... ok
+test_renamed_saved_profile_is_preserved (__main__.Wifi.test_renamed_saved_profile_is_preserved) ... ok
+test_service_failure_does_not_connect (__main__.Wifi.test_service_failure_does_not_connect) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 23.348s
+
+OK
+rc=0

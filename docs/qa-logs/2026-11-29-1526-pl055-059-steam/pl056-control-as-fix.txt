@@ -1,0 +1,42 @@
+control: /workspace/tmp/rocknix-session/mediums-steam/coord/control.sh
+fix:     /workspace/tmp/rocknix-session/mediums-steam/coord/control.sh
+1. the runtime helper killed at its first journal rename (real main(), SIGKILL in os.replace)
+  control: kill left only state.tmp            ok   rc=-9, left ['state.tmp']
+  control recover                              ok   REFUSED ([Errno 39] Directory not empty: '/workspace/tmp/rocknix-session/mediums-steam/pl056/runs/kill-control/Steam/.steam-runtime-update')  [expected REFUSED]
+  control: runtime, links and player file unchanged ok   
+  control: staging folder kept                 ok   
+  fix: kill left only state.tmp                ok   rc=-9, left ['state.tmp']
+  fix recover                                  FAIL REFUSED ([Errno 39] Directory not empty: '/workspace/tmp/rocknix-session/mediums-steam/pl056/runs/kill-fix/Steam/.steam-runtime-update')  [expected CLEANED]
+  fix: runtime, links and player file unchanged ok   
+  fix: staging folder gone                     FAIL 
+2. the next Install Steam after that kill (real main(); fetch_archive is a stand-in that raises)
+  control main                                 ok   rc=1, download not reached  [expected rc=1, download not reached]
+     control stderr: Steam runtime replacement failed: [Errno 39] Directory not empty: '/workspace/tmp/rocknix-session/mediums-steam/pl056/runs/next-control/Steam/.steam-runtime-update' | Runtime recovery needs attention; previous data is retained at /workspace/tmp/rocknix-session/mediums-steam/pl056/runs/next-control/Steam/.steam-runtime-update: [Errno 39] Directory not empty: '/workspace/tmp/rocknix-session/mediums-steam/pl056/runs/next-control/Steam/.steam-runtime-update'
+  control: runtime, links and player file unchanged ok   
+  control: staging folder kept                 ok   
+  fix main                                     FAIL rc=1, download not reached  [expected rc=1, download reached]
+     fix stderr: Steam runtime replacement failed: [Errno 39] Directory not empty: '/workspace/tmp/rocknix-session/mediums-steam/pl056/runs/next-fix/Steam/.steam-runtime-update' | Runtime recovery needs attention; previous data is retained at /workspace/tmp/rocknix-session/mediums-steam/pl056/runs/next-fix/Steam/.steam-runtime-update: [Errno 39] Directory not empty: '/workspace/tmp/rocknix-session/mediums-steam/pl056/runs/next-fix/Steam/.steam-runtime-update'
+  fix: runtime, links and player file unchanged ok   
+  fix: staging folder gone                     FAIL 
+3. contents the helper cannot prove it wrote are kept by both
+  control: state.tmp and an unknown file       ok   REFUSED ([Errno 39] Directory not empty: '/workspace/tmp/rocknix-session/mediums-steam/pl056/runs/shape-control-state.tmp-and-an-unknown-file/Steam/.steam-runtime-update')  [expected REFUSED]
+  control: state.tmp and an unknown file kept  ok   
+  fix: state.tmp and an unknown file           ok   REFUSED ([Errno 39] Directory not empty: '/workspace/tmp/rocknix-session/mediums-steam/pl056/runs/shape-fix-state.tmp-and-an-unknown-file/Steam/.steam-runtime-update')  [expected REFUSED]
+  fix: state.tmp and an unknown file kept      ok   
+  control: state.tmp as a link                 ok   REFUSED ([Errno 39] Directory not empty: '/workspace/tmp/rocknix-session/mediums-steam/pl056/runs/shape-control-state.tmp-as-a-link/Steam/.steam-runtime-update')  [expected REFUSED]
+  control: state.tmp as a link kept            ok   
+  fix: state.tmp as a link                     ok   REFUSED ([Errno 39] Directory not empty: '/workspace/tmp/rocknix-session/mediums-steam/pl056/runs/shape-fix-state.tmp-as-a-link/Steam/.steam-runtime-update')  [expected REFUSED]
+  fix: state.tmp as a link kept                ok   
+  control: state.tmp as a folder               ok   REFUSED ([Errno 39] Directory not empty: '/workspace/tmp/rocknix-session/mediums-steam/pl056/runs/shape-control-state.tmp-as-a-folder/Steam/.steam-runtime-update')  [expected REFUSED]
+  control: state.tmp as a folder kept          ok   
+  fix: state.tmp as a folder                   ok   REFUSED ([Errno 39] Directory not empty: '/workspace/tmp/rocknix-session/mediums-steam/pl056/runs/shape-fix-state.tmp-as-a-folder/Steam/.steam-runtime-update')  [expected REFUSED]
+  fix: state.tmp as a folder kept              ok   
+  control: an unknown file alone               ok   REFUSED ([Errno 39] Directory not empty: '/workspace/tmp/rocknix-session/mediums-steam/pl056/runs/shape-control-an-unknown-file-alone/Steam/.steam-runtime-update')  [expected REFUSED]
+  control: an unknown file alone kept          ok   
+  fix: an unknown file alone                   ok   REFUSED ([Errno 39] Directory not empty: '/workspace/tmp/rocknix-session/mediums-steam/pl056/runs/shape-fix-an-unknown-file-alone/Steam/.steam-runtime-update')  [expected REFUSED]
+  fix: an unknown file alone kept              ok   
+4. an empty staging folder (mkdir interrupted) is removed by both
+  control recover                              ok   CLEANED  [expected CLEANED]
+  fix recover                                  ok   CLEANED  [expected CLEANED]
+RESULT: 28 of 32 outcomes as expected -- FAIL
+rc=1

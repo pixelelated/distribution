@@ -1,0 +1,14 @@
+PL-029: deadlines and the stall timer across a clock step
+    PASS  cloud_backup: control, no step: an automatic saves run completes (rc 0, 1s)
+    PASS  cloud_restore: control, no step: an automatic saves run completes (rc 0, 0s)
+  1. a forward step of ten hours right after the run starts (NTP at the link's return)
+    PASS  cloud_backup: the automatic run completes and moves the save (rc 0, moved yes, clock stepped yes)
+    PASS  cloud_restore: the automatic run completes and moves the save (rc 0, moved yes, clock stepped yes)
+  2. a deliberate transfer whose clock steps forward while it is quiet between two progress blocks
+    PASS  cloud_backup: the transfer is not ended as a stall (rc 0, clock stepped yes, 4s)
+    PASS  cloud_restore: the transfer is not ended as a stall (rc 0, clock stepped yes, 5s)
+  3. a backward step of ten hours: the automatic ceiling (4 s here) still ends a copy that hangs
+    PASS  cloud_backup: ended at the ceiling (rc 124, 4s, >>> why THE CLOUD TOOK TOO LONG - IT'LL TRY AGAIN NEXT TIME)
+    PASS  cloud_restore: ended at the ceiling (rc 124, 4s, >>> why THE CLOUD TOOK TOO LONG - IT'LL TRY AGAIN NEXT TIME)
+  8 passed, 0 failed (scripts in the worktree)
+rc=0

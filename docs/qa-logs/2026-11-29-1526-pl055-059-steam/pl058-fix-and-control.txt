@@ -1,0 +1,44 @@
+control: /workspace/tmp/rocknix-session/mediums-steam/coord/control.sh
+fix:     /workspace/tmp/rocknix-session/mediums-steam/coord/fix.sh
+scaled: control FETCH_SECONDS 900->4, TOTAL_SECONDS 1800->6; fix STALL_SECONDS 300->2, STALL_BYTES 1MiB->64KiB, DOWNLOAD_SECONDS 4h->30, EXTRACT_SECONDS 1200->4, PROGRESS_SECONDS 30->1
+1. a slow, steady download (8 s, 2 MiB) longer than the control's one clock, then a 2 s unpacking
+  control                            ok   STOPPED (FEX fetch/extraction reached its time limit.) after 4.0s  [expected STOPPED (FEX fetch/extraction reached its time limit]
+     control stderr: FEX fetch stopped: FEX fetch/extraction reached its time limit.
+  fix                                ok   FINISHED after 11.0s  [expected FINISHED]
+     fix stdout: [INFO] Downloading the Steam support environment: 396 KB so far.
+     fix stdout: [INFO] Downloading the Steam support environment: 652 KB so far.
+     fix stdout: [INFO] Downloading the Steam support environment: 908 KB so far.
+     fix stdout: [INFO] Downloading the Steam support environment: 1 MB so far.
+     fix stdout: [INFO] Downloading the Steam support environment: 1 MB so far.
+     fix stdout: [INFO] Downloading the Steam support environment: 1 MB so far.
+     fix stdout: [INFO] Downloading the Steam support environment: 1 MB so far.
+     fix stdout: [INFO] Downloading the Steam support environment: 2 MB so far.
+     fix stdout: [INFO] Unpacking the Steam support environment: 0 KB so far.
+     fix stdout: [INFO] Unpacking the Steam support environment: 1 MB so far.
+  fix: download progress lines       ok   8 lines
+  fix: unpacking progress line       ok   
+2. a download that stops growing (two chunks, then nothing)
+  control                            ok   STOPPED (FEX fetch/extraction reached its time limit.) after 4.0s  [expected STOPPED (FEX fetch/extraction reached its time limit]
+     control stderr: FEX fetch stopped: FEX fetch/extraction reached its time limit.
+  fix                                ok   STOPPED (FEX download or extraction made no progress for 2 seconds.) after 3.0s  [expected STOPPED (FEX download or extraction made no progress]
+     fix stderr: FEX fetch stopped: FEX download or extraction made no progress for 2 seconds.
+3. an unpacking that keeps growing past its own bound (fast download, 8 s unpacking)
+  control                            ok   STOPPED (FEX fetch/extraction reached its time limit.) after 4.0s  [expected STOPPED (FEX fetch/extraction reached its time limit]
+     control stderr: FEX fetch stopped: FEX fetch/extraction reached its time limit.
+  fix                                ok   STOPPED (FEX extraction reached its time limit.) after 5.0s  [expected STOPPED (FEX extraction reached its time limit]
+     fix stderr: FEX fetch stopped: FEX extraction reached its time limit.
+4. the download backstop (fix: DOWNLOAD_SECONDS scaled to 3 against the 8 s steady download)
+  fix                                ok   STOPPED (FEX download reached its time limit.) after 3.0s  [expected STOPPED (FEX download reached its time limit]
+5. the fetcher's hash check writes nothing: a pause longer than the stall bound stops the fetch
+  fix                                ok   STOPPED (FEX download or extraction made no progress for 2 seconds.) after 3.0s  [expected STOPPED (FEX download or extraction made no progress]
+6. a whole FEX install (real main()) whose steady download outlasts TOTAL_SECONDS (6)
+  control                            ok   rc=1 after 4.1s  [expected rc=1]
+     control stderr: FEX fetch stopped: FEX fetch/extraction reached its time limit. | FEX refresh failed: FEX download or extraction did not finish.
+  fix                                ok   rc=0 after 11.1s  [expected rc=0]
+     fix stderr: 
+6b. the same, with the control's fetch clock raised to 30 so only its TOTAL_SECONDS alarm is left
+  control                            ok   rc=1 after 6.0s  [expected rc=1]
+     control stderr: FEX fetch stopped: FEX updater exited; cancelling its fetcher group. | FEX refresh failed: FEX refresh interrupted by signal 14
+  control: stopped by the total alarm ok   
+RESULT: 14 of 14 outcomes as expected
+rc=0

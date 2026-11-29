@@ -1,0 +1,18 @@
+PL-034: a legacy saves root is loaded and kept; only a new choice is held to the new rule
+  the profile store itself
+    PASS  load() seeds the profile from the conf as it is: saves "/" (the scripts' root)
+    PASS  project() rewrites a conf holding the old root with new, valid paths
+    PASS  control: choosing the root as a NEW saves folder is still refused (Invalid: Choose a separate folder for saves or settings backups.)
+    PASS  control: a new saves folder '' is still refused
+    PASS  control: a new saves folder '../escape' is still refused
+    PASS  control: a new saves folder 'a//b' is still refused
+  the device: no folder-profiles.json yet, SAVES_REMOTE="/"
+    PASS  setup-info reads the connection as selected (STATE selected)
+    PASS  the folder page opens on the folders in use: saves "/" (shown as CLOUD ROOT (/)), nothing to review
+    PASS  selecting the connection publishes the store and leaves SAVES_REMOTE="/" as it was -- no silent move
+    PASS  changing only the content folder writes it and keeps the saves root
+    PASS  and transfers still resolve the connection (active: dropbox)
+    PASS  the explicit repair works: USE DEFAULTS writes /pixelelated/Saves
+    PASS  control: and choosing the root again afterwards is refused (Refused: Choose a separate folder for saves or settings backups.)
+  13 passed, 0 failed (/workspace/tmp/rocknix-session/mediums-cloud-saves/pl034-new)
+rc=0

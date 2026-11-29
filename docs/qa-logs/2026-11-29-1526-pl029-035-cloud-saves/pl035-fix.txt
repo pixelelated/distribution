@@ -1,0 +1,15 @@
+PL-035: a remote with a route of its own is tried without a default route
+  1. the NAS on the subnet, no gateway
+    PASS  cloud_backup (deliberate) sends the save to the NAS (rc 0)
+    PASS  the exit sync (--automatic --recent) sends it too (rc 0)
+    PASS  cloud_restore (the startup sync's half) brings the NAS's save (rc 0)
+  2. the NAS on the subnet refusing the sign-in
+    PASS  the failure is the cloud's, not the network's: rc 1, >>> why COULDN'T REACH YOUR CLOUD - CHECK YOUR SIGN-IN
+    PASS  a transfer the NAS stops answering is the cloud stopping, not the network lost: rc 1, >>> why YOUR CLOUD STOPPED ANSWERING
+  3. controls
+    PASS  no subnet, no gateway (Wi-Fi off): 69 at once, no rclone started (0s)
+    PASS  cloud_backup: a provider on the internet with only a LAN route: 69, no rclone started
+    PASS  cloud_restore: a provider on the internet with only a LAN route: 69, no rclone started
+    PASS  with a default route the NAS run is as it was (rc 0)
+  9 passed, 0 failed (scripts in the worktree)
+rc=0

@@ -1,0 +1,15 @@
+PL-035: a remote with a route of its own is tried without a default route
+  1. the NAS on the subnet, no gateway
+    FAIL  cloud_backup: rc 69; Skipped: there's no network connection. Try again when you're online.| -- skipped as no network
+    FAIL  exit sync: rc 69; Skipped: there's no network connection. Try again when you're online.|
+    FAIL  cloud_restore: rc 69; Skipped: there's no network connection. Try again when you're online.|
+  2. the NAS on the subnet refusing the sign-in
+    FAIL  rc 69; why '' -- a LAN-only NAS that answers nothing reads as no network
+    FAIL  rc 69; why ''
+  3. controls
+    PASS  no subnet, no gateway (Wi-Fi off): 69 at once, no rclone started (0s)
+    PASS  cloud_backup: a provider on the internet with only a LAN route: 69, no rclone started
+    PASS  cloud_restore: a provider on the internet with only a LAN route: 69, no rclone started
+    PASS  with a default route the NAS run is as it was (rc 0)
+  4 passed, 5 failed (scripts at 041f0fca2f)
+rc=1

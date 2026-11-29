@@ -1,0 +1,13 @@
+PL-032: the settings upload marker is checked against the cloud
+    PASS  control: the first run sends the archive and writes the marker (rc 0)
+    PASS  the cloud still holds it: the next run sends nothing and says so (rc 0)
+  1. the owner deleted the cloud's copy
+    PASS  the archive is sent again (rc 0)
+  2. the connection relinked to another account under the same name
+    PASS  the new account gets the archive (rc 0)
+  3. a short copy in the cloud under the archive's name
+    PASS  the whole archive replaces it (rc 0)
+  4. the cloud cannot be listed when the marker matches
+    PASS  it is not called unchanged: the archive is sent, and the upload's own checks say what the cloud did (rc 1)
+  6 passed, 0 failed (scripts in the worktree)
+rc=0

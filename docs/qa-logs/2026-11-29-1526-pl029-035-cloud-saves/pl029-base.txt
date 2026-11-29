@@ -1,0 +1,14 @@
+PL-029: deadlines and the stall timer across a clock step
+    PASS  cloud_backup: control, no step: an automatic saves run completes (rc 0, 0s)
+    PASS  cloud_restore: control, no step: an automatic saves run completes (rc 0, 1s)
+  1. a forward step of ten hours right after the run starts (NTP at the link's return)
+    FAIL  cloud_backup: rc 124, moved no, clock stepped yes, why '>>> why THE CLOUD TOOK TOO LONG - IT'LL TRY AGAIN NEXT TIME'; log: 2 call(s) refused as past the ceiling
+    FAIL  cloud_restore: rc 124, moved no, clock stepped yes, why '>>> why THE CLOUD TOOK TOO LONG - IT'LL TRY AGAIN NEXT TIME'; log: 1 call(s) refused as past the ceiling
+  2. a deliberate transfer whose clock steps forward while it is quiet between two progress blocks
+    FAIL  cloud_backup: rc 124, clock stepped yes; log: [WARN] [cloud_backup] rclone copy made no progress for 36s and was ended (it returned 143); reporting 124
+    FAIL  cloud_restore: rc 124, clock stepped yes; log: [WARN] [cloud_restore] rclone copy made no progress for 36s and was ended (it returned 143); reporting 124
+  3. a backward step of ten hours: the automatic ceiling (4 s here) still ends a copy that hangs
+    FAIL  cloud_backup: rc 0 after 21s, why '' -- the step took the ceiling away
+    FAIL  cloud_restore: rc 0 after 21s, why '' -- the step took the ceiling away
+  2 passed, 6 failed (scripts at 041f0fca2f)
+rc=1

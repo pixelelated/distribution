@@ -1,0 +1,15 @@
+PL-034: a legacy saves root is loaded and kept; only a new choice is held to the new rule
+  the profile store itself
+    FAIL  load() on SAVES_REMOTE="/": Invalid: Choose a separate folder for saves or settings backups.
+    FAIL  project() over SAVES_REMOTE="/": Invalid: Choose a separate folder for saves or settings backups.
+    PASS  control: choosing the root as a NEW saves folder is still refused (Invalid: Choose a separate folder for saves or settings backups.)
+    PASS  control: a new saves folder '' is still refused
+    PASS  control: a new saves folder '../escape' is still refused
+    PASS  control: a new saves folder 'a//b' is still refused
+  the device: no folder-profiles.json yet, SAVES_REMOTE="/"
+    FAIL  setup-info STATE unavailable -- the hub cannot tell the device is set up
+    FAIL  folder-context: Refused: Choose a separate folder for saves or settings backups.
+    FAIL  select: Refused: Choose a separate folder for saves or settings backups.; SAVES_REMOTE now ['SAVES_REMOTE="/"']
+    FAIL  the folder page never opened, so neither change nor repair could be tried (Refused: Choose a separate folder for saves or settings backups.)
+  4 passed, 6 failed (/workspace/tmp/rocknix-session/mediums-cloud-saves/pl034-old)
+rc=1

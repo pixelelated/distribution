@@ -1,0 +1,13 @@
+PL-033: the saves scripts read a duplicated key's first assignment, cleanup or not
+    PASS  control: cloud_setup's conf_get names the first, /pixelelated/Saves (D-CLOUD-149)
+  the cleanup is not on the image (it fails)
+    FAIL  cloud_backup: rc 0; the save went to: /Other/Saves -- the run used a folder no other reader names
+    FAIL  cloud_restore: rc 0; restored from: /Other/Saves
+  its safety copy cannot be made whole
+    FAIL  cloud_backup: rc 0; the save went to: /Other/Saves -- the run used a folder no other reader names
+    FAIL  cloud_restore: rc 0; restored from: /Other/Saves
+  the cleanup runs (control)
+    PASS  cloud_backup: the save goes to the first folder, the one the hub names (rc 0)
+    PASS  cloud_restore: the saves come from the first folder (rc 0)
+  3 passed, 4 failed (scripts at 041f0fca2f)
+rc=1
