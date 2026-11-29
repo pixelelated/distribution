@@ -4,6 +4,7 @@
 **Date:** 2026-11-29
 **Subject:** the distribution's upstream-bound diff (`0f4806b59b..ab3dc40407`, 375 files) and the EmulationStation fork's (`1e0e53678..3582ac97ce`, 254 files)
 **Spec:** the rule files and `docs/decision-register.md`; scope D-QA-071 (`01-research-notes.md` § 1.1)
+**Punch-list issue (Phase 6):** #1526
 
 ---
 

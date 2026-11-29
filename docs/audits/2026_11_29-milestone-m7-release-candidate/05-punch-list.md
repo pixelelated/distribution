@@ -2,6 +2,7 @@
 
 **Generated:** 2026-11-29  
 **Source Audit:** `docs/audits/2026_11_29-milestone-m7-release-candidate/04-analysis.md`  
+**Punch-list issue (Phase 6):** #1526  
 **Total Items:** 74 (Critical: 1, High: 18, Medium: 52, Low: 3)
 
 ---
