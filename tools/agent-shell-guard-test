@@ -1,0 +1,113 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-2.0
+# Copyright (C) 2026-present pixelelated
+#
+# agent-shell-guard-test -- prove tools/agent-shell-guard against the slip it
+# exists for (#1528), or say whether it is live in a session.
+#
+#   tools/agent-shell-guard-test                  # the proof: exit 0 only when every check passes
+#   tools/agent-shell-guard-test --session-start  # the SessionStart hook: silent when the guard
+#                                                 # is live, a warning to the session when not
+#
+# The proof runs the slip -- D=$(ls -d nothing-*); cd $D; pwd -- in the
+# shape Claude Code launches a command (bash -c "source ... || true && eval
+# '...'"), first without the guard (the control: it lands in the home folder
+# and carries on, rc 0) and then with it (stopped, rc 97, nothing after the
+# cd). Then: the bash -lc shape, seven ordinary cd forms that must still
+# work, six empty shapes that must stop, the guard not handed down to a
+# script the command starts, and a missing guard file leaving the shell
+# working. Written by the one-on-one steward as a candidate on 2026-11-29
+# (18 of 18 at 20:39 UTC) and adopted here. It writes only under a scratch
+# folder it makes and removes; the control's pwd is the only thing it does
+# in the home folder.
+#
+# The --session-start check runs `bash -c 'type -t cd'` in the environment
+# the hook was given -- the session's, with .claude/settings.json's BASH_ENV
+# -- and answers "function" only when the guard was read. A missing or moved
+# guard file leaves every shell working and unguarded, which no command
+# would notice; the hook says so where the agent reads it. It never fails
+# the session start (exit 0 either way).
+HERE=$(cd -- "$(dirname -- "$0")" && pwd) || exit 2
+G="${AGENT_SHELL_GUARD:-${HERE}/agent-shell-guard}"
+
+if [ "${1:-}" = "--session-start" ]; then
+  # The session's guard file: BASH_ENV when it reached this script intact,
+  # else the name the guard left when a shell before this one read it
+  # (AGENT_SHELL_GUARD_READ). Live means that file defines the guard.
+  path="${BASH_ENV:-${AGENT_SHELL_GUARD_READ:-}}"
+  live=""
+  [ -n "${path}" ] && [ -r "${path}" ] && live=$(BASH_ENV="${path}" bash -c 'type -t cd' 2>/dev/null)
+  if [ "${live}" = function ]; then
+    exit 0
+  fi
+  why="the session names ${path:-no guard file}"
+  [ -n "${path}" ] && [ ! -r "${path}" ] && why="${why}, which cannot be read"
+  [ -n "${path}" ] && [ -r "${path}" ] && why="${why}, which does not define the guard"
+  msg="The agent shell guard is NOT live in this session (${why}): an empty cd would land in the home folder and the next steps run there (#1528). Check .claude/settings.json's env BASH_ENV and tools/agent-shell-guard, then restart the session; meanwhile gate every computed cd as [ -n \"\$D\" ] && cd -- \"\$D\" || exit 1."
+  python3 -c 'import json,sys; m=sys.argv[1]; print(json.dumps({"systemMessage": m, "hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": m}}))' "${msg}" 2>/dev/null \
+    || printf '{"systemMessage": "agent shell guard NOT live in this session (#1528)"}\n'
+  exit 0
+fi
+
+[ "$#" -eq 0 ] || { echo "usage: agent-shell-guard-test [--session-start]" >&2; exit 2; }
+[ -r "${G}" ] || { echo "agent-shell-guard-test: cannot read the guard ${G}" >&2; exit 2; }
+S=$(mktemp -d "${TMPDIR:-/tmp}/agent-shell-guard-test.XXXXXX") || exit 2
+trap 'rm -rf -- "${S}"' EXIT
+mkdir -p "$S/real dir/sub" || exit 2
+pass=0; fail=0
+ok()  { pass=$((pass+1)); echo "PASS  $1"; }
+bad() { fail=$((fail+1)); echo "FAIL  $1"; }
+
+# The slip, in the harness's own launch shape.
+slip='D=$(ls -d nothing-here-* 2>/dev/null); cd $D; pwd > "$S/where-$TAG.txt"; echo after-the-cd'
+run() { # tag, extra bash flags, with-guard (yes/no)
+  local tag=$1 flags=$2 guard=$3
+  if [ "$guard" = yes ]; then
+    ( builtin cd "$S" && TAG=$tag S=$S BASH_ENV=$G /bin/bash $flags -c "source /dev/null 2>/dev/null || true && eval '$slip'" >"$S/out-$tag.txt" 2>"$S/err-$tag.txt" ); echo $? >"$S/rc-$tag.txt"
+  else
+    ( builtin cd "$S" && TAG=$tag S=$S env -u BASH_ENV /bin/bash $flags -c "source /dev/null 2>/dev/null || true && eval '$slip'" >"$S/out-$tag.txt" 2>"$S/err-$tag.txt" ); echo $? >"$S/rc-$tag.txt"
+  fi
+}
+
+run control "" no
+if [ "$(cat "$S/where-control.txt" 2>/dev/null)" = "$HOME" ] && grep -q after-the-cd "$S/out-control.txt" && [ "$(cat "$S/rc-control.txt")" = 0 ]; then
+  ok "control (no guard): the slip lands in the home folder, rc 0, and carries on"
+else bad "control did not reproduce the slip (where=$(cat "$S/where-control.txt" 2>/dev/null) rc=$(cat "$S/rc-control.txt"))"; fi
+
+run guarded "" yes
+if [ ! -e "$S/where-guarded.txt" ] && ! grep -q after-the-cd "$S/out-guarded.txt" && [ "$(cat "$S/rc-guarded.txt")" = 97 ] && grep -q 'no folder name' "$S/err-guarded.txt"; then
+  ok "guard, bash -c (Claude Code's launch shape): stopped with rc 97, nothing ran after the cd"
+else bad "guard, bash -c: rc=$(cat "$S/rc-guarded.txt") where=$(cat "$S/where-guarded.txt" 2>/dev/null) out=$(cat "$S/out-guarded.txt")"; fi
+
+run login "-l" yes
+if [ ! -e "$S/where-login.txt" ] && [ "$(cat "$S/rc-login.txt")" = 97 ]; then
+  ok "guard, bash -lc (login shape): stopped with rc 97"
+else echo "NOTE  guard, bash -lc: NOT stopped (rc=$(cat "$S/rc-login.txt"), where=$(cat "$S/where-login.txt" 2>/dev/null)) -- a login shell did not read BASH_ENV here"; fi
+
+t() { # label, command, expected stdout
+  local got; got=$( builtin cd "$S" && S=$S BASH_ENV=$G /bin/bash -c "source /dev/null || true && eval '$2'" 2>&1 ); local rc=$?
+  if [ "$got" = "$3" ] && [ $rc = 0 ]; then ok "$1"; else bad "$1 (rc=$rc got=[$got] want=[$3])"; fi
+}
+t 'cd "$dir" with a space in the name' 'cd "$S/real dir"; pwd' "$S/real dir"
+t 'cd -- "$dir"'                       'cd -- "$S/real dir/sub"; pwd' "$S/real dir/sub"
+t 'cd -P dir'                          'cd -P "$S/real dir"; pwd' "$S/real dir"
+t 'cd .. and cd -'                     'cd "$S/real dir/sub"; cd ..; cd - >/dev/null; pwd' "$S/real dir/sub"
+t 'explicit home is allowed (cd ~)'    'cd ~; pwd' "$HOME"
+t 'a failing cd still returns its error to ||'  'cd "$S/not-there" 2>/dev/null || echo handled' "handled"
+t 'guarded form passes when set'       'D="$S/real dir"; [ -n "$D" ] && cd -- "$D" || exit 1; pwd' "$S/real dir"
+
+for shape in 'cd' 'cd ""' 'cd --' 'cd -P' 'cd -- ""' 'cd "$UNSET_VAR"'; do
+  ( builtin cd "$S" && S=$S BASH_ENV=$G /bin/bash -c "source /dev/null || true && eval '$shape; echo carried-on'" >"$S/out-shape.txt" 2>/dev/null ); rc=$?
+  if [ $rc = 97 ] && ! grep -q carried-on "$S/out-shape.txt"; then ok "stopped: $shape"; else bad "not stopped: $shape (rc=$rc)"; fi
+done
+
+got=$( S=$S BASH_ENV=$G /bin/bash -c 'echo "top=$(type -t cd) child=$(bash -c "type -t cd") env=${BASH_ENV-unset}"' )
+[ "$got" = "top=function child=builtin env=unset" ] && ok "top shell has the guard; a child script does not; BASH_ENV is not inherited" || bad "inheritance: $got"
+
+got=$( BASH_ENV=/nonexistent/guard /bin/bash -c 'echo still-runs' 2>&1 ); [ "$got" = "still-runs" ] && ok "a missing guard file leaves the shell working (unguarded: the --session-start check says so)" || bad "missing file: [$got]"
+
+got=$( BASH_ENV=/nonexistent/guard "$0" --session-start 2>&1 ); case $got in *'NOT live'*) ok "--session-start warns when the guard file is missing" ;; *) bad "--session-start with no guard said: [$got]" ;; esac
+got=$( BASH_ENV=$G "$0" --session-start 2>&1 ); [ -z "$got" ] && ok "--session-start is silent when the guard is live" || bad "--session-start with the guard said: [$got]"
+
+echo "---"; echo "passed $pass, failed $fail"
+[ "$fail" = 0 ]

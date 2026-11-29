@@ -176,6 +176,7 @@ both lists and to this table, or it is invisible.**
 | `watch-job` | is a long job still alive, stalled, finished, or killed — and is the watcher itself alive | `engineering-practices.md` |
 | `watch-build` | automatically arm the shared watcher for native/Docker builds and retain each run's logs, PID and result | `device-builds.md` |
 | `watch-build-submit` | submit the standard runner independently of its shell; distinguish launch from eventual completion | `engineering-practices.md` |
+| `agent-shell-guard`, `agent-shell-guard-test` | stop an agent command whose `cd` names no folder before its next step runs in the home folder (switched on by `.claude/settings.json`); the proof, and the SessionStart check that it is live | `engineering-practices.md` |
 | `fork-worktree` | worktree list / remove / repair / sync, refusing to destroy build output | `worktrees.md` |
 | `fork-package-freshness` | are the packages the fork introduces at their latest upstream release, or pinned with a stated reason | `fork-workflow.md` |
 | `vm-upgrade-rehearsal`, `vm-upgrade-readiness-test` | boot the previous image in a guest, seed a player's state, update in place, check every piece survived | `upgrade-and-install.md` |

@@ -657,6 +657,15 @@ So:
   of its files there (#1528). A merge, a pipe, a commit and two self-matching
   `pgrep`s had gone through the same gap since 2026-09-17, and it was
   recorded only in one session's private memory.
+  Why `set -e` is ignored: the harness runs each command as the tail of a
+  list ending `|| true && eval '...'`, and bash does not apply errexit
+  inside such a list. And a bare `cd` succeeds, so no gate catches the
+  empty one. The check at the tool boundary is `tools/agent-shell-guard`,
+  which `.claude/settings.json` switches on for every Claude Code lane
+  here (env `BASH_ENV`). In the agent's shell, a `cd` with no folder ends
+  the command with rc 97 before its next step. `tools/agent-shell-guard-test`
+  is the proof, and as the SessionStart hook it tells a session when the
+  guard is not live. A lane started elsewhere (Codex) is not covered yet.
 - **Quote every expansion** that becomes another command's arguments, or pass
   the list some other way.
 - **`ssh -n` inside a `while read` loop** (or redirect `< /dev/null`). ssh

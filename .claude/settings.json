@@ -1,0 +1,18 @@
+{
+  "env": {
+    "BASH_ENV": "/workspace/repos/rocknix/tools/agent-shell-guard"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/workspace/repos/rocknix/tools/agent-shell-guard-test --session-start",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

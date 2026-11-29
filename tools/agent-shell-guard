@@ -1,0 +1,60 @@
+# agent-shell-guard -- sourced, never run: a `cd` that names no folder ends the
+# whole command instead of landing in the home folder (#1528).
+#
+# Switched on for every Claude Code lane in this repository by
+# .claude/settings.json (env BASH_ENV), so the agent's Bash tool shell -- a
+# non-interactive `bash -c` -- reads it before the command runs.
+# tools/agent-shell-guard-test proves it against the slip below, and its
+# --session-start mode is the SessionStart hook that says when it is not live.
+#
+# The slip it exists for (2026-11-29 13:29 UTC, OS coordination): an archive
+# unpacked under another name, so D=$(ls -d name-*) matched nothing, `cd $D`
+# became a bare `cd`, and `git init; git add -A` ran in the home folder:
+# 4.0 GB of copies of the owner's files in /home/max/.git. A bare `cd`
+# SUCCEEDS, so neither `set -e` nor `|| exit 1` catches it -- and in this
+# harness `set -e` stops nothing anyway: the command runs as the tail of a
+# list ending `|| true && eval '...'`, where bash ignores errexit. A rule
+# saying so existed and was bypassed under load; this is the check at the
+# tool boundary that does not depend on remembering it
+# (learning-capture.md § Close the learning loop).
+#
+# Deliberately narrow (the one-on-one steward's candidate, adopted whole):
+#  - never active in a person's interactive shell;
+#  - not handed down: BASH_ENV is unset here and the function is not
+#    exported, so a script or build the command starts keeps the builtin;
+#  - an explicit home (`cd ~`, `cd "$HOME"`) is a stated destination and
+#    allowed;
+#  - a cd that FAILS still returns its error as usual: gate it with
+#    `|| exit 1`, as engineering-practices.md § Guards must fail closed says.
+# Anything Claude Code itself starts through bash -- a hook, a status line --
+# reads it too, and is held to the same rule there.
+
+case $- in
+  *i*) return 0 2>/dev/null || true ;;
+esac
+
+# What a child can see of it: which file was read (the SessionStart check
+# reads this, since every bash between the session and the check consumes
+# BASH_ENV). A name, never the function: children keep the builtin.
+[ -n "${BASH_ENV:-}" ] && export AGENT_SHELL_GUARD_READ="${BASH_ENV}"
+unset BASH_ENV
+
+cd() {
+  local arg operand="" have=0 opts_done=0
+  for arg in "$@"; do
+    if [ "$opts_done" = 0 ]; then
+      case $arg in
+        --) opts_done=1; continue ;;
+        -[LPe@]*) continue ;;
+      esac
+    fi
+    operand=$arg
+    have=1
+    break
+  done
+  if [ "$have" = 0 ] || [ -z "$operand" ]; then
+    printf '%s\n' "cd: no folder name was given (an empty variable?). The command was stopped here so its next steps cannot run in the home folder. Check the variable, then write: [ -n \"\$D\" ] && cd -- \"\$D\" || exit 1" >&2
+    exit 97
+  fi
+  builtin cd "$@"
+}
