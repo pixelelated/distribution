@@ -1,0 +1,29 @@
+[doctest] doctest version is "2.4.12"
+[doctest] run with "--help" for options
+===============================================================================
+/home/max/Development/emulationstation-next.worktrees/m7-es-mediums-20261129/tests/app-unit/JobsTests.cpp:247:
+TEST CASE:  transfer job: a why before a part's first unit is that part's, not the last part's unit
+
+/home/max/Development/emulationstation-next.worktrees/m7-es-mediums-20261129/tests/app-unit/JobsTests.cpp:255: ERROR: CHECK( failed[0].label == "ROMS AND BIOS" ) is NOT correct!
+  values: CHECK( SAVES == ROMS AND BIOS )
+
+/home/max/Development/emulationstation-next.worktrees/m7-es-mediums-20261129/tests/app-unit/JobsTests.cpp:259: ERROR: CHECK( tiers[1].tierLevelFail ) is NOT correct!
+  values: CHECK( false )
+
+/home/max/Development/emulationstation-next.worktrees/m7-es-mediums-20261129/tests/app-unit/JobsTests.cpp:260: ERROR: CHECK( tiers[1].unitsFailed == 0 ) is NOT correct!
+  values: CHECK( 1 == 0 )
+
+===============================================================================
+/home/max/Development/emulationstation-next.worktrees/m7-es-mediums-20261129/tests/app-unit/JobsTests.cpp:266:
+TEST CASE:  transfer job: a part's first unit is an item even when the last part ended on the same label
+
+/home/max/Development/emulationstation-next.worktrees/m7-es-mediums-20261129/tests/app-unit/JobsTests.cpp:273: ERROR: CHECK( items == 2 ) is NOT correct!
+  values: CHECK( 1 == 2 )
+
+/home/max/Development/emulationstation-next.worktrees/m7-es-mediums-20261129/tests/app-unit/JobsTests.cpp:275: ERROR: CHECK( tiers[1].unitsAnnounced == 1 ) is NOT correct!
+  values: CHECK( 0 == 1 )
+
+===============================================================================
+[doctest] test cases:  9 |  7 passed | 2 failed | 0 skipped
+[doctest] assertions: 51 | 46 passed | 5 failed |
+[doctest] Status: FAILURE!

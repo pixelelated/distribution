@@ -1,0 +1,10 @@
+ok   the fail sentence that carries the why, recovery and all
+ok   the why over a stray tool line printed after it
+ok   the why alone
+FAIL a tool's last line, no why: the row's sentence, not the line -- got "rm: can't remove '/storage/.config/retroarch'"
+FAIL a script that printed no why: the row's sentence -- got "Resetting RetroArch failed"
+FAIL a why this build does not know: the row's sentence -- got "A SENTENCE FROM A NEWER SCRIPT"
+FAIL in French, the why in French, not the English sentence -- got "THERE'S NO SETTINGS BACKUP ON THIS DEVICE YET. NOTHING WAS CHANGED. BACK UP SETTINGS FIRST, OR RESTORE THEM FROM THE CLOUD."
+FAIL in French, the why in French over a tool line -- got "THERE'S NO SETTINGS BACKUP ON THIS DEVICE YET"
+FAIL in French, a why printed with its full stop -- got "THERE'S NO SETTINGS BACKUP ON THIS DEVICE YET."
+maintenance-why: FAIL

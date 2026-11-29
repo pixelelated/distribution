@@ -1,0 +1,7 @@
+ok   building the page reads nothing on the interface thread (0 reads there)
+ok   a return with none of its files changed reads nothing (0 reads)
+ok   a return after a change reads once
+ok   the same output rebuilds nothing
+ok   a new output rebuilds the page once (1 rebuilds)
+ok   no read ran on the interface thread (0 did)
+cloud-connections-refresh: PASS

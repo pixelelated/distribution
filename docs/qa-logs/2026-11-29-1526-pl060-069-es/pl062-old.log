@@ -1,0 +1,41 @@
+[doctest] doctest version is "2.4.12"
+[doctest] run with "--help" for options
+===============================================================================
+/home/max/Development/emulationstation-next.worktrees/m7-es-mediums-20261129/tests/app-unit/FolderStampsTests.cpp:33:
+TEST CASE:  folder stamps: a file added in an existing subfolder is a change
+
+/home/max/Development/emulationstation-next.worktrees/m7-es-mediums-20261129/tests/app-unit/FolderStampsTests.cpp:41: ERROR: CHECK( FolderStamps::changed(stamps, taken, now) ) is NOT correct!
+  values: CHECK( false )
+
+===============================================================================
+/home/max/Development/emulationstation-next.worktrees/m7-es-mediums-20261129/tests/app-unit/FolderStampsTests.cpp:52:
+TEST CASE:  folder stamps: a change inside the second the folder was read is a change
+
+/home/max/Development/emulationstation-next.worktrees/m7-es-mediums-20261129/tests/app-unit/FolderStampsTests.cpp:59: ERROR: CHECK( FolderStamps::changed(stamps, 4600 * S, now) ) is NOT correct!
+  values: CHECK( false )
+
+===============================================================================
+/home/max/Development/emulationstation-next.worktrees/m7-es-mediums-20261129/tests/app-unit/FolderStampsTests.cpp:62:
+TEST CASE:  folder stamps: a folder that went, or one missing that came, is a change
+
+/home/max/Development/emulationstation-next.worktrees/m7-es-mediums-20261129/tests/app-unit/FolderStampsTests.cpp:67: ERROR: CHECK( FolderStamps::changed(stamps, 4600 * S, gone) ) is NOT correct!
+  values: CHECK( false )
+
+===============================================================================
+/home/max/Development/emulationstation-next.worktrees/m7-es-mediums-20261129/tests/app-unit/FolderStampsTests.cpp:76:
+TEST CASE:  folder stamps: a stamp within a FAT tick of its read is racy, and one far ahead is a clock
+
+/home/max/Development/emulationstation-next.worktrees/m7-es-mediums-20261129/tests/app-unit/FolderStampsTests.cpp:82: ERROR: CHECK( FolderStamps::changed({ { "/roms/gba", 4599 * S } }, 4600 * S, same) ) is NOT correct!
+  values: CHECK( false )
+
+===============================================================================
+/home/max/Development/emulationstation-next.worktrees/m7-es-mediums-20261129/tests/app-unit/FolderStampsTests.cpp:94:
+TEST CASE:  folder stamps: on a real folder, a file added to a subfolder leaves the start folder's time alone
+
+/home/max/Development/emulationstation-next.worktrees/m7-es-mediums-20261129/tests/app-unit/FolderStampsTests.cpp:121: ERROR: CHECK( FolderStamps::changed(stamps, taken, FolderStamps::mtimeNs) ) is NOT correct!
+  values: CHECK( false )
+
+===============================================================================
+[doctest] test cases:  7 |  2 passed | 5 failed | 0 skipped
+[doctest] assertions: 20 | 15 passed | 5 failed |
+[doctest] Status: FAILURE!

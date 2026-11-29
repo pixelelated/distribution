@@ -1,0 +1,9 @@
+reading /workspace/repos/rocknix.worktrees/m7-audit-fixes-20261129/projects/ROCKNIX/packages (ES_DISTRIBUTION_PACKAGES, 9a05aa9888)
+228 shapes, 43 distinct whys, from 9 files; seed-refusal tokens the page reads: FOLDER_SEED_REFUSAL_V1=REVIEW-SETTINGS, FOLDER_SEED_REFUSAL_V1=STALE-CONTEXT
+FAIL cloud_backup:718: >>> why  -- a why CloudText::whySentences does not list, so it reaches the card in English
+FAIL cloud_backup:735: >>> why  gaps YOU WENT OFFLINE PART-WAY THROUGH -- a why CloudText::whySentences does not list, so it reaches the card in English
+FAIL cloud_restore:724: >>> why  -- a why CloudText::whySentences does not list, so it reaches the card in English
+FAIL cloud_restore:736: >>> why  gaps YOU WENT OFFLINE PART-WAY THROUGH -- a why CloudText::whySentences does not list, so it reaches the card in English
+FAIL cloud_setup:838: >>> why ANOTHER CLOUD SYNC IS RUNNING -- a why CloudText::whySentences does not list, so it reaches the card in English
+228 shapes checked, 5 failing
+cloud-protocol-emitters: FAIL

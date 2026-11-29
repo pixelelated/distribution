@@ -1,0 +1,10 @@
+FAIL start() returns before the library has come (took 1501 ms; the fetch takes 1500)
+FAIL the library is not fetched on the calling thread
+ok   a fetch in flight counts as running
+FAIL the fetch's result is posted to the calling thread
+ok   a start during the fetch does not fetch again (1 fetches)
+ok   the run is made from the posted result, with the library the worker fetched
+FAIL nothing fetched on the calling thread when the run was made
+FAIL stop() during the fetch: nothing is running
+FAIL the library that came after the stop makes no run
+hasher-library-worker: FAIL

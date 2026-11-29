@@ -1,0 +1,7 @@
+FAIL building the page reads nothing on the interface thread (1 reads there)
+FAIL a return with none of its files changed reads nothing (1 reads)
+ok   a return after a change reads once
+ok   the same output rebuilds nothing
+ok   a new output rebuilds the page once (1 rebuilds)
+FAIL no read ran on the interface thread (5 did)
+cloud-connections-refresh: FAIL
