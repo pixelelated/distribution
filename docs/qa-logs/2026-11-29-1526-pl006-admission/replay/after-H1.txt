@@ -1,0 +1,9 @@
+--- state after H1
+HARDCORE=1 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=b9108f05ef9cba432e20dcd4338d893e OWNER_PHASE=BROWSER_DONE OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"0","was":"-"}
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"01251b1af8daf24791e2ae350f82f0db5a60a2b67de6f0ec805d558cf8b5f1cf","state":"known","values":{"enabled":null,"hardcore":"1","was":null}},"id":"b9108f05ef9cba432e20dcd4338d893e","outcome":"pending","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":false}
+OWNERS=5def33c5d973790f5896123a3150f18e b9108f05ef9cba432e20dcd4338d893e 
+TRANSITION=absent
+BROWSER_PERMIT=revoked LINK_ID=b9108f05ef9cba432e20dcd4338d893e LINK_CANCELLED=true
+RECOVERY={"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","generation":null,"id":null,"recovery_remaining_seconds":0,"schema":1,"state":"unknown"}

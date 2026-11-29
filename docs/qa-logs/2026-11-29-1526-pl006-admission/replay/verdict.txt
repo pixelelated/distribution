@@ -1,0 +1,12 @@
+PL-006 on ab3dc40407 build 29 (BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983), edited lifecycle_observe and lifecycle_owner mounted; HARDCORE MODE writer: set_setting
+  S1: admitted
+  S2: admitted
+  S3: admitted
+  S4: admitted
+  S5: admitted
+  S6: admitted
+  S8: admitted
+  S7: admitted
+  toggle on after a sign-in and a change (H6): enabled; off: busy
+launches (runemu.sh admission): L1 admitted, L2 admitted, L3 admitted, L4 admitted
+VERDICT: PASS -- every sign-in after a HARDCORE MODE change was admitted (S3, S5 before the reboot; S8 after it), and the toggle after a sign-in and a change.

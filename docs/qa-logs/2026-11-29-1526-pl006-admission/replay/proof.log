@@ -1,0 +1,874 @@
+=== 13:38:31 boot guest a (vm-pair reimage a: one guest from the image)
+up: a (pid 3365954, ssh :10022, serial /tmp/rocknix-qemu-serial.sock, mac 52:54:00:52:4E:58)
+ready: a on ab3dc40407 over ssh :10022 (answered after 0s)
+=== 13:39:15 BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983
+IDLE_AFTER=1s
+BOOT=2675ca18-a0b6-433e-8840-7f511ea5adaa UPTIME=18.67
+HARDCORE=0 OFFLINEPROXY= HARDCORE_WAS=
+PROXY_ACTIVE=inactive PROXY_MARKER=absent
+RA_ENABLED=0 RA_USER_SET=***
+SYNC_STARTUP= SYNC_GAMEEXIT=
+SIGNIN_TEMPLATE_SHA256=ac7699c24b875b7d8cb65968093aca7f2bc0b503610a5392a70f826104b15fd7
+NSSWITCH_HOSTS=hosts:		files mdns_minimal [NOTFOUND=return] dns
+--- ip route
+default via 10.0.2.2 dev eth0  src 10.0.2.15  metric 100 
+10.0.2.0/24 dev eth0 scope link  src 10.0.2.15  metric 100 
+--- recovery-status
+{"boot":"2675ca18-a0b6-433e-8840-7f511ea5adaa","generation":null,"id":null,"recovery_remaining_seconds":0,"schema":1,"state":"none"}
+=== 13:39:16 setup: #1518's dummy NES ROM and ES Debug logging (essway stopped), then a reboot so ES lists the ROM
+ROM_BYTES=40976 DEBUG_LINE=1
+IDLE_AFTER=1s
+=== 13:39:37 rebooted: boot 2675ca18-a0b6-433e-8840-7f511ea5adaa -> cfd847dc-cc48-4bbb-8672-6282f32c413d, uptime 9s
+1 press(es) moved the screen, back on the carousel
+=== 13:39:57 the edited lifecycle modules over the image's
+PL006_IMAGE_lifecycle_observe=/usr/lib/python3.14/site-packages/raofflineproxy/lifecycle_observe.pyc b22c4358421635a9
+PL006_MOUNTED_lifecycle_observe=cb874bb2da62ff6c
+PL006_IMAGE_lifecycle_owner=/usr/lib/python3.14/site-packages/raofflineproxy/lifecycle_owner.pyc 7e1861537341432e
+PL006_MOUNTED_lifecycle_owner=8b93edfcf92c89c4
+PL006_OBSERVE_ADMISSION=yes
+PL006_SUBMIT_ADMISSION=yes
+PL006_PROXY_PROCS=0
+BOOT=cfd847dc-cc48-4bbb-8672-6282f32c413d UPTIME=30.63
+HARDCORE=0 OFFLINEPROXY= HARDCORE_WAS=
+PROXY_ACTIVE=inactive PROXY_MARKER=absent
+RA_ENABLED=0 RA_USER_SET=***
+SYNC_STARTUP= SYNC_GAMEEXIT=
+SIGNIN_TEMPLATE_SHA256=ac7699c24b875b7d8cb65968093aca7f2bc0b503610a5392a70f826104b15fd7
+NSSWITCH_HOSTS=hosts:		files mdns_minimal [NOTFOUND=return] dns
+--- ip route
+default via 10.0.2.2 dev eth0  src 10.0.2.15  metric 100 
+10.0.2.0/24 dev eth0 scope link  src 10.0.2.15  metric 100 
+--- recovery-status
+{"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","generation":null,"id":null,"recovery_remaining_seconds":0,"schema":1,"state":"none"}
+=== 13:39:58 RETROACHIEVEMENTS SETTINGS: WEB API KEY row compiled in: 3 -> HARDCORE MODE is 4 rows below the first
+DEFAULT_ROUTES=0 LAN_ADDRESS=10.0.2.15
+RESOLVER=nameserver 127.0.0.1
+--- ip route
+10.0.2.0/24 dev eth0 scope link  src 10.0.2.15  metric 100 
+192.0.2.0/24 via 10.0.2.2 dev eth0 
+=== 13:39:59 offline: default route removed, LAN address 10.0.2.15, resolver 127.0.0.1
+=== 13:39:59 S1: first sign-in of the boot (hardcore 0)
+DEFAULT_ROUTES=0 LAN_ADDRESS=10.0.2.15
+RESOLVER=nameserver 127.0.0.1
+--- ip route
+10.0.2.0/24 dev eth0 scope link  src 10.0.2.15  metric 100 
+192.0.2.0/24 via 10.0.2.2 dev eth0 
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/signin-S1-open.png
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/signin-S1-closed.png
+SERVE_STATUS=waiting
+ADDRESS=http://10.0.2.15:8080
+STATUS=waiting
+ON_DEVICE=yes
+EXIT_HINT=SELECT + START
+BROWSER=closed
+OPEN_RC=0 OPEN_SECONDS=0.7
+TICKET_ID=5def33c5d973790f5896123a3150f18e TICKET_CANCELLED=false
+OWNER_DIR=yes
+WINDOW_PROCS=1 BROWSER=running STATUS=waiting
+UNITS=cloud-signin-window@5def33c5d973790f5896123a3150f18e.service:active:running raofflineproxy-browser-owner@5def33c5d973790f5896123a3150f18e.service:active:running 
+--- cloud_sync.log, cloud_oauth's last lines
+[2026-11-29 08:40:02] [INFO] [cloud_oauth] virtual keyboard ready
+[2026-11-29 08:40:03] [INFO] [cloud_oauth] virtual pointer ready
+[2026-11-29 08:40:03] [INFO] [cloud_oauth] no gamepad found; the sign-in page can only be driven from a phone
+[2026-11-29 08:40:03] [INFO] [cloud_oauth] sign-in window opened for dropbox
+--- state with the window admitted
+HARDCORE=0 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=5def33c5d973790f5896123a3150f18e OWNER_PHASE=BROWSER_SKIP OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"0","was":"-"}
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"016c1a9b13824f886afa24b131f7dee596628562fc086c05971ba253e394eb61","state":"known","values":{"enabled":null,"hardcore":"0","was":null}},"id":"5def33c5d973790f5896123a3150f18e","outcome":"pending","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_SKIP","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":false}
+OWNERS=5def33c5d973790f5896123a3150f18e 
+TRANSITION=absent
+BROWSER_PERMIT=attached LINK_ID=5def33c5d973790f5896123a3150f18e LINK_CANCELLED=false
+RECOVERY={"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","generation":"d0ba2f3c5d33c071549df522cec8050d","id":"5def33c5d973790f5896123a3150f18e","recovery_remaining_seconds":1371,"schema":1,"state":"pending"}
+--- close (ES's) and cancel
+CLOSE_RC=0
+OP_TERMINAL_AFTER_CLOSE=true
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"016c1a9b13824f886afa24b131f7dee596628562fc086c05971ba253e394eb61","state":"known","values":{"enabled":null,"hardcore":"0","was":null}},"id":"5def33c5d973790f5896123a3150f18e","outcome":"browser-closed","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":true}
+CANCEL_RC=0
+WINDOW_PROCS=0 LEFT_AUTHORIZE=0 LEFT_SERVE=0
+--- state after
+HARDCORE=0 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=5def33c5d973790f5896123a3150f18e OWNER_PHASE=BROWSER_DONE OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"0","was":"-"}
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"016c1a9b13824f886afa24b131f7dee596628562fc086c05971ba253e394eb61","state":"known","values":{"enabled":null,"hardcore":"0","was":null}},"id":"5def33c5d973790f5896123a3150f18e","outcome":"browser-closed","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":true}
+OWNERS=5def33c5d973790f5896123a3150f18e 
+TRANSITION=absent
+BROWSER_PERMIT=revoked LINK_ID=5def33c5d973790f5896123a3150f18e LINK_CANCELLED=true
+RECOVERY={"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","generation":"d0ba2f3c5d33c071549df522cec8050d","id":"5def33c5d973790f5896123a3150f18e","recovery_remaining_seconds":0,"schema":1,"state":"none"}
+S1 admitted
+=== 13:40:17 S2: control, a second sign-in with nothing changed
+DEFAULT_ROUTES=0 LAN_ADDRESS=10.0.2.15
+RESOLVER=nameserver 127.0.0.1
+--- ip route
+10.0.2.0/24 dev eth0 scope link  src 10.0.2.15  metric 100 
+192.0.2.0/24 via 10.0.2.2 dev eth0 
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/signin-S2-open.png
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/signin-S2-closed.png
+SERVE_STATUS=waiting
+ADDRESS=http://10.0.2.15:8080
+STATUS=waiting
+ON_DEVICE=yes
+EXIT_HINT=SELECT + START
+BROWSER=closed
+OPEN_RC=0 OPEN_SECONDS=0.7
+TICKET_ID=b9108f05ef9cba432e20dcd4338d893e TICKET_CANCELLED=false
+OWNER_DIR=yes
+WINDOW_PROCS=1 BROWSER=running STATUS=waiting
+UNITS=cloud-signin-window@b9108f05ef9cba432e20dcd4338d893e.service:active:running raofflineproxy-browser-owner@b9108f05ef9cba432e20dcd4338d893e.service:active:running 
+--- cloud_sync.log, cloud_oauth's last lines
+[2026-11-29 08:40:20] [INFO] [cloud_oauth] virtual keyboard ready
+[2026-11-29 08:40:20] [INFO] [cloud_oauth] virtual pointer ready
+[2026-11-29 08:40:20] [INFO] [cloud_oauth] no gamepad found; the sign-in page can only be driven from a phone
+[2026-11-29 08:40:20] [INFO] [cloud_oauth] sign-in window opened for dropbox
+--- state with the window admitted
+HARDCORE=0 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=b9108f05ef9cba432e20dcd4338d893e OWNER_PHASE=BROWSER_SKIP OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"0","was":"-"}
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"016c1a9b13824f886afa24b131f7dee596628562fc086c05971ba253e394eb61","state":"known","values":{"enabled":null,"hardcore":"0","was":null}},"id":"b9108f05ef9cba432e20dcd4338d893e","outcome":"pending","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_SKIP","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":false}
+OWNERS=5def33c5d973790f5896123a3150f18e b9108f05ef9cba432e20dcd4338d893e 
+TRANSITION=absent
+BROWSER_PERMIT=attached LINK_ID=b9108f05ef9cba432e20dcd4338d893e LINK_CANCELLED=false
+RECOVERY={"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","generation":"3e006d136903b3788cff47885436fc50","id":"b9108f05ef9cba432e20dcd4338d893e","recovery_remaining_seconds":1371,"schema":1,"state":"pending"}
+--- close (ES's) and cancel
+CLOSE_RC=0
+OP_TERMINAL_AFTER_CLOSE=true
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"016c1a9b13824f886afa24b131f7dee596628562fc086c05971ba253e394eb61","state":"known","values":{"enabled":null,"hardcore":"0","was":null}},"id":"b9108f05ef9cba432e20dcd4338d893e","outcome":"browser-closed","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":true}
+CANCEL_RC=0
+WINDOW_PROCS=0 LEFT_AUTHORIZE=0 LEFT_SERVE=0
+--- state after
+HARDCORE=0 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=b9108f05ef9cba432e20dcd4338d893e OWNER_PHASE=BROWSER_DONE OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"0","was":"-"}
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"016c1a9b13824f886afa24b131f7dee596628562fc086c05971ba253e394eb61","state":"known","values":{"enabled":null,"hardcore":"0","was":null}},"id":"b9108f05ef9cba432e20dcd4338d893e","outcome":"browser-closed","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":true}
+OWNERS=5def33c5d973790f5896123a3150f18e b9108f05ef9cba432e20dcd4338d893e 
+TRANSITION=absent
+BROWSER_PERMIT=revoked LINK_ID=b9108f05ef9cba432e20dcd4338d893e LINK_CANCELLED=true
+RECOVERY={"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","generation":"3e006d136903b3788cff47885436fc50","id":"b9108f05ef9cba432e20dcd4338d893e","recovery_remaining_seconds":0,"schema":1,"state":"none"}
+S2 admitted
+=== 13:40:35 H1: HARDCORE MODE 0 -> 1
+IDLE_AFTER=1s
+dismiss-dialogs: 1 press(es) moved the screen, back on the carousel
+changed after 0.1s (`key ret`, line 3)
+settle: still after 1.7s
+changed after 0.1s (`key x`, line 6)
+settle: still after 1.3s
+changed after 0.1s (`key down`, line 9)
+changed after 0.1s (`key down`, line 11)
+settle: still after 1.3s
+changed after 0.1s (`key x`, line 14)
+settle: still after 1.3s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H1/01-ra-settings.png
+changed after 0.1s (`key down`, line 18)
+changed after 0.1s (`key down`, line 20)
+changed after 0.1s (`key down`, line 22)
+changed after 0.1s (`key down`, line 24)
+settle: still after 1.3s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H1/02-on-hardcore.png
+changed after 0.0s (`key x`, line 28)
+settle: still after 1.3s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H1/03-toggled.png
+changed after 0.1s (`key z`, line 32)
+settle: still after 1.3s
+dismiss-dialogs: 3 press(es) moved the screen, back on the carousel
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H1/04-carousel.png
+=== 13:41:13 H1: hardcore=1 (writer: ui)
+--- state after H1
+HARDCORE=1 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=b9108f05ef9cba432e20dcd4338d893e OWNER_PHASE=BROWSER_DONE OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"0","was":"-"}
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"01251b1af8daf24791e2ae350f82f0db5a60a2b67de6f0ec805d558cf8b5f1cf","state":"known","values":{"enabled":null,"hardcore":"1","was":null}},"id":"b9108f05ef9cba432e20dcd4338d893e","outcome":"pending","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":false}
+OWNERS=5def33c5d973790f5896123a3150f18e b9108f05ef9cba432e20dcd4338d893e 
+TRANSITION=absent
+BROWSER_PERMIT=revoked LINK_ID=b9108f05ef9cba432e20dcd4338d893e LINK_CANCELLED=true
+RECOVERY={"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","generation":null,"id":null,"recovery_remaining_seconds":0,"schema":1,"state":"unknown"}
+=== 13:41:13 S3: sign-in after the change (the finding: refused)
+DEFAULT_ROUTES=0 LAN_ADDRESS=10.0.2.15
+RESOLVER=nameserver 127.0.0.1
+--- ip route
+10.0.2.0/24 dev eth0 scope link  src 10.0.2.15  metric 100 
+192.0.2.0/24 via 10.0.2.2 dev eth0 
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/signin-S3-open.png
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/signin-S3-closed.png
+SERVE_STATUS=waiting
+ADDRESS=http://10.0.2.15:8080
+STATUS=waiting
+ON_DEVICE=yes
+EXIT_HINT=SELECT + START
+BROWSER=closed
+OPEN_RC=0 OPEN_SECONDS=0.7
+TICKET_ID=72b06dfe07d12b533d7a0e2c9d9d9eab TICKET_CANCELLED=false
+OWNER_DIR=yes
+WINDOW_PROCS=1 BROWSER=running STATUS=waiting
+UNITS=cloud-signin-window@72b06dfe07d12b533d7a0e2c9d9d9eab.service:active:running raofflineproxy-browser-owner@72b06dfe07d12b533d7a0e2c9d9d9eab.service:active:running 
+--- cloud_sync.log, cloud_oauth's last lines
+[2026-11-29 08:41:17] [INFO] [cloud_oauth] virtual keyboard ready
+[2026-11-29 08:41:17] [INFO] [cloud_oauth] virtual pointer ready
+[2026-11-29 08:41:17] [INFO] [cloud_oauth] no gamepad found; the sign-in page can only be driven from a phone
+[2026-11-29 08:41:17] [INFO] [cloud_oauth] sign-in window opened for dropbox
+--- state with the window admitted
+HARDCORE=1 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=72b06dfe07d12b533d7a0e2c9d9d9eab OWNER_PHASE=BROWSER_SKIP OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"1","was":"-"}
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"01251b1af8daf24791e2ae350f82f0db5a60a2b67de6f0ec805d558cf8b5f1cf","state":"known","values":{"enabled":null,"hardcore":"1","was":null}},"id":"72b06dfe07d12b533d7a0e2c9d9d9eab","outcome":"pending","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_SKIP","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":false}
+OWNERS=5def33c5d973790f5896123a3150f18e 72b06dfe07d12b533d7a0e2c9d9d9eab b9108f05ef9cba432e20dcd4338d893e 
+TRANSITION=absent
+BROWSER_PERMIT=attached LINK_ID=72b06dfe07d12b533d7a0e2c9d9d9eab LINK_CANCELLED=false
+RECOVERY={"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","generation":"261423fbb45d06f2e21706f0fa843582","id":"72b06dfe07d12b533d7a0e2c9d9d9eab","recovery_remaining_seconds":1371,"schema":1,"state":"pending"}
+--- close (ES's) and cancel
+CLOSE_RC=0
+OP_TERMINAL_AFTER_CLOSE=true
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"01251b1af8daf24791e2ae350f82f0db5a60a2b67de6f0ec805d558cf8b5f1cf","state":"known","values":{"enabled":null,"hardcore":"1","was":null}},"id":"72b06dfe07d12b533d7a0e2c9d9d9eab","outcome":"browser-closed","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":true}
+CANCEL_RC=0
+WINDOW_PROCS=0 LEFT_AUTHORIZE=0 LEFT_SERVE=0
+--- state after
+HARDCORE=1 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=72b06dfe07d12b533d7a0e2c9d9d9eab OWNER_PHASE=BROWSER_DONE OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"1","was":"-"}
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"01251b1af8daf24791e2ae350f82f0db5a60a2b67de6f0ec805d558cf8b5f1cf","state":"known","values":{"enabled":null,"hardcore":"1","was":null}},"id":"72b06dfe07d12b533d7a0e2c9d9d9eab","outcome":"browser-closed","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":true}
+OWNERS=5def33c5d973790f5896123a3150f18e 72b06dfe07d12b533d7a0e2c9d9d9eab b9108f05ef9cba432e20dcd4338d893e 
+TRANSITION=absent
+BROWSER_PERMIT=revoked LINK_ID=72b06dfe07d12b533d7a0e2c9d9d9eab LINK_CANCELLED=true
+RECOVERY={"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","generation":"261423fbb45d06f2e21706f0fa843582","id":"72b06dfe07d12b533d7a0e2c9d9d9eab","recovery_remaining_seconds":0,"schema":1,"state":"none"}
+S3 admitted
+=== 13:41:32 H2: HARDCORE MODE 1 -> 0, back to what S2 recorded
+IDLE_AFTER=1s
+dismiss-dialogs: 1 press(es) moved the screen, back on the carousel
+changed after 0.1s (`key ret`, line 3)
+settle: still after 1.7s
+changed after 0.1s (`key x`, line 6)
+settle: still after 1.3s
+changed after 0.1s (`key down`, line 9)
+changed after 0.1s (`key down`, line 11)
+settle: still after 1.3s
+changed after 0.1s (`key x`, line 14)
+settle: still after 1.3s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H2/01-ra-settings.png
+changed after 0.1s (`key down`, line 18)
+changed after 0.1s (`key down`, line 20)
+changed after 0.0s (`key down`, line 22)
+changed after 0.1s (`key down`, line 24)
+settle: still after 1.3s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H2/02-on-hardcore.png
+changed after 0.0s (`key x`, line 28)
+settle: still after 1.3s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H2/03-toggled.png
+changed after 0.1s (`key z`, line 32)
+settle: still after 1.3s
+dismiss-dialogs: 3 press(es) moved the screen, back on the carousel
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H2/04-carousel.png
+=== 13:42:09 H2: hardcore=0 (writer: ui)
+--- state after H2
+HARDCORE=0 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=72b06dfe07d12b533d7a0e2c9d9d9eab OWNER_PHASE=BROWSER_DONE OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"1","was":"-"}
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"016c1a9b13824f886afa24b131f7dee596628562fc086c05971ba253e394eb61","state":"known","values":{"enabled":null,"hardcore":"0","was":null}},"id":"72b06dfe07d12b533d7a0e2c9d9d9eab","outcome":"pending","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":false}
+OWNERS=5def33c5d973790f5896123a3150f18e 72b06dfe07d12b533d7a0e2c9d9d9eab b9108f05ef9cba432e20dcd4338d893e 
+TRANSITION=absent
+BROWSER_PERMIT=revoked LINK_ID=72b06dfe07d12b533d7a0e2c9d9d9eab LINK_CANCELLED=true
+RECOVERY={"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","generation":null,"id":null,"recovery_remaining_seconds":0,"schema":1,"state":"unknown"}
+=== 13:42:09 S4: sign-in with the value restored
+DEFAULT_ROUTES=0 LAN_ADDRESS=10.0.2.15
+RESOLVER=nameserver 127.0.0.1
+--- ip route
+10.0.2.0/24 dev eth0 scope link  src 10.0.2.15  metric 100 
+192.0.2.0/24 via 10.0.2.2 dev eth0 
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/signin-S4-open.png
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/signin-S4-closed.png
+SERVE_STATUS=waiting
+ADDRESS=http://10.0.2.15:8080
+STATUS=waiting
+ON_DEVICE=yes
+EXIT_HINT=SELECT + START
+BROWSER=closed
+OPEN_RC=0 OPEN_SECONDS=0.7
+TICKET_ID=2f51deca2d6b7200198af0876c119021 TICKET_CANCELLED=false
+OWNER_DIR=yes
+WINDOW_PROCS=1 BROWSER=running STATUS=waiting
+UNITS=cloud-signin-window@2f51deca2d6b7200198af0876c119021.service:active:running raofflineproxy-browser-owner@2f51deca2d6b7200198af0876c119021.service:active:running 
+--- cloud_sync.log, cloud_oauth's last lines
+[2026-11-29 08:42:12] [INFO] [cloud_oauth] virtual keyboard ready
+[2026-11-29 08:42:13] [INFO] [cloud_oauth] virtual pointer ready
+[2026-11-29 08:42:13] [INFO] [cloud_oauth] no gamepad found; the sign-in page can only be driven from a phone
+[2026-11-29 08:42:13] [INFO] [cloud_oauth] sign-in window opened for dropbox
+--- state with the window admitted
+HARDCORE=0 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=2f51deca2d6b7200198af0876c119021 OWNER_PHASE=BROWSER_SKIP OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"0","was":"-"}
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"016c1a9b13824f886afa24b131f7dee596628562fc086c05971ba253e394eb61","state":"known","values":{"enabled":null,"hardcore":"0","was":null}},"id":"2f51deca2d6b7200198af0876c119021","outcome":"pending","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_SKIP","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":false}
+OWNERS=2f51deca2d6b7200198af0876c119021 5def33c5d973790f5896123a3150f18e 72b06dfe07d12b533d7a0e2c9d9d9eab b9108f05ef9cba432e20dcd4338d893e 
+TRANSITION=absent
+BROWSER_PERMIT=attached LINK_ID=2f51deca2d6b7200198af0876c119021 LINK_CANCELLED=false
+RECOVERY={"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","generation":"d0bbb89c5dbac67e8d4701cdc2b8c94d","id":"2f51deca2d6b7200198af0876c119021","recovery_remaining_seconds":1371,"schema":1,"state":"pending"}
+--- close (ES's) and cancel
+CLOSE_RC=0
+OP_TERMINAL_AFTER_CLOSE=true
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"016c1a9b13824f886afa24b131f7dee596628562fc086c05971ba253e394eb61","state":"known","values":{"enabled":null,"hardcore":"0","was":null}},"id":"2f51deca2d6b7200198af0876c119021","outcome":"browser-closed","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":true}
+CANCEL_RC=0
+WINDOW_PROCS=0 LEFT_AUTHORIZE=0 LEFT_SERVE=0
+--- state after
+HARDCORE=0 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=2f51deca2d6b7200198af0876c119021 OWNER_PHASE=BROWSER_DONE OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"0","was":"-"}
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"016c1a9b13824f886afa24b131f7dee596628562fc086c05971ba253e394eb61","state":"known","values":{"enabled":null,"hardcore":"0","was":null}},"id":"2f51deca2d6b7200198af0876c119021","outcome":"browser-closed","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":true}
+OWNERS=2f51deca2d6b7200198af0876c119021 5def33c5d973790f5896123a3150f18e 72b06dfe07d12b533d7a0e2c9d9d9eab b9108f05ef9cba432e20dcd4338d893e 
+TRANSITION=absent
+BROWSER_PERMIT=revoked LINK_ID=2f51deca2d6b7200198af0876c119021 LINK_CANCELLED=true
+RECOVERY={"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","generation":"d0bbb89c5dbac67e8d4701cdc2b8c94d","id":"2f51deca2d6b7200198af0876c119021","recovery_remaining_seconds":0,"schema":1,"state":"none"}
+S4 admitted
+=== 13:42:26 H3: HARDCORE MODE 0 -> 1 again
+IDLE_AFTER=1s
+dismiss-dialogs: 1 press(es) moved the screen, back on the carousel
+changed after 0.1s (`key ret`, line 3)
+settle: still after 1.7s
+changed after 0.0s (`key x`, line 6)
+settle: still after 1.3s
+changed after 0.1s (`key down`, line 9)
+changed after 0.1s (`key down`, line 11)
+settle: still after 1.3s
+changed after 0.1s (`key x`, line 14)
+settle: still after 1.3s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H3/01-ra-settings.png
+changed after 0.1s (`key down`, line 18)
+changed after 0.1s (`key down`, line 20)
+changed after 0.0s (`key down`, line 22)
+changed after 0.1s (`key down`, line 24)
+settle: still after 1.3s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H3/02-on-hardcore.png
+changed after 0.1s (`key x`, line 28)
+settle: still after 1.3s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H3/03-toggled.png
+changed after 0.1s (`key z`, line 32)
+settle: still after 1.3s
+dismiss-dialogs: 3 press(es) moved the screen, back on the carousel
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H3/04-carousel.png
+=== 13:43:02 H3: hardcore=1 (writer: ui)
+--- state after H3
+HARDCORE=1 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=2f51deca2d6b7200198af0876c119021 OWNER_PHASE=BROWSER_DONE OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"0","was":"-"}
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"01251b1af8daf24791e2ae350f82f0db5a60a2b67de6f0ec805d558cf8b5f1cf","state":"known","values":{"enabled":null,"hardcore":"1","was":null}},"id":"2f51deca2d6b7200198af0876c119021","outcome":"pending","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":false}
+OWNERS=2f51deca2d6b7200198af0876c119021 5def33c5d973790f5896123a3150f18e 72b06dfe07d12b533d7a0e2c9d9d9eab b9108f05ef9cba432e20dcd4338d893e 
+TRANSITION=absent
+BROWSER_PERMIT=revoked LINK_ID=2f51deca2d6b7200198af0876c119021 LINK_CANCELLED=true
+RECOVERY={"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","generation":null,"id":null,"recovery_remaining_seconds":0,"schema":1,"state":"unknown"}
+=== 13:43:02 S5: sign-in after the second change
+DEFAULT_ROUTES=0 LAN_ADDRESS=10.0.2.15
+RESOLVER=nameserver 127.0.0.1
+--- ip route
+10.0.2.0/24 dev eth0 scope link  src 10.0.2.15  metric 100 
+192.0.2.0/24 via 10.0.2.2 dev eth0 
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/signin-S5-open.png
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/signin-S5-closed.png
+SERVE_STATUS=waiting
+ADDRESS=http://10.0.2.15:8080
+STATUS=waiting
+ON_DEVICE=yes
+EXIT_HINT=SELECT + START
+BROWSER=closed
+OPEN_RC=0 OPEN_SECONDS=0.7
+TICKET_ID=3a95c73ed9bd8129aca6f22e48d65120 TICKET_CANCELLED=false
+OWNER_DIR=yes
+WINDOW_PROCS=1 BROWSER=running STATUS=waiting
+UNITS=cloud-signin-window@3a95c73ed9bd8129aca6f22e48d65120.service:active:running raofflineproxy-browser-owner@3a95c73ed9bd8129aca6f22e48d65120.service:active:running 
+--- cloud_sync.log, cloud_oauth's last lines
+[2026-11-29 08:43:06] [INFO] [cloud_oauth] virtual keyboard ready
+[2026-11-29 08:43:07] [INFO] [cloud_oauth] virtual pointer ready
+[2026-11-29 08:43:07] [INFO] [cloud_oauth] no gamepad found; the sign-in page can only be driven from a phone
+[2026-11-29 08:43:07] [INFO] [cloud_oauth] sign-in window opened for dropbox
+--- state with the window admitted
+HARDCORE=1 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=3a95c73ed9bd8129aca6f22e48d65120 OWNER_PHASE=BROWSER_SKIP OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"1","was":"-"}
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"01251b1af8daf24791e2ae350f82f0db5a60a2b67de6f0ec805d558cf8b5f1cf","state":"known","values":{"enabled":null,"hardcore":"1","was":null}},"id":"3a95c73ed9bd8129aca6f22e48d65120","outcome":"pending","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_SKIP","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":false}
+OWNERS=2f51deca2d6b7200198af0876c119021 3a95c73ed9bd8129aca6f22e48d65120 5def33c5d973790f5896123a3150f18e 72b06dfe07d12b533d7a0e2c9d9d9eab b9108f05ef9cba432e20dcd4338d893e 
+TRANSITION=absent
+BROWSER_PERMIT=attached LINK_ID=3a95c73ed9bd8129aca6f22e48d65120 LINK_CANCELLED=false
+RECOVERY={"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","generation":"0bbf162c58193511a229b2efd20a0b43","id":"3a95c73ed9bd8129aca6f22e48d65120","recovery_remaining_seconds":1371,"schema":1,"state":"pending"}
+--- close (ES's) and cancel
+CLOSE_RC=0
+OP_TERMINAL_AFTER_CLOSE=true
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"01251b1af8daf24791e2ae350f82f0db5a60a2b67de6f0ec805d558cf8b5f1cf","state":"known","values":{"enabled":null,"hardcore":"1","was":null}},"id":"3a95c73ed9bd8129aca6f22e48d65120","outcome":"browser-closed","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":true}
+CANCEL_RC=0
+WINDOW_PROCS=0 LEFT_AUTHORIZE=0 LEFT_SERVE=0
+--- state after
+HARDCORE=1 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=3a95c73ed9bd8129aca6f22e48d65120 OWNER_PHASE=BROWSER_DONE OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"1","was":"-"}
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"01251b1af8daf24791e2ae350f82f0db5a60a2b67de6f0ec805d558cf8b5f1cf","state":"known","values":{"enabled":null,"hardcore":"1","was":null}},"id":"3a95c73ed9bd8129aca6f22e48d65120","outcome":"browser-closed","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":true}
+OWNERS=2f51deca2d6b7200198af0876c119021 3a95c73ed9bd8129aca6f22e48d65120 5def33c5d973790f5896123a3150f18e 72b06dfe07d12b533d7a0e2c9d9d9eab b9108f05ef9cba432e20dcd4338d893e 
+TRANSITION=absent
+BROWSER_PERMIT=revoked LINK_ID=3a95c73ed9bd8129aca6f22e48d65120 LINK_CANCELLED=true
+RECOVERY={"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","generation":"0bbf162c58193511a229b2efd20a0b43","id":"3a95c73ed9bd8129aca6f22e48d65120","recovery_remaining_seconds":0,"schema":1,"state":"none"}
+S5 admitted
+=== 13:43:22 order (b), L1: launch after a sign-in and a HARDCORE MODE change
+1 press(es) moved the screen, back on the carousel
+IDLE_AFTER=1s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/launch-L1.png
+--- tickets before
+TICKET_FILES=
+LAUNCH_HTTP=200
+LAUNCH_SEEN=retroarch RETROARCH_UP=7 RUNEMU_UP=6
+EXEC_LOG=written LAUNCH_ERROR=
+--- runemu journal
+-- No entries --
+--- runemu stderr
+--- es_log managed launch
+--- tickets while running
+TICKET_FILES=/run/es-game-retirement/active/entry.json /run/es-game-retirement/active/launcher.json /run/es-game-retirement/active/command.json /run/es-game-retirement/active/request.json 
+--- /run/es-game-retirement/active/entry.json
+{"exec_argv_sha256":"1bacca167880379bf2aca59b1e652e49eaf85d6196ca18e59cf74ce49806635a","group":{"dev":25,"ino":5998},"invocation":"01a25ef1fa4344c8bc48da55a4a00275","nonce":"9084dfb05acea2fd65f9bad257e56d50","parent":{"dev":25,"ino":5959},"process":{"parent":13720,"pid":14086,"start":24115},"query":{"ControlGroup":"/games.slice/es-game-9084dfb05acea2fd65f9bad257e56d50.scope","Id":"es-game-9084dfb05acea2fd65f9bad257e56d50.scope","InvocationID":"01a25ef1fa4344c8bc48da55a4a00275","LoadState":"loaded","Slice":"games.slice"}}
+
+--- /run/es-game-retirement/active/launcher.json
+{"nonce":"9084dfb05acea2fd65f9bad257e56d50","process":{"parent":13718,"pid":13720,"start":24089}}
+
+--- /run/es-game-retirement/active/command.json
+{"nonce":"9084dfb05acea2fd65f9bad257e56d50","sha256":"b4f140d4d0d46f538336e0b6b019814b40c5d05530d76bde8797717a823aef90"}
+
+--- /run/es-game-retirement/active/request.json
+{"context":{"core":"nestopia","emulator":"retroarch","system":"nes"},"declaration":"rocknix-runemu-v1","es":{"parent":1245,"pid":1346,"start":494},"helper_sha256":"370133328cd6e3955aa10411f36efbac1002028cfa268bb3ffe9370033720bf8","manager":{"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","cgroup_ns":"cgroup:[4026531835]","hierarchy":{"device":"0:25","id":"31","path":"/sys/fs/cgroup","root":"/","type":"cgroup2"},"mount_ns":"mnt:[4026531832]","pid1_start":7},"nonce":"9084dfb05acea2fd65f9bad257e56d50","policy_sha256":"455a9a0bf555a1b48787dfc9dcfdf8a42fb2d3f1217ae0cb90249b5c78010c79","schema":"pix-g
+--- state
+HARDCORE=1 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=3a95c73ed9bd8129aca6f22e48d65120 OWNER_PHASE=BROWSER_DONE OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"1","was":"-"}
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"01251b1af8daf24791e2ae350f82f0db5a60a2b67de6f0ec805d558cf8b5f1cf","state":"known","values":{"enabled":null,"hardcore":"1","was":null}},"id":"3a95c73ed9bd8129aca6f22e48d65120","outcome":"browser-closed","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":true}
+OWNERS=2f51deca2d6b7200198af0876c119021 3a95c73ed9bd8129aca6f22e48d65120 5def33c5d973790f5896123a3150f18e 72b06dfe07d12b533d7a0e2c9d9d9eab b9108f05ef9cba432e20dcd4338d893e 
+TRANSITION=absent
+BROWSER_PERMIT=revoked LINK_ID=3a95c73ed9bd8129aca6f22e48d65120 LINK_CANCELLED=true
+RECOVERY={"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","generation":"0bbf162c58193511a229b2efd20a0b43","id":"3a95c73ed9bd8129aca6f22e48d65120","recovery_remaining_seconds":0,"schema":1,"state":"none"}
+--- end the game
+GAME_GONE=yes
+--- es_log managed launch
+2026-11-29 08:43:34	[1346]	INFO	managed launch: launcher original=0; retirement=RETIRED
+2026-11-29 08:43:34	[1346]	INFO	managed retirement receipt: {"status":"RETIRED","command_original":0,"stop_original":null,"stop_status":"NOT_NEEDED_ALREADY_EMPTY","binding":{"request":{"context":{"core":"nestopia","emulator":"retroarch","system":"nes"},"declaration":"rocknix-runemu-v1","es":{"parent":1245,"pid":1346,"start":494},"helper_sha256":"370133328cd6e3955aa10411f36efbac1002028cfa268bb3ffe9370033720bf8","manager":{"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","cgroup_ns":"cgroup:[4026531835]","hierarchy":{"device":"0:25","id":"31","path":"/sys/fs/cgroup","root":"/","type":"cgroup2"},"mount_ns":"mnt:[4026531832]","pid1_start":7},"nonce":"9084dfb05acea2fd65f9bad257e56d50","policy_sha256":"455a9a0bf555a1b48787dfc9dcfdf8a42fb2d3f1217ae0cb90249b5c78010c79","schema":"pix-game-ticket-v2","template_sha256":"bd1464b5e84db7a6e73ce73accbeb522658e97e6813d4bb6c2d90eacafd227b5","unit":"es-game-9084dfb05acea2fd65f9bad257e56d50.scope"},"ticket":{"dev":22,"ino":9722}},"evidence":{"request":{"context":{"core":"nestopia","emulator":"retroarch","system":"nes"},"declaration":"rocknix-runemu-v1","es":{"parent":1245,"pid":1346,"start":494},"helper_sha256":"370133328cd6e3955aa10411f36efbac1002028cfa268bb3ffe9370033720bf8","manager":{"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","cgroup_ns":"cgroup:[4026531835]","hierarchy":{"device":"0:25","id":"31","path":"/sys/fs/cgroup","root":"/","type":"cgroup2"},"mount_ns":"mnt:[4026531832]","pid1_start":7},"nonce":"9084dfb05acea2fd65f9bad257e56d50","policy_sha256":"455a9a0bf555a1b48787dfc9dcfdf8a42fb2d3f1217ae0cb90249b5c78010c79","schema":"pix-game-ticket-v2","template_sha256":"bd1464b5e84db7a6e73ce73accbeb522658e97e6813d4bb6c2d90eacafd227b5","unit":"es-game-9084dfb05acea2fd65f9bad257e56d50.scope"},"entry":{"exec_argv_sha256":"1bacca167880379bf2aca59b1e652e49eaf85d6196ca18e59cf74ce49806635a","group":{"dev":25,"ino":5998},"invocation":"01a25ef1fa4344c8bc48da55a4a00275","nonce":"9084dfb05acea2fd65f9bad257e56d50","parent":{"dev":25,"ino":5959},"process":{"parent":13720,"pid":14086,"start":24115},"query":{"ControlGroup":"/games.slice/es-game-9084dfb05acea2fd65f9bad257e56d50.scope","Id":"es-game-9084dfb05acea2fd65f9bad257e56d50.scope","InvocationID":"01a25ef1fa4344c8bc48da55a4a00275","LoadState":"loaded","Slice":"games.slice"}},"outcome":{"after":{"parent":{"dev":25,"ino":5959},"state":"ABSENT"},"before":{"parent":{"dev":25,"ino":5959},"state":"ABSENT"},"command_original":0,"nonce":"9084dfb05acea2fd65f9bad257e56d50","retirement":"RETIRED","stop_original":null,"stop_status":"NOT_NEEDED_ALREADY_EMPTY"},"command":{"nonce":"9084dfb05acea2fd65f9bad257e56d50","sha256":"b4f140d4d0d46f538336e0b6b019814b40c5d05530d76bde8797717a823aef90"},"launcher":{"nonce":"9084dfb05acea2fd65f9bad257e56d50","process":{"parent":13718,"pid":13720,"start":24089}}}}
+--- tickets after
+TICKET_FILES=
+L1 admitted
+=== 13:43:40 order (b), L2: a second launch
+1 press(es) moved the screen, back on the carousel
+IDLE_AFTER=1s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/launch-L2.png
+--- tickets before
+TICKET_FILES=
+LAUNCH_HTTP=200
+LAUNCH_SEEN=retroarch RETROARCH_UP=7 RUNEMU_UP=6
+EXEC_LOG=written LAUNCH_ERROR=
+--- runemu journal
+-- No entries --
+--- runemu stderr
+--- es_log managed launch
+2026-11-29 08:43:34	[1346]	INFO	managed launch: launcher original=0; retirement=RETIRED
+2026-11-29 08:43:34	[1346]	INFO	managed retirement receipt: {"status":"RETIRED","command_original":0,"stop_original":null,"stop_status":"NOT_NEEDED_ALREADY_EMPTY","binding":{"request":{"context":{"core":"nestopia","emulator":"retroarch","system":"nes"},"declaration":"rocknix-runemu-v1","es":{"parent":1245,"pid":1346,"start":494},"helper_sha256":"370133328cd6e3955aa10411f36efbac1002028cfa268bb3ffe9370033720bf8","manager":{"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","cgroup_ns":"cgroup:[4026531835]","hierarchy":{"device":"0:25","id":"31","path":"/sys/fs/cgroup","root":"/","type":"cgroup2"},"mount_ns":"mnt:[4026531832]","pid1_start":7},"nonce":"9084dfb05acea2fd65f9bad257e56d50","policy_sha256":"455a9a0bf555a1b48787dfc9dcfdf8a42fb2d3f1217ae0cb90249b5c78010c79","schema":"pix-game-ticket-v2","template_sha256":"bd1464b5e84db7a6e73ce73accbeb522658e97e6813d4bb6c2d90eacafd227b5","unit":"es-game-9084dfb05acea2fd65f9bad257e56d50.scope"},"ticket":{"dev":22,"ino":9722}},"evidence":{"request":{"context":{"core":"nestopia","emulator":"retroarch","system":"nes"},"declaration":"rocknix-runemu-v1","es":{"parent":1245,"pid":1346,"start":494},"helper_sha256":"370133328cd6e3955aa10411f36efbac1002028cfa268bb3ffe9370033720bf8","manager":{"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","cgroup_ns":"cgroup:[4026531835]","hierarchy":{"device":"0:25","id":"31","path":"/sys/fs/cgroup","root":"/","type":"cgroup2"},"mount_ns":"mnt:[4026531832]","pid1_start":7},"nonce":"9084dfb05acea2fd65f9bad257e56d50","policy_sha256":"455a9a0bf555a1b48787dfc9dcfdf8a42fb2d3f1217ae0cb90249b5c78010c79","schema":"pix-game-ticket-v2","template_sha256":"bd1464b5e84db7a6e73ce73accbeb522658e97e6813d4bb6c2d90eacafd227b5","unit":"es-game-9084dfb05acea2fd65f9bad257e56d50.scope"},"entry":{"exec_argv_sha256":"1bacca167880379bf2aca59b1e652e49eaf85d6196ca18e59cf74ce49806635a","group":{"dev":25,"ino":5998},"invocation":"01a25ef1fa4344c8bc48da55a4a00275","nonce":"9084dfb05acea2fd65f9bad257e56d50","parent":{"dev":25,"ino":5959},"process":{"parent":13720,"pid":14086,"start":24115},"query":{"ControlGroup":"/games.slice/es-game-9084dfb05acea2fd65f9bad257e56d50.scope","Id":"es-game-9084dfb05acea2fd65f9bad257e56d50.scope","InvocationID":"01a25ef1fa4344c8bc48da55a4a00275","LoadState":"loaded","Slice":"games.slice"}},"outcome":{"after":{"parent":{"dev":25,"ino":5959},"state":"ABSENT"},"before":{"parent":{"dev":25,"ino":5959},"state":"ABSENT"},"command_original":0,"nonce":"9084dfb05acea2fd65f9bad257e56d50","retirement":"RETIRED","stop_original":null,"stop_status":"NOT_NEEDED_ALREADY_EMPTY"},"command":{"nonce":"9084dfb05acea2fd65f9bad257e56d50","sha256":"b4f140d4d0d46f538336e0b6b019814b40c5d05530d76bde8797717a823aef90"},"launcher":{"nonce":"9084dfb05acea2fd65f9bad257e56d50","process":{"parent":13718,"pid":13720,"start":24089}}}}
+--- tickets while running
+TICKET_FILES=/run/es-game-retirement/active/entry.json /run/es-game-retirement/active/launcher.json /run/es-game-retirement/active/command.json /run/es-game-retirement/active/request.json 
+--- /run/es-game-retirement/active/entry.json
+{"exec_argv_sha256":"1bacca167880379bf2aca59b1e652e49eaf85d6196ca18e59cf74ce49806635a","group":{"dev":25,"ino":6286},"invocation":"5055a22db1f8494bb482305ea65d94e4","nonce":"6c5b5ca66cf9597615ba299fbbfc4948","parent":{"dev":25,"ino":5959},"process":{"parent":14683,"pid":15050,"start":25823},"query":{"ControlGroup":"/games.slice/es-game-6c5b5ca66cf9597615ba299fbbfc4948.scope","Id":"es-game-6c5b5ca66cf9597615ba299fbbfc4948.scope","InvocationID":"5055a22db1f8494bb482305ea65d94e4","LoadState":"loaded","Slice":"games.slice"}}
+
+--- /run/es-game-retirement/active/launcher.json
+{"nonce":"6c5b5ca66cf9597615ba299fbbfc4948","process":{"parent":14681,"pid":14683,"start":25797}}
+
+--- /run/es-game-retirement/active/command.json
+{"nonce":"6c5b5ca66cf9597615ba299fbbfc4948","sha256":"956b91c5e2209dfcd4db07a8d18b830d08343229a4597ed8a8ffe7eb45accc15"}
+
+--- /run/es-game-retirement/active/request.json
+{"context":{"core":"nestopia","emulator":"retroarch","system":"nes"},"declaration":"rocknix-runemu-v1","es":{"parent":1245,"pid":1346,"start":494},"helper_sha256":"370133328cd6e3955aa10411f36efbac1002028cfa268bb3ffe9370033720bf8","manager":{"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","cgroup_ns":"cgroup:[4026531835]","hierarchy":{"device":"0:25","id":"31","path":"/sys/fs/cgroup","root":"/","type":"cgroup2"},"mount_ns":"mnt:[4026531832]","pid1_start":7},"nonce":"6c5b5ca66cf9597615ba299fbbfc4948","policy_sha256":"455a9a0bf555a1b48787dfc9dcfdf8a42fb2d3f1217ae0cb90249b5c78010c79","schema":"pix-g
+--- state
+HARDCORE=1 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=3a95c73ed9bd8129aca6f22e48d65120 OWNER_PHASE=BROWSER_DONE OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"1","was":"-"}
+OP={"action":"browser-pause","boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","flags":{"revision":"01251b1af8daf24791e2ae350f82f0db5a60a2b67de6f0ec805d558cf8b5f1cf","state":"known","values":{"enabled":null,"hardcore":"1","was":null}},"id":"3a95c73ed9bd8129aca6f22e48d65120","outcome":"browser-closed","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":true}
+OWNERS=2f51deca2d6b7200198af0876c119021 3a95c73ed9bd8129aca6f22e48d65120 5def33c5d973790f5896123a3150f18e 72b06dfe07d12b533d7a0e2c9d9d9eab b9108f05ef9cba432e20dcd4338d893e 
+TRANSITION=absent
+BROWSER_PERMIT=revoked LINK_ID=3a95c73ed9bd8129aca6f22e48d65120 LINK_CANCELLED=true
+RECOVERY={"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","generation":"0bbf162c58193511a229b2efd20a0b43","id":"3a95c73ed9bd8129aca6f22e48d65120","recovery_remaining_seconds":0,"schema":1,"state":"none"}
+--- end the game
+GAME_GONE=yes
+--- es_log managed launch
+2026-11-29 08:43:34	[1346]	INFO	managed retirement receipt: {"status":"RETIRED","command_original":0,"stop_original":null,"stop_status":"NOT_NEEDED_ALREADY_EMPTY","binding":{"request":{"context":{"core":"nestopia","emulator":"retroarch","system":"nes"},"declaration":"rocknix-runemu-v1","es":{"parent":1245,"pid":1346,"start":494},"helper_sha256":"370133328cd6e3955aa10411f36efbac1002028cfa268bb3ffe9370033720bf8","manager":{"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","cgroup_ns":"cgroup:[4026531835]","hierarchy":{"device":"0:25","id":"31","path":"/sys/fs/cgroup","root":"/","type":"cgroup2"},"mount_ns":"mnt:[4026531832]","pid1_start":7},"nonce":"9084dfb05acea2fd65f9bad257e56d50","policy_sha256":"455a9a0bf555a1b48787dfc9dcfdf8a42fb2d3f1217ae0cb90249b5c78010c79","schema":"pix-game-ticket-v2","template_sha256":"bd1464b5e84db7a6e73ce73accbeb522658e97e6813d4bb6c2d90eacafd227b5","unit":"es-game-9084dfb05acea2fd65f9bad257e56d50.scope"},"ticket":{"dev":22,"ino":9722}},"evidence":{"request":{"context":{"core":"nestopia","emulator":"retroarch","system":"nes"},"declaration":"rocknix-runemu-v1","es":{"parent":1245,"pid":1346,"start":494},"helper_sha256":"370133328cd6e3955aa10411f36efbac1002028cfa268bb3ffe9370033720bf8","manager":{"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","cgroup_ns":"cgroup:[4026531835]","hierarchy":{"device":"0:25","id":"31","path":"/sys/fs/cgroup","root":"/","type":"cgroup2"},"mount_ns":"mnt:[4026531832]","pid1_start":7},"nonce":"9084dfb05acea2fd65f9bad257e56d50","policy_sha256":"455a9a0bf555a1b48787dfc9dcfdf8a42fb2d3f1217ae0cb90249b5c78010c79","schema":"pix-game-ticket-v2","template_sha256":"bd1464b5e84db7a6e73ce73accbeb522658e97e6813d4bb6c2d90eacafd227b5","unit":"es-game-9084dfb05acea2fd65f9bad257e56d50.scope"},"entry":{"exec_argv_sha256":"1bacca167880379bf2aca59b1e652e49eaf85d6196ca18e59cf74ce49806635a","group":{"dev":25,"ino":5998},"invocation":"01a25ef1fa4344c8bc48da55a4a00275","nonce":"9084dfb05acea2fd65f9bad257e56d50","parent":{"dev":25,"ino":5959},"process":{"parent":13720,"pid":14086,"start":24115},"query":{"ControlGroup":"/games.slice/es-game-9084dfb05acea2fd65f9bad257e56d50.scope","Id":"es-game-9084dfb05acea2fd65f9bad257e56d50.scope","InvocationID":"01a25ef1fa4344c8bc48da55a4a00275","LoadState":"loaded","Slice":"games.slice"}},"outcome":{"after":{"parent":{"dev":25,"ino":5959},"state":"ABSENT"},"before":{"parent":{"dev":25,"ino":5959},"state":"ABSENT"},"command_original":0,"nonce":"9084dfb05acea2fd65f9bad257e56d50","retirement":"RETIRED","stop_original":null,"stop_status":"NOT_NEEDED_ALREADY_EMPTY"},"command":{"nonce":"9084dfb05acea2fd65f9bad257e56d50","sha256":"b4f140d4d0d46f538336e0b6b019814b40c5d05530d76bde8797717a823aef90"},"launcher":{"nonce":"9084dfb05acea2fd65f9bad257e56d50","process":{"parent":13718,"pid":13720,"start":24089}}}}
+2026-11-29 08:43:51	[1346]	INFO	managed launch: launcher original=0; retirement=RETIRED
+2026-11-29 08:43:51	[1346]	INFO	managed retirement receipt: {"status":"RETIRED","command_original":0,"stop_original":null,"stop_status":"NOT_NEEDED_ALREADY_EMPTY","binding":{"request":{"context":{"core":"nestopia","emulator":"retroarch","system":"nes"},"declaration":"rocknix-runemu-v1","es":{"parent":1245,"pid":1346,"start":494},"helper_sha256":"370133328cd6e3955aa10411f36efbac1002028cfa268bb3ffe9370033720bf8","manager":{"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","cgroup_ns":"cgroup:[4026531835]","hierarchy":{"device":"0:25","id":"31","path":"/sys/fs/cgroup","root":"/","type":"cgroup2"},"mount_ns":"mnt:[4026531832]","pid1_start":7},"nonce":"6c5b5ca66cf9597615ba299fbbfc4948","policy_sha256":"455a9a0bf555a1b48787dfc9dcfdf8a42fb2d3f1217ae0cb90249b5c78010c79","schema":"pix-game-ticket-v2","template_sha256":"bd1464b5e84db7a6e73ce73accbeb522658e97e6813d4bb6c2d90eacafd227b5","unit":"es-game-6c5b5ca66cf9597615ba299fbbfc4948.scope"},"ticket":{"dev":22,"ino":9752}},"evidence":{"request":{"context":{"core":"nestopia","emulator":"retroarch","system":"nes"},"declaration":"rocknix-runemu-v1","es":{"parent":1245,"pid":1346,"start":494},"helper_sha256":"370133328cd6e3955aa10411f36efbac1002028cfa268bb3ffe9370033720bf8","manager":{"boot":"cfd847dc-cc48-4bbb-8672-6282f32c413d","cgroup_ns":"cgroup:[4026531835]","hierarchy":{"device":"0:25","id":"31","path":"/sys/fs/cgroup","root":"/","type":"cgroup2"},"mount_ns":"mnt:[4026531832]","pid1_start":7},"nonce":"6c5b5ca66cf9597615ba299fbbfc4948","policy_sha256":"455a9a0bf555a1b48787dfc9dcfdf8a42fb2d3f1217ae0cb90249b5c78010c79","schema":"pix-game-ticket-v2","template_sha256":"bd1464b5e84db7a6e73ce73accbeb522658e97e6813d4bb6c2d90eacafd227b5","unit":"es-game-6c5b5ca66cf9597615ba299fbbfc4948.scope"},"entry":{"exec_argv_sha256":"1bacca167880379bf2aca59b1e652e49eaf85d6196ca18e59cf74ce49806635a","group":{"dev":25,"ino":6286},"invocation":"5055a22db1f8494bb482305ea65d94e4","nonce":"6c5b5ca66cf9597615ba299fbbfc4948","parent":{"dev":25,"ino":5959},"process":{"parent":14683,"pid":15050,"start":25823},"query":{"ControlGroup":"/games.slice/es-game-6c5b5ca66cf9597615ba299fbbfc4948.scope","Id":"es-game-6c5b5ca66cf9597615ba299fbbfc4948.scope","InvocationID":"5055a22db1f8494bb482305ea65d94e4","LoadState":"loaded","Slice":"games.slice"}},"outcome":{"after":{"parent":{"dev":25,"ino":5959},"state":"ABSENT"},"before":{"parent":{"dev":25,"ino":5959},"state":"ABSENT"},"command_original":0,"nonce":"6c5b5ca66cf9597615ba299fbbfc4948","retirement":"RETIRED","stop_original":null,"stop_status":"NOT_NEEDED_ALREADY_EMPTY"},"command":{"nonce":"6c5b5ca66cf9597615ba299fbbfc4948","sha256":"956b91c5e2209dfcd4db07a8d18b830d08343229a4597ed8a8ffe7eb45accc15"},"launcher":{"nonce":"6c5b5ca66cf9597615ba299fbbfc4948","process":{"parent":14681,"pid":14683,"start":25797}}}}
+--- tickets after
+TICKET_FILES=
+L2 admitted
+=== 13:43:57 reboot
+IDLE_AFTER=1s
+=== 13:44:18 rebooted: boot cfd847dc-cc48-4bbb-8672-6282f32c413d -> 2cdd106b-211d-41c3-86df-96a5d4862e83, uptime 10s
+1 press(es) moved the screen, back on the carousel
+=== 13:44:38 the edited lifecycle modules again (a reboot drops the mounts)
+PL006_IMAGE_lifecycle_observe=/usr/lib/python3.14/site-packages/raofflineproxy/lifecycle_observe.pyc b22c4358421635a9
+PL006_MOUNTED_lifecycle_observe=c9cf2e3d6040b0c1
+PL006_IMAGE_lifecycle_owner=/usr/lib/python3.14/site-packages/raofflineproxy/lifecycle_owner.pyc 7e1861537341432e
+PL006_MOUNTED_lifecycle_owner=18a9726e5374f70d
+PL006_OBSERVE_ADMISSION=yes
+PL006_SUBMIT_ADMISSION=yes
+PL006_PROXY_PROCS=0
+DEFAULT_ROUTES=0 LAN_ADDRESS=10.0.2.15
+RESOLVER=nameserver 127.0.0.1
+--- ip route
+10.0.2.0/24 dev eth0 scope link  src 10.0.2.15  metric 100 
+192.0.2.0/24 via 10.0.2.2 dev eth0 
+=== 13:44:40 S6: sign-in after the reboot
+DEFAULT_ROUTES=0 LAN_ADDRESS=10.0.2.15
+RESOLVER=nameserver 127.0.0.1
+--- ip route
+10.0.2.0/24 dev eth0 scope link  src 10.0.2.15  metric 100 
+192.0.2.0/24 via 10.0.2.2 dev eth0 
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/signin-S6-open.png
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/signin-S6-closed.png
+SERVE_STATUS=waiting
+ADDRESS=http://10.0.2.15:8080
+STATUS=waiting
+ON_DEVICE=yes
+EXIT_HINT=SELECT + START
+BROWSER=closed
+OPEN_RC=0 OPEN_SECONDS=0.7
+TICKET_ID=f8c3d84ef13782e20c10d5afd3c00f80 TICKET_CANCELLED=false
+OWNER_DIR=yes
+WINDOW_PROCS=1 BROWSER=running STATUS=waiting
+UNITS=cloud-signin-window@f8c3d84ef13782e20c10d5afd3c00f80.service:active:running raofflineproxy-browser-owner@f8c3d84ef13782e20c10d5afd3c00f80.service:active:running 
+--- cloud_sync.log, cloud_oauth's last lines
+[2026-11-29 08:44:44] [INFO] [cloud_oauth] virtual keyboard ready
+[2026-11-29 08:44:45] [INFO] [cloud_oauth] virtual pointer ready
+[2026-11-29 08:44:45] [INFO] [cloud_oauth] no gamepad found; the sign-in page can only be driven from a phone
+[2026-11-29 08:44:45] [INFO] [cloud_oauth] sign-in window opened for dropbox
+--- state with the window admitted
+HARDCORE=1 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=f8c3d84ef13782e20c10d5afd3c00f80 OWNER_PHASE=BROWSER_SKIP OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"1","was":"-"}
+OP={"action":"browser-pause","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"01251b1af8daf24791e2ae350f82f0db5a60a2b67de6f0ec805d558cf8b5f1cf","state":"known","values":{"enabled":null,"hardcore":"1","was":null}},"id":"f8c3d84ef13782e20c10d5afd3c00f80","outcome":"pending","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_SKIP","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":false}
+OWNERS=f8c3d84ef13782e20c10d5afd3c00f80 
+TRANSITION=absent
+BROWSER_PERMIT=attached LINK_ID=f8c3d84ef13782e20c10d5afd3c00f80 LINK_CANCELLED=false
+RECOVERY={"boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","generation":"353efb97d3c2f5ae673de20a633cdcfa","id":"f8c3d84ef13782e20c10d5afd3c00f80","recovery_remaining_seconds":1371,"schema":1,"state":"pending"}
+--- close (ES's) and cancel
+CLOSE_RC=0
+OP_TERMINAL_AFTER_CLOSE=true
+OP={"action":"browser-pause","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"01251b1af8daf24791e2ae350f82f0db5a60a2b67de6f0ec805d558cf8b5f1cf","state":"known","values":{"enabled":null,"hardcore":"1","was":null}},"id":"f8c3d84ef13782e20c10d5afd3c00f80","outcome":"browser-closed","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":true}
+CANCEL_RC=0
+WINDOW_PROCS=0 LEFT_AUTHORIZE=0 LEFT_SERVE=0
+--- state after
+HARDCORE=1 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=f8c3d84ef13782e20c10d5afd3c00f80 OWNER_PHASE=BROWSER_DONE OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"1","was":"-"}
+OP={"action":"browser-pause","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"01251b1af8daf24791e2ae350f82f0db5a60a2b67de6f0ec805d558cf8b5f1cf","state":"known","values":{"enabled":null,"hardcore":"1","was":null}},"id":"f8c3d84ef13782e20c10d5afd3c00f80","outcome":"browser-closed","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":true}
+OWNERS=f8c3d84ef13782e20c10d5afd3c00f80 
+TRANSITION=absent
+BROWSER_PERMIT=revoked LINK_ID=f8c3d84ef13782e20c10d5afd3c00f80 LINK_CANCELLED=true
+RECOVERY={"boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","generation":"353efb97d3c2f5ae673de20a633cdcfa","id":"f8c3d84ef13782e20c10d5afd3c00f80","recovery_remaining_seconds":0,"schema":1,"state":"none"}
+S6 admitted
+=== 13:44:58 H5: HARDCORE MODE 1 -> 0 after the reboot
+IDLE_AFTER=1s
+dismiss-dialogs: 1 press(es) moved the screen, back on the carousel
+changed after 0.1s (`key ret`, line 3)
+settle: still after 1.7s
+changed after 0.0s (`key x`, line 6)
+settle: still after 1.3s
+changed after 0.1s (`key down`, line 9)
+changed after 0.1s (`key down`, line 11)
+settle: still after 1.3s
+changed after 0.1s (`key x`, line 14)
+settle: still after 1.3s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H5/01-ra-settings.png
+changed after 0.1s (`key down`, line 18)
+changed after 0.0s (`key down`, line 20)
+changed after 0.1s (`key down`, line 22)
+changed after 0.1s (`key down`, line 24)
+settle: still after 1.3s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H5/02-on-hardcore.png
+changed after 0.1s (`key x`, line 28)
+settle: still after 1.3s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H5/03-toggled.png
+changed after 0.1s (`key z`, line 32)
+settle: still after 1.3s
+dismiss-dialogs: 3 press(es) moved the screen, back on the carousel
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H5/04-carousel.png
+=== 13:45:34 H5: hardcore=0 (writer: ui)
+--- state after H5
+HARDCORE=0 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=f8c3d84ef13782e20c10d5afd3c00f80 OWNER_PHASE=BROWSER_DONE OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"1","was":"-"}
+OP={"action":"browser-pause","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"016c1a9b13824f886afa24b131f7dee596628562fc086c05971ba253e394eb61","state":"known","values":{"enabled":null,"hardcore":"0","was":null}},"id":"f8c3d84ef13782e20c10d5afd3c00f80","outcome":"pending","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":false}
+OWNERS=f8c3d84ef13782e20c10d5afd3c00f80 
+TRANSITION=absent
+BROWSER_PERMIT=revoked LINK_ID=f8c3d84ef13782e20c10d5afd3c00f80 LINK_CANCELLED=true
+RECOVERY={"boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","generation":null,"id":null,"recovery_remaining_seconds":0,"schema":1,"state":"unknown"}
+=== 13:45:35 S8: sign-in after the change, after the reboot
+DEFAULT_ROUTES=0 LAN_ADDRESS=10.0.2.15
+RESOLVER=nameserver 127.0.0.1
+--- ip route
+10.0.2.0/24 dev eth0 scope link  src 10.0.2.15  metric 100 
+192.0.2.0/24 via 10.0.2.2 dev eth0 
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/signin-S8-open.png
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/signin-S8-closed.png
+SERVE_STATUS=waiting
+ADDRESS=http://10.0.2.15:8080
+STATUS=waiting
+ON_DEVICE=yes
+EXIT_HINT=SELECT + START
+BROWSER=closed
+OPEN_RC=0 OPEN_SECONDS=0.5
+TICKET_ID=a701cf59afce394e8a98860c1df8a045 TICKET_CANCELLED=false
+OWNER_DIR=yes
+WINDOW_PROCS=1 BROWSER=running STATUS=waiting
+UNITS=cloud-signin-window@a701cf59afce394e8a98860c1df8a045.service:active:running raofflineproxy-browser-owner@a701cf59afce394e8a98860c1df8a045.service:active:running 
+--- cloud_sync.log, cloud_oauth's last lines
+[2026-11-29 08:45:39] [INFO] [cloud_oauth] virtual keyboard ready
+[2026-11-29 08:45:40] [INFO] [cloud_oauth] virtual pointer ready
+[2026-11-29 08:45:40] [INFO] [cloud_oauth] no gamepad found; the sign-in page can only be driven from a phone
+[2026-11-29 08:45:40] [INFO] [cloud_oauth] sign-in window opened for dropbox
+--- state with the window admitted
+HARDCORE=0 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=a701cf59afce394e8a98860c1df8a045 OWNER_PHASE=BROWSER_SKIP OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"0","was":"-"}
+OP={"action":"browser-pause","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"016c1a9b13824f886afa24b131f7dee596628562fc086c05971ba253e394eb61","state":"known","values":{"enabled":null,"hardcore":"0","was":null}},"id":"a701cf59afce394e8a98860c1df8a045","outcome":"pending","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_SKIP","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":false}
+OWNERS=a701cf59afce394e8a98860c1df8a045 f8c3d84ef13782e20c10d5afd3c00f80 
+TRANSITION=absent
+BROWSER_PERMIT=attached LINK_ID=a701cf59afce394e8a98860c1df8a045 LINK_CANCELLED=false
+RECOVERY={"boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","generation":"5cef6296472b9fc21c736ac7a7bfebeb","id":"a701cf59afce394e8a98860c1df8a045","recovery_remaining_seconds":1372,"schema":1,"state":"pending"}
+--- close (ES's) and cancel
+CLOSE_RC=0
+OP_TERMINAL_AFTER_CLOSE=true
+OP={"action":"browser-pause","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"016c1a9b13824f886afa24b131f7dee596628562fc086c05971ba253e394eb61","state":"known","values":{"enabled":null,"hardcore":"0","was":null}},"id":"a701cf59afce394e8a98860c1df8a045","outcome":"browser-closed","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":true}
+CANCEL_RC=0
+WINDOW_PROCS=0 LEFT_AUTHORIZE=0 LEFT_SERVE=0
+--- state after
+HARDCORE=0 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=a701cf59afce394e8a98860c1df8a045 OWNER_PHASE=BROWSER_DONE OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"0","was":"-"}
+OP={"action":"browser-pause","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"016c1a9b13824f886afa24b131f7dee596628562fc086c05971ba253e394eb61","state":"known","values":{"enabled":null,"hardcore":"0","was":null}},"id":"a701cf59afce394e8a98860c1df8a045","outcome":"browser-closed","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":true}
+OWNERS=a701cf59afce394e8a98860c1df8a045 f8c3d84ef13782e20c10d5afd3c00f80 
+TRANSITION=absent
+BROWSER_PERMIT=revoked LINK_ID=a701cf59afce394e8a98860c1df8a045 LINK_CANCELLED=true
+RECOVERY={"boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","generation":"5cef6296472b9fc21c736ac7a7bfebeb","id":"a701cf59afce394e8a98860c1df8a045","recovery_remaining_seconds":0,"schema":1,"state":"none"}
+S8 admitted
+=== 13:45:54 H6: HARDCORE MODE 0 -> 1, so the toggle follows a sign-in and a change
+IDLE_AFTER=1s
+dismiss-dialogs: 1 press(es) moved the screen, back on the carousel
+changed after 0.1s (`key ret`, line 3)
+settle: still after 1.7s
+changed after 0.1s (`key x`, line 6)
+settle: still after 1.3s
+changed after 0.1s (`key down`, line 9)
+changed after 0.1s (`key down`, line 11)
+settle: still after 1.3s
+changed after 0.0s (`key x`, line 14)
+settle: still after 1.3s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H6/01-ra-settings.png
+changed after 0.0s (`key down`, line 18)
+changed after 0.1s (`key down`, line 20)
+changed after 0.0s (`key down`, line 22)
+changed after 0.1s (`key down`, line 24)
+settle: still after 1.3s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H6/02-on-hardcore.png
+changed after 0.1s (`key x`, line 28)
+settle: still after 1.3s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H6/03-toggled.png
+changed after 0.1s (`key z`, line 32)
+settle: still after 1.3s
+dismiss-dialogs: 3 press(es) moved the screen, back on the carousel
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H6/04-carousel.png
+=== 13:46:30 H6: hardcore=1 (writer: ui)
+--- state after H6
+HARDCORE=1 OFFLINEPROXY= PROXY_ACTIVE=inactive
+ACTIVE_OWNER=a701cf59afce394e8a98860c1df8a045 OWNER_PHASE=BROWSER_DONE OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"-","hardcore":"0","was":"-"}
+OP={"action":"browser-pause","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"01251b1af8daf24791e2ae350f82f0db5a60a2b67de6f0ec805d558cf8b5f1cf","state":"known","values":{"enabled":null,"hardcore":"1","was":null}},"id":"a701cf59afce394e8a98860c1df8a045","outcome":"pending","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BROWSER_DONE","queue":{"counts":null,"state":"absent","total":null},"schema":1,"terminal":false}
+OWNERS=a701cf59afce394e8a98860c1df8a045 f8c3d84ef13782e20c10d5afd3c00f80 
+TRANSITION=absent
+BROWSER_PERMIT=revoked LINK_ID=a701cf59afce394e8a98860c1df8a045 LINK_CANCELLED=true
+RECOVERY={"boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","generation":null,"id":null,"recovery_remaining_seconds":0,"schema":1,"state":"unknown"}
+=== 13:46:30 order (a): OFFLINE ACHIEVEMENTS on (ES's toggle), the precondition for turning it off
+TOGGLE_ACTION=enable TOGGLE_ID=e3a8e3741022ff61140cd9e412a8a2c3 TOGGLE_SUBMIT_RC=0
+{"boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","id":"e3a8e3741022ff61140cd9e412a8a2c3","mode":"enable","schema":1,"submission":"accepted"}
+TOGGLE_TERMINAL=true TOGGLE_OUTCOME=enabled
+TOGGLE_OP={"action":"enable","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"b653522ba2f7e5177438fcd3c422290a4f3b39262f8c94ba9556919b4e310924","state":"known","values":{"enabled":"1","hardcore":"0","was":"1"}},"id":"e3a8e3741022ff61140cd9e412a8a2c3","outcome":"enabled","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"ENABLED","queue":{"counts":{"deleted":0,"flushed":0,"other":0,"pending":0,"stale":0},"state":"known","total":0},"schema":1,"terminal":true}
+HARDCORE=0 OFFLINEPROXY=1 PROXY_ACTIVE=active
+=== 13:46:34 order (a): OFFLINE ACHIEVEMENTS off
+TOGGLE_ACTION=disable TOGGLE_ID=31983b375d397b7e7ae6283e41f611d4 TOGGLE_SUBMIT_RC=0
+{"boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","id":"31983b375d397b7e7ae6283e41f611d4","mode":"disable","schema":1,"submission":"accepted"}
+TOGGLE_TERMINAL=true TOGGLE_OUTCOME=busy
+TOGGLE_OP={"action":"disable","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"b653522ba2f7e5177438fcd3c422290a4f3b39262f8c94ba9556919b4e310924","state":"known","values":{"enabled":"1","hardcore":"0","was":"1"}},"id":"31983b375d397b7e7ae6283e41f611d4","outcome":"busy","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BUSY","queue":{"counts":{"deleted":0,"flushed":0,"other":0,"pending":0,"stale":0},"state":"known","total":0},"schema":1,"terminal":true}
+HARDCORE=0 OFFLINEPROXY=1 PROXY_ACTIVE=active
+toggle-enable enabled
+toggle-disable busy
+=== 13:46:35 H4: HARDCORE MODE 0 -> 1 after the toggle
+IDLE_AFTER=1s
+dismiss-dialogs: 1 press(es) moved the screen, back on the carousel
+changed after 0.1s (`key ret`, line 3)
+settle: still after 1.7s
+changed after 0.1s (`key x`, line 6)
+settle: still after 1.3s
+changed after 0.1s (`key down`, line 9)
+changed after 0.1s (`key down`, line 11)
+settle: still after 1.3s
+changed after 0.1s (`key x`, line 14)
+settle: still after 1.3s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H4/01-ra-settings.png
+changed after 0.1s (`key down`, line 18)
+changed after 0.1s (`key down`, line 20)
+changed after 0.1s (`key down`, line 22)
+changed after 0.1s (`key down`, line 24)
+settle: still after 1.3s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H4/02-on-hardcore.png
+changed after 0.1s (`key x`, line 28)
+settle: still after 1.3s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H4/03-toggled.png
+changed after 0.1s (`key z`, line 32)
+settle: still after 1.3s
+dismiss-dialogs: 3 press(es) moved the screen, back on the carousel
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/frames-H4/04-carousel.png
+=== 13:47:11 H4: the HARDCORE MODE walk left hardcore=0, wanted 1; set_setting from here on (named in verdict)
+=== 13:47:12 H4: hardcore=1 (writer: set_setting)
+--- state after H4
+HARDCORE=1 OFFLINEPROXY=1 PROXY_ACTIVE=active
+ACTIVE_OWNER=31983b375d397b7e7ae6283e41f611d4 OWNER_PHASE=BUSY OWNER_MODE=disable
+OWNER_PREFERENCE={"enabled":"1","hardcore":"0","was":"1"}
+OP={"action":"disable","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"cd9513bc39644cbcd7372e6922841f1ec1d4d1531174ba9d7d2fd1627561bae5","state":"known","values":{"enabled":"1","hardcore":"1","was":"1"}},"id":"31983b375d397b7e7ae6283e41f611d4","outcome":"busy","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BUSY","queue":{"counts":{"deleted":0,"flushed":0,"other":0,"pending":0,"stale":0},"state":"known","total":0},"schema":1,"terminal":true}
+OWNERS=31983b375d397b7e7ae6283e41f611d4 a701cf59afce394e8a98860c1df8a045 e3a8e3741022ff61140cd9e412a8a2c3 f8c3d84ef13782e20c10d5afd3c00f80 
+TRANSITION=absent
+BROWSER_PERMIT= LINK_ID=a701cf59afce394e8a98860c1df8a045 LINK_CANCELLED=true
+RECOVERY={"boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","generation":null,"id":null,"recovery_remaining_seconds":0,"schema":1,"state":"none"}
+=== 13:47:12 order (a), L3: launch
+1 press(es) moved the screen, back on the carousel
+IDLE_AFTER=1s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/launch-L3.png
+--- tickets before
+TICKET_FILES=
+LAUNCH_HTTP=200
+LAUNCH_SEEN=retroarch RETROARCH_UP=7 RUNEMU_UP=6
+EXEC_LOG=written LAUNCH_ERROR=
+--- runemu journal
+-- No entries --
+--- runemu stderr
+--- es_log managed launch
+--- tickets while running
+TICKET_FILES=/run/es-game-retirement/active/entry.json /run/es-game-retirement/active/launcher.json /run/es-game-retirement/active/command.json /run/es-game-retirement/active/request.json 
+--- /run/es-game-retirement/active/entry.json
+{"exec_argv_sha256":"1bacca167880379bf2aca59b1e652e49eaf85d6196ca18e59cf74ce49806635a","group":{"dev":25,"ino":5390},"invocation":"0de5bbff5d3f4ea197dfdaef32852724","nonce":"0ec26d115c7bf65bb37f2b1f2e6c358d","parent":{"dev":25,"ino":5351},"process":{"parent":7773,"pid":8134,"start":19011},"query":{"ControlGroup":"/games.slice/es-game-0ec26d115c7bf65bb37f2b1f2e6c358d.scope","Id":"es-game-0ec26d115c7bf65bb37f2b1f2e6c358d.scope","InvocationID":"0de5bbff5d3f4ea197dfdaef32852724","LoadState":"loaded","Slice":"games.slice"}}
+
+--- /run/es-game-retirement/active/launcher.json
+{"nonce":"0ec26d115c7bf65bb37f2b1f2e6c358d","process":{"parent":7771,"pid":7773,"start":18987}}
+
+--- /run/es-game-retirement/active/command.json
+{"nonce":"0ec26d115c7bf65bb37f2b1f2e6c358d","sha256":"956b91c5e2209dfcd4db07a8d18b830d08343229a4597ed8a8ffe7eb45accc15"}
+
+--- /run/es-game-retirement/active/request.json
+{"context":{"core":"nestopia","emulator":"retroarch","system":"nes"},"declaration":"rocknix-runemu-v1","es":{"parent":1211,"pid":1312,"start":472},"helper_sha256":"370133328cd6e3955aa10411f36efbac1002028cfa268bb3ffe9370033720bf8","manager":{"boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","cgroup_ns":"cgroup:[4026531835]","hierarchy":{"device":"0:25","id":"31","path":"/sys/fs/cgroup","root":"/","type":"cgroup2"},"mount_ns":"mnt:[4026531832]","pid1_start":7},"nonce":"0ec26d115c7bf65bb37f2b1f2e6c358d","policy_sha256":"455a9a0bf555a1b48787dfc9dcfdf8a42fb2d3f1217ae0cb90249b5c78010c79","schema":"pix-g
+--- state
+HARDCORE=1 OFFLINEPROXY=1 PROXY_ACTIVE=active
+ACTIVE_OWNER=31983b375d397b7e7ae6283e41f611d4 OWNER_PHASE=BUSY OWNER_MODE=disable
+OWNER_PREFERENCE={"enabled":"1","hardcore":"0","was":"1"}
+OP={"action":"disable","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"cd9513bc39644cbcd7372e6922841f1ec1d4d1531174ba9d7d2fd1627561bae5","state":"known","values":{"enabled":"1","hardcore":"1","was":"1"}},"id":"31983b375d397b7e7ae6283e41f611d4","outcome":"busy","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BUSY","queue":{"counts":{"deleted":0,"flushed":0,"other":0,"pending":0,"stale":0},"state":"known","total":0},"schema":1,"terminal":true}
+OWNERS=31983b375d397b7e7ae6283e41f611d4 a701cf59afce394e8a98860c1df8a045 e3a8e3741022ff61140cd9e412a8a2c3 f8c3d84ef13782e20c10d5afd3c00f80 
+TRANSITION=absent
+BROWSER_PERMIT= LINK_ID=a701cf59afce394e8a98860c1df8a045 LINK_CANCELLED=true
+RECOVERY={"boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","generation":null,"id":null,"recovery_remaining_seconds":0,"schema":1,"state":"none"}
+--- end the game
+GAME_GONE=yes
+--- es_log managed launch
+--- tickets after
+TICKET_FILES=
+L3 admitted
+=== 13:47:29 order (a), L4: a second launch
+1 press(es) moved the screen, back on the carousel
+IDLE_AFTER=1s
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/launch-L4.png
+--- tickets before
+TICKET_FILES=
+LAUNCH_HTTP=200
+LAUNCH_SEEN=retroarch RETROARCH_UP=7 RUNEMU_UP=6
+EXEC_LOG=written LAUNCH_ERROR=
+--- runemu journal
+-- No entries --
+--- runemu stderr
+--- es_log managed launch
+--- tickets while running
+TICKET_FILES=/run/es-game-retirement/active/entry.json /run/es-game-retirement/active/launcher.json /run/es-game-retirement/active/command.json /run/es-game-retirement/active/request.json 
+--- /run/es-game-retirement/active/entry.json
+{"exec_argv_sha256":"1bacca167880379bf2aca59b1e652e49eaf85d6196ca18e59cf74ce49806635a","group":{"dev":25,"ino":5678},"invocation":"bcbcb11bf933409bb3c14e974addbf26","nonce":"639e95ef7be1073db673d70064ae2b5f","parent":{"dev":25,"ino":5351},"process":{"parent":8701,"pid":9063,"start":20719},"query":{"ControlGroup":"/games.slice/es-game-639e95ef7be1073db673d70064ae2b5f.scope","Id":"es-game-639e95ef7be1073db673d70064ae2b5f.scope","InvocationID":"bcbcb11bf933409bb3c14e974addbf26","LoadState":"loaded","Slice":"games.slice"}}
+
+--- /run/es-game-retirement/active/launcher.json
+{"nonce":"639e95ef7be1073db673d70064ae2b5f","process":{"parent":8699,"pid":8701,"start":20695}}
+
+--- /run/es-game-retirement/active/command.json
+{"nonce":"639e95ef7be1073db673d70064ae2b5f","sha256":"956b91c5e2209dfcd4db07a8d18b830d08343229a4597ed8a8ffe7eb45accc15"}
+
+--- /run/es-game-retirement/active/request.json
+{"context":{"core":"nestopia","emulator":"retroarch","system":"nes"},"declaration":"rocknix-runemu-v1","es":{"parent":1211,"pid":1312,"start":472},"helper_sha256":"370133328cd6e3955aa10411f36efbac1002028cfa268bb3ffe9370033720bf8","manager":{"boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","cgroup_ns":"cgroup:[4026531835]","hierarchy":{"device":"0:25","id":"31","path":"/sys/fs/cgroup","root":"/","type":"cgroup2"},"mount_ns":"mnt:[4026531832]","pid1_start":7},"nonce":"639e95ef7be1073db673d70064ae2b5f","policy_sha256":"455a9a0bf555a1b48787dfc9dcfdf8a42fb2d3f1217ae0cb90249b5c78010c79","schema":"pix-g
+--- state
+HARDCORE=1 OFFLINEPROXY=1 PROXY_ACTIVE=active
+ACTIVE_OWNER=31983b375d397b7e7ae6283e41f611d4 OWNER_PHASE=BUSY OWNER_MODE=disable
+OWNER_PREFERENCE={"enabled":"1","hardcore":"0","was":"1"}
+OP={"action":"disable","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"cd9513bc39644cbcd7372e6922841f1ec1d4d1531174ba9d7d2fd1627561bae5","state":"known","values":{"enabled":"1","hardcore":"1","was":"1"}},"id":"31983b375d397b7e7ae6283e41f611d4","outcome":"busy","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"BUSY","queue":{"counts":{"deleted":0,"flushed":0,"other":0,"pending":0,"stale":0},"state":"known","total":0},"schema":1,"terminal":true}
+OWNERS=31983b375d397b7e7ae6283e41f611d4 a701cf59afce394e8a98860c1df8a045 e3a8e3741022ff61140cd9e412a8a2c3 f8c3d84ef13782e20c10d5afd3c00f80 
+TRANSITION=absent
+BROWSER_PERMIT= LINK_ID=a701cf59afce394e8a98860c1df8a045 LINK_CANCELLED=true
+RECOVERY={"boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","generation":null,"id":null,"recovery_remaining_seconds":0,"schema":1,"state":"none"}
+--- end the game
+GAME_GONE=yes
+--- es_log managed launch
+--- tickets after
+TICKET_FILES=
+L4 admitted
+=== 13:47:46 S7 (extra): sign-in after the toggle and the HARDCORE change
+DEFAULT_ROUTES=0 LAN_ADDRESS=10.0.2.15
+RESOLVER=nameserver 127.0.0.1
+--- ip route
+10.0.2.0/24 dev eth0 scope link  src 10.0.2.15  metric 100 
+192.0.2.0/24 via 10.0.2.2 dev eth0 
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/signin-S7-open.png
+captured /workspace/tmp/rocknix-session/vm-owed/pl-006-admission/signin-S7-closed.png
+SERVE_STATUS=waiting
+ADDRESS=http://10.0.2.15:8080
+STATUS=waiting
+ON_DEVICE=yes
+EXIT_HINT=SELECT + START
+BROWSER=closed
+OPEN_RC=0 OPEN_SECONDS=0.7
+TICKET_ID=bda30649eb68c27aa947a2ebd54ca116 TICKET_CANCELLED=false
+OWNER_DIR=yes
+WINDOW_PROCS=1 BROWSER=running STATUS=waiting
+UNITS=cloud-signin-window@bda30649eb68c27aa947a2ebd54ca116.service:active:running raofflineproxy-browser-owner@bda30649eb68c27aa947a2ebd54ca116.service:active:running 
+--- cloud_sync.log, cloud_oauth's last lines
+[2026-11-29 08:47:51] [INFO] [cloud_oauth] virtual keyboard ready
+[2026-11-29 08:47:51] [INFO] [cloud_oauth] virtual pointer ready
+[2026-11-29 08:47:51] [INFO] [cloud_oauth] no gamepad found; the sign-in page can only be driven from a phone
+[2026-11-29 08:47:51] [INFO] [cloud_oauth] sign-in window opened for dropbox
+--- state with the window admitted
+HARDCORE=1 OFFLINEPROXY=1 PROXY_ACTIVE=inactive
+ACTIVE_OWNER=bda30649eb68c27aa947a2ebd54ca116 OWNER_PHASE=PAUSED OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"1","hardcore":"1","was":"1"}
+OP={"action":"browser-pause","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"cd9513bc39644cbcd7372e6922841f1ec1d4d1531174ba9d7d2fd1627561bae5","state":"known","values":{"enabled":"1","hardcore":"1","was":"1"}},"id":"bda30649eb68c27aa947a2ebd54ca116","outcome":"pending","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"PAUSED","queue":{"counts":{"deleted":0,"flushed":0,"other":0,"pending":0,"stale":0},"state":"known","total":0},"schema":1,"terminal":false}
+OWNERS=31983b375d397b7e7ae6283e41f611d4 a701cf59afce394e8a98860c1df8a045 bda30649eb68c27aa947a2ebd54ca116 e3a8e3741022ff61140cd9e412a8a2c3 f8c3d84ef13782e20c10d5afd3c00f80 
+TRANSITION=present
+BROWSER_PERMIT=attached LINK_ID=bda30649eb68c27aa947a2ebd54ca116 LINK_CANCELLED=false
+RECOVERY={"boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","generation":"9077df942cd4e3388f2e3458494b6088","id":"bda30649eb68c27aa947a2ebd54ca116","recovery_remaining_seconds":1371,"schema":1,"state":"pending"}
+--- close (ES's) and cancel
+CLOSE_RC=0
+OP_TERMINAL_AFTER_CLOSE=true
+OP={"action":"browser-pause","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"cd9513bc39644cbcd7372e6922841f1ec1d4d1531174ba9d7d2fd1627561bae5","state":"known","values":{"enabled":"1","hardcore":"1","was":"1"}},"id":"bda30649eb68c27aa947a2ebd54ca116","outcome":"restored","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"RESTORED","queue":{"counts":{"deleted":0,"flushed":0,"other":0,"pending":0,"stale":0},"state":"known","total":0},"schema":1,"terminal":true}
+CANCEL_RC=0
+WINDOW_PROCS=0 LEFT_AUTHORIZE=0 LEFT_SERVE=0
+--- state after
+HARDCORE=1 OFFLINEPROXY=1 PROXY_ACTIVE=active
+ACTIVE_OWNER=bda30649eb68c27aa947a2ebd54ca116 OWNER_PHASE=RESTORED OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"1","hardcore":"1","was":"1"}
+OP={"action":"browser-pause","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"cd9513bc39644cbcd7372e6922841f1ec1d4d1531174ba9d7d2fd1627561bae5","state":"known","values":{"enabled":"1","hardcore":"1","was":"1"}},"id":"bda30649eb68c27aa947a2ebd54ca116","outcome":"restored","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"RESTORED","queue":{"counts":{"deleted":0,"flushed":0,"other":0,"pending":0,"stale":0},"state":"known","total":0},"schema":1,"terminal":true}
+OWNERS=31983b375d397b7e7ae6283e41f611d4 a701cf59afce394e8a98860c1df8a045 bda30649eb68c27aa947a2ebd54ca116 e3a8e3741022ff61140cd9e412a8a2c3 f8c3d84ef13782e20c10d5afd3c00f80 
+TRANSITION=absent
+BROWSER_PERMIT=revoked LINK_ID=bda30649eb68c27aa947a2ebd54ca116 LINK_CANCELLED=true
+RECOVERY={"boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","generation":"9077df942cd4e3388f2e3458494b6088","id":"bda30649eb68c27aa947a2ebd54ca116","recovery_remaining_seconds":0,"schema":1,"state":"none"}
+S7 admitted
+down: owned QEMU exited (pid 3365954)
+PL-006 on ab3dc40407 build 29 (BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983), edited lifecycle_observe and lifecycle_owner mounted; HARDCORE MODE writer: set_setting
+  S1: admitted
+  S2: admitted
+  S3: admitted
+  S4: admitted
+  S5: admitted
+  S6: admitted
+  S8: admitted
+  S7: admitted
+  toggle on after a sign-in and a change (H6): enabled; off: busy
+launches (runemu.sh admission): L1 admitted, L2 admitted, L3 admitted, L4 admitted
+VERDICT: PASS -- every sign-in after a HARDCORE MODE change was admitted (S3, S5 before the reboot; S8 after it), and the toggle after a sign-in and a change.
+=== 13:48:08 done

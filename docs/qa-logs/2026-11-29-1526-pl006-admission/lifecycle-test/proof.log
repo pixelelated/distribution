@@ -1,0 +1,27 @@
+up: a (pid 3407312, ssh :10022, serial /tmp/rocknix-qemu-serial.sock, mac 52:54:00:52:4E:58)
+ready: a on ab3dc40407 over ssh :10022 (answered after 0s)
+=== 13:48:59 BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983
+=== 13:49:19 control: the image's lifecycle modules
+CONTROL_RC=1
+=== 13:49:28 reboot
+=== 13:50:09 rebooted: cab846a2-6091-4e2c-b245-ff8f4ee6b6fe -> 21b4e814-9ae9-41e9-9b99-a4b8fcb20c84; the edited modules over the image's
+PL006_IMAGE_lifecycle_observe=/usr/lib/python3.14/site-packages/raofflineproxy/lifecycle_observe.pyc b22c4358421635a9
+PL006_MOUNTED_lifecycle_observe=804a0b2eed8cefa3
+PL006_IMAGE_lifecycle_owner=/usr/lib/python3.14/site-packages/raofflineproxy/lifecycle_owner.pyc 7e1861537341432e
+PL006_MOUNTED_lifecycle_owner=bbf20716fa649a6b
+PL006_OBSERVE_ADMISSION=yes
+PL006_SUBMIT_ADMISSION=yes
+PL006_PROXY_PROCS=0
+=== 13:50:10 fixed: every check
+FIXED_RC=0
+down: owned QEMU exited (pid 3407312)
+PL-006 lifecycle test on build 29 (BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983); edited modules 390145a53b995519 3f3028c03c8d8e01 
+control (image's modules): rc 1
+  FAIL  PL-006: after a HARDCORE MODE change, the next enable is admitted and finishes (submit rc 75)
+  FAILED
+  checks: 22 PASS, 1 FAIL
+fixed (edited modules): rc 0
+  PASS  PL-006: after a HARDCORE MODE change, the next enable is admitted and finishes (submit rc 0)
+  PASSED
+  checks: 23 PASS, 0 FAIL
+=== 13:50:23 done

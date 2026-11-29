@@ -38,7 +38,20 @@ check() {
     else
         printf 'FAIL  %s\n' "$label" >&2
         failed=1
+        # A FAIL says what the guest held, since vm-qa takes the guest down
+        # after the suite (#1503: run 17's last check failed with nothing to
+        # read). Values in the journal lines are masked.
+        diagnose >&2
     fi
+}
+diagnose() {
+    printf '  state: owner %s pid %s job "%s"; %s %s; flags %s; marker %s\n' \
+        "$(systemctl show "$owner" -p ActiveState --value)" "$(systemctl show "$owner" -p MainPID --value)" \
+        "$(systemctl show "$owner" -p Job --value)" "$unit" "$(systemctl show "$unit" -p ActiveState --value)" \
+        "$("$lifecycle" flags 2>&1 | tr '\n' ' ')" "$( { [ -e "$marker" ] || [ -L "$marker" ]; } && echo present || echo absent)"
+    [ -f "$pointer" ] && printf '  pointer: %s\n' "$(head -c 400 "$pointer" | tr '\n' ' ')"
+    journalctl -u "$owner" -u "$unit" -n 30 --no-pager -o short-monotonic 2>&1 |
+        sed -E 's/((token|key|passw[a-z]*|psk|user)[=:])[^ ]*/\1***/Ig; s/^/  journal: /'
 }
 
 [ "$(id -u)" = 0 ] || cannot_run 'the QA guest SSH session needs root'
@@ -495,12 +508,53 @@ retry_id=$(python3 -c 'import secrets; print(secrets.token_hex(16))') || cannot_
 retry_rc=0
 "$ctl" toggle disable --operation "$retry_id" --boot "$boot" > "$work/retry.out" 2>&1 || retry_rc=$?
 retry_disabled() {
-    [ "$retry_rc" = 0 ] || return 1
+    # One line per condition, so a FAIL says which (#1503).
+    local op f st
+    [ "$retry_rc" = 0 ] || { echo "  why: the submit ended rc $retry_rc" >&2; return 1; }
     owned_id=$retry_id
-    wait_owner_stopped && operation "$retry_id" | jq -e '.ownership == "current" and .terminal and .outcome == "disabled"' >/dev/null &&
-        [ "$(flags)" = "0|$saved_hardcore|-" ] && [ "$(property "$unit" ActiveState)" = inactive ] && ! exists "$marker"
+    wait_owner_stopped || { echo "  why: the owner had not stopped 40 s after the submit" >&2; return 1; }
+    op=$(operation "$retry_id") || { echo "  why: the operation could not be read" >&2; return 1; }
+    jq -e '.ownership == "current" and .terminal and .outcome == "disabled"' <<< "$op" >/dev/null ||
+        { echo "  why: the operation is $(jq -c '{ownership, terminal, outcome, phase}' <<< "$op" 2>&1)" >&2; return 1; }
+    f=$(flags); [ "$f" = "0|$saved_hardcore|-" ] || { echo "  why: the flags are $f, not 0|$saved_hardcore|-" >&2; return 1; }
+    st=$(property "$unit" ActiveState); [ "$st" = inactive ] || { echo "  why: $unit is $st, not inactive" >&2; return 1; }
+    ! exists "$marker" || { echo "  why: the marker is still there" >&2; return 1; }
 }
 check "#1467: a later disable commits and restores hardcore once writes are possible (submit rc $retry_rc)" retry_disabled
+
+# #1526 PL-006: HARDCORE MODE is the interface's own setting, written by
+# set_setting outside any operation. Changed after the finished disable
+# above, it made that disable unfinished for good: observe() compared the
+# live flags with the ones the disable recorded, and submit() answered 75 to
+# every later enable, disable and sign-in until a reboot. The enable after
+# the change must be admitted and finish; a disable and the old value then
+# put the guest back as this case found it.
+hc_before=$(get_setting global.retroachievements.hardcore)
+case "$hc_before" in 0) hc_other=1 ;; 1) hc_other=0 ;; *) cannot_run "PL-006 cannot read HARDCORE MODE (got '$hc_before')" ;; esac
+set_setting global.retroachievements.hardcore "$hc_other"
+[ "$(get_setting global.retroachievements.hardcore)" = "$hc_other" ] || cannot_run 'PL-006 could not change HARDCORE MODE'
+pl6_id=$(python3 -c 'import secrets; print(secrets.token_hex(16))') || cannot_run 'PL-006 cannot allocate a request ID'
+pl6_rc=0
+"$ctl" toggle enable --operation "$pl6_id" --boot "$boot" > "$work/pl006.out" 2>&1 || pl6_rc=$?
+pl6_enabled() {
+    local op
+    [ "$pl6_rc" = 0 ] || { echo "  why: the enable was answered rc $pl6_rc$([ "$pl6_rc" = 75 ] && echo ': the finished disable was read as unfinished')" >&2; return 1; }
+    owned_id=$pl6_id
+    wait_owner_stopped || { echo "  why: the owner had not stopped 40 s after the submit" >&2; return 1; }
+    op=$(operation "$pl6_id") || { echo "  why: the operation could not be read" >&2; return 1; }
+    jq -e '.ownership == "current" and .terminal and .outcome == "enabled"' <<< "$op" >/dev/null ||
+        { echo "  why: the operation is $(jq -c '{ownership, terminal, outcome, phase}' <<< "$op" 2>&1)" >&2; return 1; }
+}
+check "PL-006: after a HARDCORE MODE change, the next enable is admitted and finishes (submit rc $pl6_rc)" pl6_enabled
+if [ "$pl6_rc" = 0 ]; then
+    back_id=$(python3 -c 'import secrets; print(secrets.token_hex(16))') || cannot_run 'PL-006 cannot allocate a request ID'
+    back_rc=0
+    "$ctl" toggle disable --operation "$back_id" --boot "$boot" > "$work/pl006-back.out" 2>&1 || back_rc=$?
+    owned_id=$back_id
+    [ "$back_rc" = 0 ] && wait_owner_stopped || check "PL-006: the disable that puts the guest back (submit rc $back_rc)" false
+fi
+set_setting global.retroachievements.hardcore "$hc_before"
+[ "$(get_setting global.retroachievements.hardcore)" = "$hc_before" ] || check 'PL-006: HARDCORE MODE is back to its value before the case' false
 exit "$failed"
 GUEST
 

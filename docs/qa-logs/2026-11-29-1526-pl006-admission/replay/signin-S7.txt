@@ -1,0 +1,40 @@
+SERVE_STATUS=waiting
+ADDRESS=http://10.0.2.15:8080
+STATUS=waiting
+ON_DEVICE=yes
+EXIT_HINT=SELECT + START
+BROWSER=closed
+OPEN_RC=0 OPEN_SECONDS=0.7
+TICKET_ID=bda30649eb68c27aa947a2ebd54ca116 TICKET_CANCELLED=false
+OWNER_DIR=yes
+WINDOW_PROCS=1 BROWSER=running STATUS=waiting
+UNITS=cloud-signin-window@bda30649eb68c27aa947a2ebd54ca116.service:active:running raofflineproxy-browser-owner@bda30649eb68c27aa947a2ebd54ca116.service:active:running 
+--- cloud_sync.log, cloud_oauth's last lines
+[2026-11-29 08:47:51] [INFO] [cloud_oauth] virtual keyboard ready
+[2026-11-29 08:47:51] [INFO] [cloud_oauth] virtual pointer ready
+[2026-11-29 08:47:51] [INFO] [cloud_oauth] no gamepad found; the sign-in page can only be driven from a phone
+[2026-11-29 08:47:51] [INFO] [cloud_oauth] sign-in window opened for dropbox
+--- state with the window admitted
+HARDCORE=1 OFFLINEPROXY=1 PROXY_ACTIVE=inactive
+ACTIVE_OWNER=bda30649eb68c27aa947a2ebd54ca116 OWNER_PHASE=PAUSED OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"1","hardcore":"1","was":"1"}
+OP={"action":"browser-pause","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"cd9513bc39644cbcd7372e6922841f1ec1d4d1531174ba9d7d2fd1627561bae5","state":"known","values":{"enabled":"1","hardcore":"1","was":"1"}},"id":"bda30649eb68c27aa947a2ebd54ca116","outcome":"pending","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"PAUSED","queue":{"counts":{"deleted":0,"flushed":0,"other":0,"pending":0,"stale":0},"state":"known","total":0},"schema":1,"terminal":false}
+OWNERS=31983b375d397b7e7ae6283e41f611d4 a701cf59afce394e8a98860c1df8a045 bda30649eb68c27aa947a2ebd54ca116 e3a8e3741022ff61140cd9e412a8a2c3 f8c3d84ef13782e20c10d5afd3c00f80 
+TRANSITION=present
+BROWSER_PERMIT=attached LINK_ID=bda30649eb68c27aa947a2ebd54ca116 LINK_CANCELLED=false
+RECOVERY={"boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","generation":"9077df942cd4e3388f2e3458494b6088","id":"bda30649eb68c27aa947a2ebd54ca116","recovery_remaining_seconds":1371,"schema":1,"state":"pending"}
+--- close (ES's) and cancel
+CLOSE_RC=0
+OP_TERMINAL_AFTER_CLOSE=true
+OP={"action":"browser-pause","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"cd9513bc39644cbcd7372e6922841f1ec1d4d1531174ba9d7d2fd1627561bae5","state":"known","values":{"enabled":"1","hardcore":"1","was":"1"}},"id":"bda30649eb68c27aa947a2ebd54ca116","outcome":"restored","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"RESTORED","queue":{"counts":{"deleted":0,"flushed":0,"other":0,"pending":0,"stale":0},"state":"known","total":0},"schema":1,"terminal":true}
+CANCEL_RC=0
+WINDOW_PROCS=0 LEFT_AUTHORIZE=0 LEFT_SERVE=0
+--- state after
+HARDCORE=1 OFFLINEPROXY=1 PROXY_ACTIVE=active
+ACTIVE_OWNER=bda30649eb68c27aa947a2ebd54ca116 OWNER_PHASE=RESTORED OWNER_MODE=browser-pause
+OWNER_PREFERENCE={"enabled":"1","hardcore":"1","was":"1"}
+OP={"action":"browser-pause","boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","flags":{"revision":"cd9513bc39644cbcd7372e6922841f1ec1d4d1531174ba9d7d2fd1627561bae5","state":"known","values":{"enabled":"1","hardcore":"1","was":"1"}},"id":"bda30649eb68c27aa947a2ebd54ca116","outcome":"restored","owner_result":{"ExecMainCode":"0","ExecMainStatus":"0","Result":"success"},"ownership":"current","phase":"RESTORED","queue":{"counts":{"deleted":0,"flushed":0,"other":0,"pending":0,"stale":0},"state":"known","total":0},"schema":1,"terminal":true}
+OWNERS=31983b375d397b7e7ae6283e41f611d4 a701cf59afce394e8a98860c1df8a045 bda30649eb68c27aa947a2ebd54ca116 e3a8e3741022ff61140cd9e412a8a2c3 f8c3d84ef13782e20c10d5afd3c00f80 
+TRANSITION=absent
+BROWSER_PERMIT=revoked LINK_ID=bda30649eb68c27aa947a2ebd54ca116 LINK_CANCELLED=true
+RECOVERY={"boot":"2cdd106b-211d-41c3-86df-96a5d4862e83","generation":"9077df942cd4e3388f2e3458494b6088","id":"bda30649eb68c27aa947a2ebd54ca116","recovery_remaining_seconds":0,"schema":1,"state":"none"}
