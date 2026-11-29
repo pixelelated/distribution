@@ -128,7 +128,9 @@ say "seed what older builds left that the new one reads differently (#1455 crite
 # checks do not depend on which build the previous image is: the retired
 # cloud move's record (interrupted at its saves stage) and the cloud's
 # layout marker; the dropped LAYOUT_KEEP key; legacy and missing system.cfg
-# keys; an ES collection list saved under the old spaced default; and the
+# keys; an ES collection list saved under the old spaced default; a game set
+# to start at boot as every build before the launch policy stored it (path
+# and command, no proof: #1518); and the
 # rules file with a rule of the owner's own above the catch-all. ES is
 # stopped first so it cannot rewrite es_settings.cfg from memory on the
 # way down. The marker is only left alone here: the new build reads it for
@@ -148,6 +150,10 @@ sed -i '/^LAYOUT_KEEP=/d' "$CONF" && printf 'LAYOUT_KEEP="1"\n' >> "$CONF"
 sed -i -E '/retroachievements[.]sound/d; /^rocknix[.]sway[.]hide_cursor=/d; /^ngpc[.]inte[r]?gerscale=/d; /^wifi[.]country=/d' "$SYSCFG"
 printf 'global.retroachievements.soundenable=1\nnes.retroachievements.soundenable=0\nngpc.intergerscale=1\n' >> "$SYSCFG"
 systemctl stop essway
+mkdir -p /storage/roms/nes
+head -c 40976 /dev/zero > /storage/roms/nes/Rehearsal.nes && printf 'NES\032' | dd of=/storage/roms/nes/Rehearsal.nes conv=notrunc 2>/dev/null
+sed -i '/^global[.]bootgame[.]/d' "$SYSCFG"
+printf '%s\n' 'global.bootgame.path=/storage/roms/nes/Rehearsal.nes' 'global.bootgame.cmd=/usr/bin/runemu.sh /storage/roms/nes/Rehearsal.nes -Pnes --core=nestopia --emulator=retroarch --controllers="%CONTROLLERSCONFIG%"' >> "$SYSCFG"
 mkdir -p "${ESCFG%/*}"
 [ -s "$ESCFG" ] || printf '<?xml version="1.0"?>\n<config>\n</config>\n' > "$ESCFG"
 sed -i '/name="CollectionSystemsAuto"/d' "$ESCFG"
@@ -162,6 +168,8 @@ MIGREC0=$(ssha "sha256sum $MIGREC 2>/dev/null | cut -d' ' -f1")
 ssha "cat $SYSCFG" > "$OUT/system.cfg-before" 2>>"$LOG"
 check "older-state seeds in place before the update" "$(ssha "[ -n \"\$(rclone cat ${REM0}Rehearsal/.layout 2>/dev/null)\" ] && echo layout; grep -c '^LAYOUT_KEEP=\"1\"\$' $CONFPATH; grep -c 'retroachievements[.]soundenable=' $SYSCFG; grep -c 'CollectionSystemsAuto\" value=\"favorites\"' $ESCFG; head -1 $RULES" | tr '\n' '|')" "layout|1|2|1|$OWNER_RULE|"
 check "the seeded migration record is readable before the update" "$([ ${#MIGREC0} = 64 ] && echo yes)" "yes"
+BOOT_READ="grep -c '^global[.]bootgame[.]path=/storage/roms/nes/Rehearsal[.]nes\$' $SYSCFG; grep -c '^global[.]bootgame[.]cmd=/usr/bin/runemu[.]sh ' $SYSCFG; grep -c '^global[.]bootgame[.]retirement=.' $SYSCFG"
+check "a boot game stored with no proof before the update (#1518)" "$(ssha "$BOOT_READ" | tr '\n' '|')" "1|1|0|"
 # Each check below that expects the update to change something is first
 # read before the update: a value that already matches would make the check
 # unable to fail, which is said (NOTE), not passed over in silence.
@@ -218,11 +226,18 @@ ssha "cat $SYSCFG" > "$OUT/system.cfg-after" 2>>"$LOG"
 # reads 1 (2026-11-25).
 # One removal is upstream's on purpose: post-update deletes
 # system.suspend.dpms on every update (104a4d14ff), which loses an owner's
-# opt-in (#1457). It is named here rather than counted, and only it.
-check "every system.cfg line from before the update kept (but system.suspend.dpms, #1457)" "$([ -s "$OUT/system.cfg-before" ] && [ -s "$OUT/system.cfg-after" ] && grep -vxF -f <(grep -v '^[[:space:]]*$' "$OUT/system.cfg-after") <(grep -v -e '^[[:space:]]*$' -e '^system[.]suspend[.]dpms=' "$OUT/system.cfg-before") | wc -l)" "0"
+# opt-in (#1457). It is named here rather than counted, and only it. The
+# boot game's command is the other: the new build seals it again and writes
+# the command it made (#1518), checked below.
+check "every system.cfg line from before the update kept (but system.suspend.dpms, #1457, and the boot game's command, #1518)" "$([ -s "$OUT/system.cfg-before" ] && [ -s "$OUT/system.cfg-after" ] && grep -vxF -f <(grep -v '^[[:space:]]*$' "$OUT/system.cfg-after") <(grep -v -e '^[[:space:]]*$' -e '^system[.]suspend[.]dpms=' -e '^global[.]bootgame[.]cmd=' "$OUT/system.cfg-before") | wc -l)" "0"
 check "legacy soundenable migrated, the old keys kept" "$(ssha "$SOUND_READ")" "$SOUND_WANT"
 check "missing hide_cursor appended" "$(ssha "$CURSOR_READ")" "1"
 check "ES collection list saved under the old default kept" "$(ssha "grep -c 'CollectionSystemsAuto\" value=\"favorites\"' $ESCFG")" "1"
+# The new build seals the boot game once its systems have loaded, which can
+# be after storage is ready: wait for the proof, up to 90 s, then read.
+for i in $(seq 1 45); do [ "$(ssha "grep -c '^global[.]bootgame[.]retirement=.' $SYSCFG")" = 1 ] && break; sleep 2; done
+check "a boot game stored with no proof is sealed again for the next boot, path kept (#1518)" "$(ssha "grep -c '^global[.]bootgame[.]path=/storage/roms/nes/Rehearsal[.]nes\$' $SYSCFG; grep -c '^global[.]bootgame[.]cmd=/usr/bin/runemu[.]sh /storage/roms/nes/Rehearsal[.]nes ' $SYSCFG; grep '^global[.]bootgame[.]retirement=' $SYSCFG | grep -c 'pix-startup-launch-declaration-v1'" | tr '\n' '|')" "1|1|1|"
+check "and its old command was not started at the first boot (#1518)" "$(ssha "pgrep -f 'retroarc[h] -L' | wc -l")" "0"
 echo "system.cfg after: ngpc.integerscale $(grep -c '^ngpc[.]integerscale=' "$OUT/system.cfg-after"), wifi.country $(grep -c '^wifi[.]country=' "$OUT/system.cfg-after") (no merge of new defaults is expected)" | tee -a "$LOG"
 say "a saves backup on the updated guest, over the older state"
 BKRC=$(ssha 'cloud_backup --saves-only >/dev/null 2>&1; echo $?'); echo "cloud_backup --saves-only rc: $BKRC" | tee -a "$LOG"
