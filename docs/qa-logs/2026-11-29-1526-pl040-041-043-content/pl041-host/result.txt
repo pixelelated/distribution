@@ -1,0 +1,2 @@
+old: BIOS read as absent -> the restore goes on without it (fail-open)
+new: the content root could not be listed (rc 5) -> the restore refuses: couldn't be read

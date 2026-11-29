@@ -1,0 +1,71 @@
+running: webdav /home/max/.cache/rocknix-cloud-qa/data port 9010 (10 files)
+up: a (pid 3615592, ssh :10022, serial /tmp/rocknix-qemu-serial.sock, mac 52:54:00:52:4E:58)
+ready: a on ab3dc40407 over ssh :10022 (answered after 0s)
+=== 14:23:15 BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983
+OK=qa-dav
+CREATE_RC=0
+ACTIVE=qa-dav:
+FOLDER_CONTEXT_ID_LEN=64
+OK /vm-pl040/Content
+SET_CONTENT_RC=0
+CONTENT_REMOTE="/vm-pl040/Content"
+LOCAL gb=1 bios=1 gba=absent
+SCRIPT=old 02aea2266cbf34a9
+OK 2 selected
+SET_SYSTEMS_RC=0
+SELECTION_FILE=gb gba 
+SCAN: bios|34|1|11|2|0|23|0
+SCAN: gb|11|1|11|0|0|0|0
+SCAN: gba|10|1|0|1|0|10|0
+SCAN_RC=0
+gb|sync|0|0
+PREVIEW_RC=0
+--- plan
+plan2 1795962198 664fbd871bc7ce545f24f0e27a90836cc2a3f7cc751cc37f814ca6c5c4130bf1 roms
+gb|sync|0|0
+gba|none|0|0
+--- log
+APPLY: Matching gb to the cloud...
+APPLY: Nothing to remove from gba: it already matches the cloud.
+APPLY_RC=0
+SELECTED: Couldn't finish restoring gba: couldn't find your cloud folder.
+SELECTED: >>> why COULDN'T FIND YOUR CLOUD FOLDER
+SELECTED: Restoring bios from the cloud...
+SELECTED: Couldn't finish restoring bios: couldn't find your cloud folder.
+SELECTED: >>> why COULDN'T FIND YOUR CLOUD FOLDER
+SELECTED_RC=3
+SCRIPT=new d78286e1ab96140c
+OK 2 selected
+SET_SYSTEMS_RC=0
+SELECTION_FILE=gb gba 
+SCAN: bios|11|1|11|0|0|0|0
+SCAN: gb|11|1|11|0|0|0|0
+SCAN: gba|10|1|0|1|0|10|0
+SCAN_RC=0
+gb|sync|0|0
+PREVIEW_RC=0
+--- plan
+plan2 1795962201 664fbd871bc7ce545f24f0e27a90836cc2a3f7cc751cc37f814ca6c5c4130bf1 roms
+gb|sync|0|0
+gba|none|0|0
+--- log
+APPLY: Matching gb to the cloud...
+APPLY: Nothing to remove from gba: this device has no gba folder.
+APPLY_RC=0
+SELECTED: Couldn't finish restoring gba: couldn't find your cloud folder.
+SELECTED: >>> why COULDN'T FIND YOUR CLOUD FOLDER
+SELECTED: Restoring bios from the cloud...
+SELECTED: Couldn't finish restoring bios: couldn't find your cloud folder.
+SELECTED: >>> why COULDN'T FIND YOUR CLOUD FOLDER
+SELECTED_RC=3
+down: owned QEMU exited (pid 3615592)
+PL-040/041/043 on build 29 (BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983); edited cloud_content_restore d78286e1ab96140c
+old:
+  PL-043 scan, bios line: bios|34|1|11|2|0|23|0  (field 5 = cloud files not on this device)
+  PL-040 apply, gba: Nothing to remove from gba: it already matches the cloud.
+  PL-041 --selected with the root unlistable: rc 3; Couldn't finish restoring gba: couldn't find your cloud folder. >>> why COULDN'T FIND YOUR CLOUD FOLDER Restoring bios from the cloud... Couldn't finish restoring bios: couldn't find your cloud folder. >>> why COULDN'T FIND YOUR CLOUD FOLDER 
+new:
+  PL-043 scan, bios line: bios|11|1|11|0|0|0|0  (field 5 = cloud files not on this device)
+  PL-040 apply, gba: Nothing to remove from gba: this device has no gba folder.
+  PL-041 --selected with the root unlistable: rc 3; Couldn't finish restoring gba: couldn't find your cloud folder. >>> why COULDN'T FIND YOUR CLOUD FOLDER Restoring bios from the cloud... Couldn't finish restoring bios: couldn't find your cloud folder. >>> why COULDN'T FIND YOUR CLOUD FOLDER 
+=== 14:23:24 done

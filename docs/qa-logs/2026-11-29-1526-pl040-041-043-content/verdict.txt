@@ -1,0 +1,9 @@
+PL-040/041/043 on build 29 (BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983); edited cloud_content_restore d78286e1ab96140c
+old:
+  PL-043 scan, bios line: bios|34|1|11|2|0|23|0  (field 5 = cloud files not on this device)
+  PL-040 apply, gba: Nothing to remove from gba: it already matches the cloud.
+  PL-041 --selected with the root unlistable: rc 3; Couldn't finish restoring gba: couldn't find your cloud folder. >>> why COULDN'T FIND YOUR CLOUD FOLDER Restoring bios from the cloud... Couldn't finish restoring bios: couldn't find your cloud folder. >>> why COULDN'T FIND YOUR CLOUD FOLDER 
+new:
+  PL-043 scan, bios line: bios|11|1|11|0|0|0|0  (field 5 = cloud files not on this device)
+  PL-040 apply, gba: Nothing to remove from gba: this device has no gba folder.
+  PL-041 --selected with the root unlistable: rc 3; Couldn't finish restoring gba: couldn't find your cloud folder. >>> why COULDN'T FIND YOUR CLOUD FOLDER Restoring bios from the cloud... Couldn't finish restoring bios: couldn't find your cloud folder. >>> why COULDN'T FIND YOUR CLOUD FOLDER 

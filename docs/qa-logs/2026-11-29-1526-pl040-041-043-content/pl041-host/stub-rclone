@@ -1,0 +1,4 @@
+#!/bin/sh
+# stub: every listing fails as a cloud that stopped answering (rclone exit 5)
+echo "stub rclone $*" >> "/workspace/tmp/rocknix-session/pl-041-host/calls.log"
+exit 5
