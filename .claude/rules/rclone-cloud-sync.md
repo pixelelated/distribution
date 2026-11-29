@@ -252,9 +252,13 @@ seeded from the `/usr/config/*.defaults` templates:
   so a nested path is deleted there. A full run hides this -- phase 2 re-uploads
   moments later -- but a `--saves-only` run (or `BACKUPFILE_BACKUP_OPTION="no"`)
   deletes the archives and puts nothing back. `cloud_backup` warns when either the
-  settings folder or the content folder is nested in the saves folder; `cloud_setup`
-  refuses a one-level saves folder where it is typed and derives `<parent>/Backups` and
-  `<parent>/Content` beside a deeper one; `cloud_sync_helper` derives no content folder
+  settings folder or the content folder is nested in the saves folder; the three
+  folders are chosen separately and nothing derives one from another (D-CLOUD-175);
+  `cloud_setup --set-syncpath` refuses a one-part saves folder on a bucket remote, whose
+  replaced copies would need a second bucket (#1526 PL-015, from the fix branch on; the
+  earlier refusal of any one-level folder was lost when folder choice moved to
+  `cloud_remote set-folder`), and the restore and backup list a one-part folder already
+  stored correctly; `cloud_sync_helper` derives no content folder
   for a top-level saves folder on an upgraded config (`CONTENT_REMOTE` is written empty,
   the remote's root, for the owner to set) -- #307 PL-015, D-CLOUD-143's neighbours.
 

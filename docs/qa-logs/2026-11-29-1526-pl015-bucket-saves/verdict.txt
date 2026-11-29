@@ -1,0 +1,15 @@
+PL-015 on build 29 (BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983); edited 07384880aa31f456  cloud_restore.new f9df0ea824f8399b  cloud_setup.new 
+the image's setter accepted qa-pl015: CONF: SAVES_REMOTE="qa-pl015"
+old cloud_restore: rc 0; SAVE=absent
+  OUT: Nothing to restore yet.
+  OUT: >>> offer create-saves-folder|qa-pl015
+  OUT: Game saves: COMPLETED
+new cloud_restore: rc 0; SAVE=present the cloud's bytes
+  OUT: Game saves: COMPLETED
+edited setter, qa-pl015: rc 1
+  SETTER: This provider keeps things in buckets, and a saves folder can't be a whole bucket.
+  SETTER: Try qa-pl015/Saves.
+  CONF: SAVES_REMOTE="qa-pl015"
+edited setter, qa-pl015/Saves: rc 0
+  SETTER: OK qa-pl015/Saves
+  CONF: SAVES_REMOTE="qa-pl015/Saves"

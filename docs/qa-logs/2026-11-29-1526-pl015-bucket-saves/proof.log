@@ -1,0 +1,60 @@
+running: s3 rocknix-cloud-qa port 9012
+=== 13:50:32 the cloud: gb/PL015.srm gb/ 
+up: a (pid 3417319, ssh :10022, serial /tmp/rocknix-qemu-serial.sock, mac 52:54:00:52:4E:58)
+ready: a on ab3dc40407 over ssh :10022 (answered after 0s)
+=== 13:51:16 BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983
+GUEST_RCLONE=rclone v1.76.0
+GUEST_UPTIME=19.10
+SYNC_STARTUP= SYNC_GAMEEXIT=
+CLOUD_SYNC_CONF=present
+SAVES_REMOTE="/pixelelated/Saves"
+SETTINGS_REMOTE="/pixelelated/Backups"
+CONTENT_REMOTE="/pixelelated/Content"
+RCLONE_CONF=absent
+OK=qa-s3
+CREATE_RC=0
+CREATE_SECTION=present
+CREATE_directory_markers = true
+=== 13:51:18 the image's setter: SAVES_REMOTE=qa-pl015
+SETTER: OK qa-pl015
+SETSAVES_RC=0
+CONF: SAVES_REMOTE="qa-pl015"
+=== 13:51:19 control: the image's cloud_restore, the startup restore
+SCRIPT=old cloud_restore 041740d9f633d76a
+OUT: Nothing to restore yet.
+OUT: >>> offer create-saves-folder|qa-pl015
+OUT: Game saves: COMPLETED
+RESTORE_RC=0
+SAVE=absent
+=== 13:51:19 the edited cloud_restore, the same restore
+SCRIPT=new cloud_restore 07384880aa31f456
+OUT: Game saves: COMPLETED
+RESTORE_RC=0
+SAVE=present PL015-cloud-1795960232
+=== 13:51:20 the edited setter: qa-pl015, then qa-pl015/Saves
+SCRIPT=new cloud_setup f9df0ea824f8399b
+SETTER: This provider keeps things in buckets, and a saves folder can't be a whole bucket.
+SETTER: Try qa-pl015/Saves.
+SETSAVES_RC=1
+CONF: SAVES_REMOTE="qa-pl015"
+SETTER: OK qa-pl015/Saves
+SETSAVES_RC=0
+CONF: SAVES_REMOTE="qa-pl015/Saves"
+down: owned QEMU exited (pid 3417319)
+=== 13:51:21 bucket qa-pl015 removed
+PL-015 on build 29 (BUILD_ID ab3dc4040700d779ac3e99fd2265ee86b34ba983); edited 07384880aa31f456  cloud_restore.new f9df0ea824f8399b  cloud_setup.new 
+the image's setter accepted qa-pl015: CONF: SAVES_REMOTE="qa-pl015"
+old cloud_restore: rc 0; SAVE=absent
+  OUT: Nothing to restore yet.
+  OUT: >>> offer create-saves-folder|qa-pl015
+  OUT: Game saves: COMPLETED
+new cloud_restore: rc 0; SAVE=present the cloud's bytes
+  OUT: Game saves: COMPLETED
+edited setter, qa-pl015: rc 1
+  SETTER: This provider keeps things in buckets, and a saves folder can't be a whole bucket.
+  SETTER: Try qa-pl015/Saves.
+  CONF: SAVES_REMOTE="qa-pl015"
+edited setter, qa-pl015/Saves: rc 0
+  SETTER: OK qa-pl015/Saves
+  CONF: SAVES_REMOTE="qa-pl015/Saves"
+=== 13:51:21 done
