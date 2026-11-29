@@ -68,11 +68,13 @@ head -c 200000 /dev/urandom > /storage/roms/savestates/nes/Rehearsal.state1
 head -c 100000 /dev/urandom > /storage/roms/savestates/nes/Rehearsal.state2
 head -c 8192   /dev/urandom > /storage/roms/nes/Rehearsal.srm
 echo rehearsal-marker > /storage/.config/rehearsal-marker
-set_setting rehearsal.marker '"$WANT"'; sync' >>"$LOG" 2>&1
+set_setting rehearsal.marker '"$WANT"'; set_setting system.suspend.dpms 1; sync' >>"$LOG" 2>&1
 SUMS0=$(ssha 'cd /storage/roms && sha256sum savestates/nes/Rehearsal.state.auto savestates/nes/Rehearsal.state1 savestates/nes/Rehearsal.state2 nes/Rehearsal.srm'); echo "$SUMS0" >> "$LOG"
 check "four seeded files exist" "$(echo "$SUMS0" | grep -c '^[0-9a-f]\{64\} ')" "4"
 check "set_setting is a function on the guest" "$(ssha 'command -v set_setting >/dev/null && echo yes')" "yes"
 check "setting reads back before the update" "$(ssha 'get_setting rehearsal.marker')" "$WANT"
+# An owner who opted in to DPMS (#1457: post-update used to delete the key on every update).
+check "DPMS opt-in reads back before the update" "$(ssha 'get_setting system.suspend.dpms')" "1"
 
 say "link the local WebDAV backend"
 CONF=$(./tools/cloud-test-backend rclone-conf 2>>"$LOG"); check "backend gave an rclone.conf" "$([ -n "$CONF" ] && echo yes)" "yes"
@@ -83,7 +85,6 @@ chmod 600 /storage/.config/rclone/rclone.conf" >>"$LOG" 2>&1
 ACTIVE_READER='if test -f "$(dirname "$(command -v cloud_remote)")/cloud_connections.py"; then cloud_remote active; else rclone listremotes 2>/dev/null | head -1; fi'
 QA_REMOTE=$(./tools/cloud-test-backend remote-name)
 ssha "if test -e /storage/.config/rclone/active-connection; then printf '%s\n' '$QA_REMOTE' > /storage/.config/rclone/active-connection; fi" >>"$LOG" 2>&1
-ACTIVE0=$(ssha 'if test -e /storage/.config/rclone/active-connection; then sha256sum /storage/.config/rclone/active-connection; else echo absent; fi')
 REM0=$(ssha "$ACTIVE_READER"); echo "remote: $REM0" >> "$LOG"
 check "guest sees one remote" "$([ -n "$REM0" ] && echo yes)" "yes"
 ssha "rclone mkdir ${REM0}Rehearsal/Saves 2>>/dev/null; cloud_setup --set-saves-remote /Rehearsal/Saves" >>"$LOG" 2>&1
@@ -91,6 +92,43 @@ CONFPATH=$(ssha 'ls /storage/.config/cloud_sync.conf 2>/dev/null || find /storag
 SR0=$(ssha "grep -E '^SAVES_REMOTE=' $CONFPATH 2>/dev/null"); echo "saves remote before: $SR0 ($CONFPATH)" >> "$LOG"
 check "saves remote set before the update" "$(echo "$SR0" | grep -c Rehearsal)" "1"
 check "rclone (previous) lists the remote" "$(ssha "rclone lsd ${REM0} >/dev/null 2>&1 && echo ok")" "ok"
+
+# A second saved connection with folders of its own, when the previous image
+# has connection profiles (#1111 C05/C09): the update keeps the list, the
+# profile store's bytes and each connection's own folders. The selection is
+# put back on the QA remote, so every other check reads what it did before.
+PROFILES=$(ssha 'test -f /usr/bin/cloud_connection_profiles.py && echo yes || echo no')
+if [ "$PROFILES" = yes ]; then
+  say "seed a second connection with its own folders (#1111)"
+  ssha 'mkdir -p /storage/rehearsal-two && cat > /storage/.rehearsal-two.py <<"PY"
+import sys
+sys.path.insert(0, "/usr/bin")
+import cloud_connections as c
+first = c.active()
+if sys.argv[1] == "seed":
+    c.save("REHEARSAL_TWO", "alias", [("remote", "/storage/rehearsal-two")])
+    c.select("REHEARSAL_TWO")
+    c.set_folders(c.folder_context()["context_id"], {"saves": "/Two/Saves", "settings": "/Two/Backups"})
+    c.select(first)
+    print("seeded, selection back on", first)
+else:
+    c.select("REHEARSAL_TWO")
+    p = c.folder_context()["paths"]
+    c.select(first)
+    print(p["saves"], p["settings"], "back" if c.active() == first else "moved")
+PY
+python3 /storage/.rehearsal-two.py seed' >>"$LOG" 2>&1
+  # Name, provider and state only: #1489 added a fifth column ("new" for a
+  # connection the store does not know) that builds before it do not print,
+  # so a whole-line comparison failed an unchanged list (#1524).
+  LIST0=$(ssha 'cloud_remote list 2>/dev/null | cut -f1-3')
+  PROF0=$(ssha 'sha256sum /storage/.config/rclone/folder-profiles.json 2>/dev/null || echo absent')
+  echo "connections before: $(echo "$LIST0" | tr '\n' ' ')" >> "$LOG"
+  check "second connection seeded beside the QA remote (#1111)" "$(echo "$LIST0" | grep -c '^REHEARSAL_TWO')" "1"
+  check "selection back on the QA remote after seeding (#1111)" "$(ssha "$ACTIVE_READER")" "$REM0"
+else
+  say "the previous image has no connection profiles: the update's adoption of its folders is checked instead (#1111 C02)"
+fi
 
 say "a settings backup"
 ssha 'backuptool backup >/dev/null 2>&1; ls /storage/roms/backup/ 2>/dev/null' >>"$LOG" 2>&1
@@ -181,6 +219,19 @@ RULES_READ="grep -cxF '+ /psp/PSP/SAVEDATA/**' $RULES"
 discrim "legacy soundenable migrated" "$(ssha "$SOUND_READ")" "$SOUND_WANT"
 discrim "missing hide_cursor appended" "$(ssha "$CURSOR_READ")" "1"
 discrim "new default save rules merged" "$(ssha "$RULES_READ")" "1"
+# The selection's bytes are read last before the update: cloud_setup
+# --set-saves-remote above publishes a selection on the previous image itself
+# (0a3e979e50 does, 2026-11-25), so a baseline read before it compared the
+# update with a state the previous image had already changed (#1465).
+ACTIVE0=$(ssha 'if test -e /storage/.config/rclone/active-connection; then sha256sum /storage/.config/rclone/active-connection; else echo absent; fi')
+echo "active selection before the update: $ACTIVE0" >> "$LOG"
+
+say "seed mGBA's saved interframe blending at OFF, as every earlier RetroArch wrote it (D-LAUNCH-009, #1423)"
+# The core's own options file and one game's; the update's first start makes
+# the core's mix_smart, once, and leaves the game's alone.
+MGBA=/storage/.config/retroarch/config/mGBA
+ssha "mkdir -p $MGBA && rm -f $MGBA/.pixelelated-interframe-smart && printf 'mgba_interframe_blending = \"OFF\"\nmgba_skip_bios = \"OFF\"\n' > $MGBA/mGBA.opt && printf 'mgba_interframe_blending = \"OFF\"\n' > '$MGBA/Rehearsal Game.opt' && sync" >>"$LOG" 2>&1
+check "mGBA options seeded at OFF before the update" "$(ssha "grep -h '^mgba_interframe_blending' $MGBA/mGBA.opt '$MGBA/Rehearsal Game.opt' | tr '\n' ' '")" 'mgba_interframe_blending = "OFF" mgba_interframe_blending = "OFF" '
 
 say "stage $(basename "$NEW") and reboot guest a"
 # The pair's key and port come from vm-pair, not from literals here (they
@@ -205,11 +256,20 @@ SUMS1=$(ssha 'cd /storage/roms && sha256sum savestates/nes/Rehearsal.state.auto 
 check "saves and save states byte-identical" "$SUMS1" "$SUMS0"
 check "marker file kept" "$(ssha 'cat /storage/.config/rehearsal-marker')" "rehearsal-marker"
 check "setting kept" "$(ssha 'get_setting rehearsal.marker')" "$WANT"
+check "DPMS opt-in kept through the update (#1457)" "$(ssha 'get_setting system.suspend.dpms')" "1"
 check "active rclone remote kept" "$(ssha "$ACTIVE_READER")" "$REM0"
 check "active selection bytes/presence kept" "$(ssha 'if test -e /storage/.config/rclone/active-connection; then sha256sum /storage/.config/rclone/active-connection; else echo absent; fi')" "$ACTIVE0"
 check "rclone (new) lists the remote" "$(ssha "rclone lsd ${REM0} >/dev/null 2>&1 && echo ok")" "ok"
 check "saves remote kept" "$(ssha "grep -E '^SAVES_REMOTE=' $CONFPATH 2>/dev/null")" "$SR0"
 check "cloud conf gained the new defaults, kept the old values" "$(ssha "grep -cE '^(CONTENT_REMOTE|SAVES_REMOTE)=' $CONFPATH")" "2"
+if [ "$PROFILES" = yes ]; then
+  check "saved connections kept, the same list and selection (#1111 C05)" "$(ssha 'cloud_remote list 2>/dev/null | cut -f1-3')" "$LIST0"
+  check "connection profiles kept byte for byte (#1111 C05/C09)" "$(ssha 'sha256sum /storage/.config/rclone/folder-profiles.json 2>/dev/null || echo absent')" "$PROF0"
+else
+  # A device-wide saves folder from before connection profiles belongs to the
+  # one existing connection after the update, and nothing else is invented.
+  check "the old saves folder adopted by the existing connection (#1111 C02)" "$(ssha 'cloud_remote folder-context 2>/dev/null | jq -r "[.connection, .paths.saves, .projection_current] | @tsv"')" "$(printf '%s\t%s\t%s' "${REM0%:}" /Rehearsal/Saves true)"
+fi
 check "backup archive kept" "$(ssha 'ls /storage/roms/backup/ 2>/dev/null | wc -l')" "$BK0"
 check "update queue empty" "$(ssha 'ls /storage/.update | wc -l')" "0"
 check "retired quirk files taken back after the update (#307 PL-019)" "$(ssha "cd /storage && ls $RETIRED 2>/dev/null | wc -l; [ -L .config/system.d/emergency.target ] && echo masked || echo unmasked" | tr '\n' ' ')" "0 unmasked "
@@ -244,6 +304,12 @@ BKRC=$(ssha 'cloud_backup --saves-only >/dev/null 2>&1; echo $?'); echo "cloud_b
 check "saves backup completes on the updated guest" "$BKRC" "0"
 check "new default save rules merged" "$(ssha "$RULES_READ")" "1"
 check "owner's rule kept, ahead of the catch-all" "$(ssha "awk -v r='$OWNER_RULE' '\$0==r{o=NR} \$0==\"- /**\"{c=NR} END{if (o && c && o<c) print \"ahead\"; else print \"missing-or-after\"}' $RULES")" "ahead"
+check "mGBA's saved OFF became mix_smart, its other options kept, and a game's OFF left alone (D-LAUNCH-009, #1423)" "$(ssha "grep -h -E '^mgba_(interframe_blending|skip_bios)' $MGBA/mGBA.opt '$MGBA/Rehearsal Game.opt' | tr '\n' ' '; grep -c '^switched_at=[0-9]' $MGBA/.pixelelated-interframe-smart")" 'mgba_interframe_blending = "mix_smart" mgba_skip_bios = "OFF" mgba_interframe_blending = "OFF" 1'
+# Last of the upgrade checks, because it selects the second connection to read
+# its folders (and puts the selection back).
+if [ "$PROFILES" = yes ]; then
+  check "the second connection's own folders kept, selection put back (#1111 C05)" "$(ssha 'python3 /storage/.rehearsal-two.py check 2>&1 | tail -1')" "/Two/Saves /Two/Backups back"
+fi
 # --- release checks: assertions about one release's defects, not about the
 # upgrade path. Each names its issue; drop it when the issue's cause is gone
 # upstream (audit #258 PL-030 asked that a generic tool label these).
