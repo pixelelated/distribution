@@ -96,3 +96,12 @@
 - **Batch C** (eight Highs from es-01, es-02, es-04, es-05 and Fable's dist-03-c) graded by a third read-only agent; the toggle gate re-read at the proxy as built (the cached 40201a2a tarball with its 37 patches). New and kept High: **N-1**, the offline-achievements toggle's `submit()` gate also refuses the cloud sign-in window after a hardcore-mode change, until reboot.
 - **#1522's fix prepared** (`54c1e5c318` on `feature/m7-audit-fixes-20261129`, local, uncompiled: the host has no GTK headers).
 - **VM runs owed once the `672a7c995f` build is off the machine:** F-D7-06 (MinIO CREATE FOLDERS at the default path), N-1 (toggle, change HARDCORE MODE, open a sign-in), N-2 (an open saved network, then ENABLE WI-FI off and on). Each turns a reading into a VM verdict before the punch list.
+
+### [Phase 4.6 blind] 08:53 — The Fable seat complete; its Highs in verification
+
+- **Fable 5.2: every call ended by 08:49:57 UTC.** 49 sub-packet calls (dist-02 to dist-09 and es-01 to es-07) and dist-01's full read, 50 outputs. Each provenance names `anthropic/claude-fable-5.2` from the provider response, served by Anthropic, finish `stop`, and each output's hash matches its record. Tokens across all recorded attempts: about 4.08 M in and 4.95 M out, about $230 at the list price; the four full-size attempts that ran out are on top.
+- **Both reviewers' blind passes are done.** Fable raised 1 Critical and 36 Highs:
+  - 6 were graded earlier (the keyboard crash, F-D3a-01 = GPT's F-D3-01, independently; the Dolphin refusal; DuckStation's RK3566 link; the SDL2 patch; the two toggle-gate items);
+  - 9 repeat GPT items already graded, recorded in the working notes (one note added: the retired Tools entries still sit in `misc/modules/sources/gamelist.xml`, and `rclone-cloud-sync.md:130-131` still describes them);
+  - 22 are with three read-only agents (batches D, E and F: the browser lock, the proxy refresh, the seal stage, the setup's README, the object count, the phone keyboard's transport, the saves-root refusal, the last-good copy, `valid()`, `wifictl connect`, the hang policy, the FEX and Steam installers, `OS_BUILD`, and six EmulationStation items). Their cited lines are spot-checked before a grade stands.
+- **Running:** the `672a7c995f` PC build at 645/654 (qtdeclarative), harness waiter `bauiabitd`. The three VM runs wait for it.
