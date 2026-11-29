@@ -8,7 +8,19 @@ Read the [M7 milestone](https://github.com/pixelelated/distribution/milestone/7)
 
 ## Current focus
 
-**0000000000000000000000000000000000000000000000000. Newest (2026-11-29T21:22Z): the agent shell guard Max asked for is switched on and proven live (#1528); the lane is back after the weekly-limit stop (17:37 to 21:15 UTC) on another account; Phase 7 of #1526 continues.**
+**00000000000000000000000000000000000000000000000000. Newest (2026-11-29T22:31Z): Phase 7 of #1526 nearly through the Mediums. Counted from the punch list at 22:31Z: 40 fixed, 4 in my hands (PL-036, 037, 042, 053), 6 with an agent (PL-025, 026, 027, 028, 050, 071), 1 accepted (PL-070, D-NET-020), 1 left (PL-061, after the agent).**
+- **Fix branch** `feature/m7-audit-fixes-20261129`, head `8c0d480e5d`: the phone keyboard, Steam and cloud saves merges, then PL-021, 039, 024 and 030. **ES** `m7/audit-fixes-es-20261129`, head `9f4a24fe1`: the ES Mediums merged with PL-064.
+- **Running at 22:31Z:**
+  - The suite with PL-036, 042 and 053 uncommitted in the worktree, then its control (`BASE_REF=8c0d480e5d --old`). Results go to `/workspace/tmp/rocknix-session/batch3/lgst9{,-old}.{out,rc}`, and waiter `bf0lzh0ms` reports them. The control should fail exactly PL-042 ×1, PL-036 ×2 and PL-053 ×1.
+  - The launch and offline-achievements agent, in worktree `m7-mediums-launch-ra` (branch `feature/m7-mediums-launch-ra`, cut from `4260f1c848`).
+- **Then:**
+  1. Commit PL-036 (with D-CLOUD-200 on `next`; the row is drafted in `/workspace/tmp/rocknix-session/pl-036/row.txt`), PL-042 and PL-053.
+  2. Apply PL-037 from `/workspace/tmp/rocknix-session/pl-037/` (new-cloud_capture and lgst-edit.py). Its control should fail five checks, the torn-read case among them, which fails on the old code by design: the old seal hashes its copy.
+  3. Merge the agent's branch. Then PL-061: measure the helper at exit on the VM, then a register row.
+- **Recorded tonight:** the owner's answers (D-NET-012 settled, D-NET-020, D-WORKFLOW-257; #1530 and #1531 filed; #158 commented). The shell guard is on (#1528, `080c5325b9`).
+- **Practice:** at most two agents beside the coordinator. Guest disks go on `/workspace/tmp`. A figure in a note is pasted from the command that computed it.
+
+**0000000000000000000000000000000000000000000000000. (2026-11-29T21:22Z): the agent shell guard Max asked for is switched on and proven live (#1528); the lane is back after the weekly-limit stop (17:37 to 21:15 UTC) on another account; Phase 7 of #1526 continues.**
 - **#1528 guard** (`080c5325b9`): `tools/agent-shell-guard` through `.claude/settings.json` (`BASH_ENV`), with the SessionStart hook `tools/agent-shell-guard-test --session-start`.
   - The proof passes 20/20. Live in this lane at 21:19Z: an empty `cd` stops with rc 97 and nothing runs after it.
   - The steward's inbox has the note (`20261129T212108Z-os-shell-guard-in-place.md`); it will check its own lane.
