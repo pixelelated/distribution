@@ -8,6 +8,25 @@ Read the [M7 milestone](https://github.com/pixelelated/distribution/milestone/7)
 
 ## Current focus
 
+**0000000000000000000000000000000000000000000000000000. Newest (2026-11-30T00:31Z): build 30, the PC image of the new round head `e0ed92c019` (route 18), is running. #1526's items are all fixed or deferred, except PL-074 (Low, a seat-item sweep) and PL-010's owed ASan test, with an agent.**
+- **Build 30:** `tools/device-build --device GENERIC_X64 --commit e0ed92c019 --es-supplier .build-runs/m7-rc-round-20261130-18-es/inputs/es --set m7-round-x64 --move-set --worktree m7-round-x64-30 --name m7-round-x64-30b`.
+  - Submitted 00:27:51Z. Run `m7-round-x64-30/.build-runs/20261130T002751Z-6e3200b0`, command pid 1805591, owner `.build-runs/m7-round-x64-30b-owner/submit-01`.
+  - Harness waiter `bdre05dtf` reports `build.rc` or the pid's death. If the session ends, read `build.rc` by hand.
+  - The first launch at 00:23 died on stale ES receipt pins. `e0ed92c019` fixes them, and `device-build` now checks them (#1532, `d30c469b9b`).
+- **Route 18:** ES `681ee2ad4` (the fix branch plus PL-061 and PL-072's comments). Record at `/workspace/tmp/rocknix-session/route18.json`; supplier `.build-runs/m7-rc-round-20261130-18-es/inputs/es`.
+- **Then, from the same head (D-INFRA-043):**
+  1. Swap the cache's DuckStation to the retained aarch64 copy. Copy `/workspace/cache/rocknix-sources-retained/duckstation-sa/duckstation-sa-0.1-10998-aarch64.AppImage` with its `.sha256` and `.url` over `rocknix-sources/duckstation-sa/duckstation-sa-0.1-10998.AppImage*`; the cache holds x86_64 (`b204886b`) now.
+  2. The H700 and SM8550 builds, each through `device-build` with a fresh `--name`, H700 first.
+- **The one-build rule removed the 672a7c995f build root** (+116.9 GiB). `es-syntax-check` and the unit-test cmake have no build root until build 30's toolchain exists; use `ES_BUILD_ROOT=/workspace/repos/rocknix.worktrees/m7-round-x64-30/build.pixelelated-GENERIC_X64.x86_64`.
+- **Agent:** PL-010's ASan race test on ES branch `m7/pl010-asan-race` (worktree `m7-pl010-asan-race`); logs under `/workspace/tmp/pl010-asan-20261130/`. It compiles under `nice -n 19` with a MemAvailable floor of 8 GiB.
+- **Done since 00:03Z:**
+  - PL-072 (`6d2adc15ed`, ES `681ee2ad4`, rules `3d4a330980`);
+  - PL-073 deferred to #322;
+  - the es-code-traps sweep (`722a4917de`);
+  - the milestone body updated 00:31Z;
+  - #990 commented (the identity check's version test under a route).
+- **After build 30:** vm-qa with frame-diff, the walks owed by each #1526 QA log, the rehearsals, the audit of the fixes, then `rc-preflight`. The #1532 dry-run checkboxes run at the next `device-build` dry run.
+
 **000000000000000000000000000000000000000000000000000. Newest (2026-11-30T00:03Z): Phase 7 of #1526 has every Critical, High and Medium fixed or deferred. Counted from the punch list's Phase 7 table, which now records each item's evidence from `git log --grep` and the QA logs: Critical 1 fixed, High 18 fixed, Medium 51 fixed and PL-070 deferred:#1531, Low 3 not started (PL-072, 073, 074). Every item stays Open until the rebuilt image.**
 - **Fix branch** `feature/m7-audit-fixes-20261129`, head `ea2fa7520f`. In order:
   - PL-042 `1e42e0ef48`, PL-053 `2bff4c70ce`, PL-036 `effa9c61f7`, PL-037 `8af9bd4a9d`;
