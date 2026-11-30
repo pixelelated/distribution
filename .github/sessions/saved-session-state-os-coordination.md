@@ -8,6 +8,21 @@ Read the [M7 milestone](https://github.com/pixelelated/distribution/milestone/7)
 
 ## Current focus
 
+**00000000000000000000000000000000000000000000000000000. Newest (2026-11-30T02:02Z): resumed after the usage stop (00:50Z) and Max's login change (about 01:50Z). Build 30 runs; every #1526 item has a Phase 7 outcome; Max's test-order decision is D-WORKFLOW-258 (#1533).**
+- **Build 30:** run `m7-round-x64-30/.build-runs/20261130T002751Z-6e3200b0`, command pid 1805591, 447/649 at 01:59Z. Waiter `b3rvr6w3i` was re-armed after the login change killed `bdre05dtf`.
+- **Agent PL-010** (ASan race test) was resumed by message at 01:54Z. Branch `m7/pl010-asan-race`; logs under `/workspace/tmp/pl010-asan-20261130/`.
+- **PL-074 resolved** by #1534 (`pl074-items.tsv`, `ae9bebd51a`); PL-019's attribution corrected (`be3a574903`).
+- **P-03 (02:1304) is uncommitted** in the ES fix worktree `GuiMenu.cpp`: STOP LAUNCHING THIS GAME AT STARTUP clears `global.bootgame.retirement`. Commit it once `es-syntax-check` runs on build 30's tree, then route 19 with the audit of the fixes' fixes.
+- **The plan the steward relayed** (`20261130T020000Z-os-estimate-and-restart.md`):
+  1. Build 30 done, about 03:30Z.
+  2. The per-item image proofs (`docs/qa-logs/2026-11-30-1526-image-proofs/PLAN.md`), with the audit of the fixes beside them. Packets: distribution `ab3dc40407..<head>` in two parts (508 KB whole) and ES `3582ac97ce..<head>` (172 KB). Seats: Fable 5.2 and GPT-6 Astra through the Facilitator.
+  3. The fixes, then route 19 and the final head.
+  4. The whole set cold, PC, H700 and SM8550, with the arm64 DuckStation swap before the handhelds.
+  5. The long pass on the final PC image, then `rc-preflight`, then Max's play test.
+
+  **Hold the handheld builds until step 3.**
+- **D-WORKFLOW-258** (`645e554576`) applies from the next release; this release keeps the old order. #1533's open checkboxes: the one-command quick check, the rc-preflight rerun, and the next release's call.
+
 **0000000000000000000000000000000000000000000000000000. Newest (2026-11-30T00:31Z): build 30, the PC image of the new round head `e0ed92c019` (route 18), is running. #1526's items are all fixed or deferred, except PL-074 (Low, a seat-item sweep) and PL-010's owed ASan test, with an agent.**
 - **Build 30:** `tools/device-build --device GENERIC_X64 --commit e0ed92c019 --es-supplier .build-runs/m7-rc-round-20261130-18-es/inputs/es --set m7-round-x64 --move-set --worktree m7-round-x64-30 --name m7-round-x64-30b`.
   - Submitted 00:27:51Z. Run `m7-round-x64-30/.build-runs/20261130T002751Z-6e3200b0`, command pid 1805591, owner `.build-runs/m7-round-x64-30b-owner/submit-01`.
