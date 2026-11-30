@@ -1,0 +1,35 @@
+04:58:17 boot before: f1f6ba44-4de0-4e66-a4c8-c6361f3ef3a6; rebooting guest a
+04:58:33 boot after: ba1852d4-7377-44fa-8d0f-e942814aac32; system running; uptime 6.57
+04:58:34 guest: flags enabled=- hardcore=0 was=- inactive
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+foreign holder pid 1472
+20: FLOCK  ADVISORY  READ 1473 00:16:9108 0 EOF
+04:59:49 tree 7be4c16e28 (feature/m7-lifecycle-1467); vm-qa --skip-up --only lifecycle
+05:00:03 vm-qa rc=0 report=/workspace/artifacts/rocknix-images/qa-e0ed92c019-webdav-a-20261130-0459/report.md
+PASS  enable starts the installed unit (rc 0)
+PASS  enable saved the guest hardcore value
+PASS  G2-D-01: installed ctl sees the service listener on 8080
+PASS  G2-D-01: installed PPSSPP reader sees the listener
+PASS  S-26: the service owns 127.0.0.1:8080 and no IPv6 listener on 8080
+PASS  PL-013: running pass publishes route=images
+PASS  PL-30: disable during admitted work returns 75 (rc 75)
+PASS  PL-30: refusal came from this request reaching BUSY in the owner
+PASS  PL-30: busy refusal keeps the service PID, marker and three flags
+PASS  PL-013: the image helper retains the admission descriptor across refusal
+PASS  PL-013: progress is still present after refusal
+PASS  PL-30: busy refusal publishes no completion stamp
+PASS  PL-013: releasing the image helper completes the installed images command
+PASS  PL-013: finished images removes progress and releases both locks
+PASS  F-RA-18: this disable recorded a failed write before a successful recovery write
+PASS  F-RA-18: disable reports completion only after recovery (rc 0)
+PASS  F-RA-18: disable restores saved hardcore, then leaves no saved flag
+PASS  F-RA-18: committed disable retires the marker and service
+PASS  #1467: the settings write and its ExecStopPost retry both fail
+PASS  #1467: the double-failure operation has a terminal outcome (phase RESTORED)
+PASS  #1467: the service and marker agree with the preference after both writes fail (1|0|0, active)
+PASS  #1467: a later disable commits and restores hardcore once writes are possible (submit rc 0)
+PASS  PL-006: after a HARDCORE MODE change, the next enable is admitted and finishes (submit rc 0)
+PASS  PL-006: the last operation records the flags the case leaves
+RESTORED  original flags -|0|- and service inactive
+PASSED
+**VERDICT: PASS** -- every suite asked for ran and passed.

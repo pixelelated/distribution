@@ -1,0 +1,33 @@
+--- /workspace/repos/rocknix.worktrees/m7-lifecycle-1467/tools/raofflineproxy-lifecycle-test	2026-11-30 05:06:58.830287081 +0000
++++ constructed-trap-test	2026-11-30 05:01:57.344637014 +0000
+@@ -122,8 +122,8 @@
+ # taking the lock: pid(mode) each. The service holds it shared for its own
+ # admitted work, and that work includes a connectivity probe at every start
+ # and every 15 s after: up to three attempts a second apart, each with a 3 s
+-# bounded name lookup (network.py): 11 s or more when the resolver does not
+-# answer, 13 s measured on a guest (#1526 #1467, build 30).
++# bounded name lookup (network.py), so about 11 s when the resolver does not
++# answer (#1526 #1467, build 30).
+ lease_holders() {
+     local inode
+     inode=$(stat -c %i "$admission" 2>/dev/null) || { echo unreadable; return; }
+@@ -142,8 +142,8 @@
+ # changes nothing; PL-30 below proves both. The cases after PL-30 are about
+ # what an admitted toggle does, and one that follows a start of the service
+ # meets its first connectivity probe by timing alone: build 30's standard
+-# run submitted the #1467 retry 0.3 s after RESTORED, while that probe held
+-# the lease (and #1503's run 17 on build 23 the same). So those toggles
++# run restored the service 0.5 s before the #1467 retry and the probe still
++# held the lease (and #1503's run 17 on build 23 the same). So those toggles
+ # submit again while the owner answers busy, for up to BUSY_BUDGET seconds,
+ # and say each time who held the lease. A submit the submitter refused (75
+ # before any owner ran, which is what PL-006 guards) is never retried.
+@@ -642,7 +642,7 @@
+ # does), and the end of the run checks that cleanup is still armed.
+ hc_before=$(get_setting global.retroachievements.hardcore)
+ case "$hc_before" in 0) hc_other=1 ;; 1) hc_other=0 ;; *) cannot_run "PL-006 cannot read HARDCORE MODE (got '$hc_before')" ;; esac
+-( set_setting global.retroachievements.hardcore "$hc_other" )
++set_setting global.retroachievements.hardcore "$hc_other"
+ [ "$(get_setting global.retroachievements.hardcore)" = "$hc_other" ] || cannot_run 'PL-006 could not change HARDCORE MODE'
+ # A 75 from the submitter is the regression and returns at once; only an
+ # owner's busy answer is submitted again.

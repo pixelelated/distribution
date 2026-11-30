@@ -1,0 +1,102 @@
+PASS  enable starts the installed unit (rc 0)
+PASS  enable saved the guest hardcore value
+PASS  G2-D-01: installed ctl sees the service listener on 8080
+PASS  G2-D-01: installed PPSSPP reader sees the listener
+PASS  S-26: the service owns 127.0.0.1:8080 and no IPv6 listener on 8080
+PASS  PL-013: running pass publishes route=images
+PASS  PL-30: disable during admitted work returns 75 (rc 75)
+PASS  PL-30: refusal came from this request reaching BUSY in the owner
+PASS  PL-30: busy refusal keeps the service PID, marker and three flags
+PASS  PL-013: the image helper retains the admission descriptor across refusal
+PASS  PL-013: progress is still present after refusal
+PASS  PL-30: busy refusal publishes no completion stamp
+PASS  PL-013: releasing the image helper completes the installed images command
+PASS  PL-013: finished images removes progress and releases both locks
+PASS  F-RA-18: this disable recorded a failed write before a successful recovery write
+PASS  F-RA-18: disable reports completion only after recovery (rc 0)
+PASS  F-RA-18: disable restores saved hardcore, then leaves no saved flag
+PASS  F-RA-18: committed disable retires the marker and service
+PASS  #1467: the settings write and its ExecStopPost retry both fail
+PASS  #1467: the double-failure operation has a terminal outcome (phase RESTORED)
+PASS  #1467: the service and marker agree with the preference after both writes fail (1|0|0, active)
+  why: the operation is {"ownership":"current","terminal":true,"outcome":"busy","phase":"BUSY"}
+FAIL  #1467: a later disable commits and restores hardcore once writes are possible (submit rc 0)
+  state: owner inactive pid 0 job ""; raofflineproxy.service active; flags enabled=1 hardcore=0 was=0 ; marker present
+  pointer: {"boot":"3ad6fdbf-b95e-4c3d-a07a-04b495dee111","id":"bb3998fd094d5c25a9c7ff8b72a691df"} 
+  journal: [    3.255889] GENERIC-X64-15ca systemd[1]: raofflineproxy.service skipped, unmet condition check ConditionPathExists=/storage/.cache/services/raofflineproxy.conf
+  journal: -- Boot c836953085fa496a918dbfa4b601c965 --
+  journal: [    4.067382] GENERIC-X64-15ca systemd[1]: raofflineproxy.service skipped, unmet condition check ConditionPathExists=/storage/.cache/services/raofflineproxy.conf
+  journal: -- Boot c23a7987dd354e35a505d3d1e9cbffd8 --
+  journal: [    3.336810] GENERIC-X64-15ca systemd[1]: raofflineproxy.service skipped, unmet condition check ConditionPathExists=/storage/.cache/services/raofflineproxy.conf
+  journal: -- Boot c64228568c6249e69d6e7e3c9c50e86a --
+  journal: [    3.365205] GENERIC-X64-15ca systemd[1]: raofflineproxy.service skipped, unmet condition check ConditionPathExists=/storage/.cache/services/raofflineproxy.conf
+  journal: -- Boot 4221a8161fed4650a2631df6f4e99aeb --
+  journal: [    3.311244] GENERIC-X64-15ca systemd[1]: raofflineproxy.service skipped, unmet condition check ConditionPathExists=/storage/.cache/services/raofflineproxy.conf
+  journal: -- Boot fb11d830b7de4ad3bce6a987a443979e --
+  journal: [    3.229152] GENERIC-X64-15ca systemd[1]: raofflineproxy.service skipped, unmet condition check ConditionPathExists=/storage/.cache/services/raofflineproxy.conf
+  journal: -- Boot a170611986dc437a969edf8c38aa3b8d --
+  journal: [    3.256931] GENERIC-X64-15ca systemd[1]: raofflineproxy.service skipped, unmet condition check ConditionPathExists=/storage/.cache/services/raofflineproxy.conf
+  journal: -- Boot 3ad6fdbfb95e4c3da07a04b495dee111 --
+  journal: [    3.351117] GENERIC-X64-15ca systemd[1]: raofflineproxy.service skipped, unmet condition check ConditionPathExists=/storage/.cache/services/raofflineproxy.conf
+  journal: [   57.859043] GENERIC-X64-15ca systemd[1]: Started raofflineproxy-lifecycle-owner.service.
+  journal: [   58.009847] GENERIC-X64-15ca systemd[1]: Starting raofflineproxy.service...
+  journal: [   59.039429] GENERIC-X64-15ca systemd[1]: Started raofflineproxy.service.
+  journal: [   59.363572] GENERIC-X64-15ca systemd[1]: raofflineproxy-lifecycle-owner.service: Deactivated successfully.
+  journal: [   59.649696] GENERIC-X64-15ca systemd[1]: Started raofflineproxy-lifecycle-owner.service.
+  journal: [   59.773908] GENERIC-X64-15ca systemd[1]: raofflineproxy-lifecycle-owner.service: Deactivated successfully.
+  journal: [   60.132604] GENERIC-X64-15ca systemd[1]: Started raofflineproxy-lifecycle-owner.service.
+  journal: [   60.805905] GENERIC-X64-15ca systemd[1]: raofflineproxy.service: Deactivated successfully.
+  journal: [   60.870322] GENERIC-X64-15ca systemd[1]: raofflineproxy-lifecycle-owner.service: Main process exited, code=exited, status=1/FAILURE
+  journal: [   61.105526] GENERIC-X64-15ca systemd[1]: raofflineproxy-lifecycle-owner.service: Failed with result 'exit-code'.
+  journal: [   61.337001] GENERIC-X64-15ca systemd[1]: Started raofflineproxy-lifecycle-owner.service.
+  journal: [   61.477972] GENERIC-X64-15ca systemd[1]: Starting raofflineproxy.service...
+  journal: [   62.509836] GENERIC-X64-15ca systemd[1]: Started raofflineproxy.service.
+  journal: [   62.798288] GENERIC-X64-15ca systemd[1]: raofflineproxy-lifecycle-owner.service: Deactivated successfully.
+  journal: [   62.998507] GENERIC-X64-15ca systemd[1]: Started raofflineproxy-lifecycle-owner.service.
+  journal: [   63.607295] GENERIC-X64-15ca systemd[1]: raofflineproxy.service: Deactivated successfully.
+  journal: [   63.727094] GENERIC-X64-15ca systemd[1]: raofflineproxy-lifecycle-owner.service: Main process exited, code=exited, status=1/FAILURE
+  journal: [   63.858804] GENERIC-X64-15ca systemd[1]: Starting raofflineproxy.service...
+  journal: [   64.885088] GENERIC-X64-15ca systemd[1]: Started raofflineproxy.service.
+  journal: [   65.044910] GENERIC-X64-15ca systemd[1]: raofflineproxy-lifecycle-owner.service: Failed with result 'exit-code'.
+  journal: [   65.326354] GENERIC-X64-15ca systemd[1]: Started raofflineproxy-lifecycle-owner.service.
+  journal: [   65.440354] GENERIC-X64-15ca systemd[1]: raofflineproxy-lifecycle-owner.service: Deactivated successfully.
+  why: the operation is {"ownership":"current","terminal":true,"outcome":"busy","phase":"BUSY"}
+FAIL  PL-006: after a HARDCORE MODE change, the next enable is admitted and finishes (submit rc 0)
+  state: owner inactive pid 0 job ""; raofflineproxy.service active; flags enabled=1 hardcore=1 was=0 ; marker present
+  pointer: {"boot":"3ad6fdbf-b95e-4c3d-a07a-04b495dee111","id":"083a26b8a0f55b216836e26f7625b3dc"} 
+  journal: [    3.336810] GENERIC-X64-15ca systemd[1]: raofflineproxy.service skipped, unmet condition check ConditionPathExists=/storage/.cache/services/raofflineproxy.conf
+  journal: -- Boot c64228568c6249e69d6e7e3c9c50e86a --
+  journal: [    3.365205] GENERIC-X64-15ca systemd[1]: raofflineproxy.service skipped, unmet condition check ConditionPathExists=/storage/.cache/services/raofflineproxy.conf
+  journal: -- Boot 4221a8161fed4650a2631df6f4e99aeb --
+  journal: [    3.311244] GENERIC-X64-15ca systemd[1]: raofflineproxy.service skipped, unmet condition check ConditionPathExists=/storage/.cache/services/raofflineproxy.conf
+  journal: -- Boot fb11d830b7de4ad3bce6a987a443979e --
+  journal: [    3.229152] GENERIC-X64-15ca systemd[1]: raofflineproxy.service skipped, unmet condition check ConditionPathExists=/storage/.cache/services/raofflineproxy.conf
+  journal: -- Boot a170611986dc437a969edf8c38aa3b8d --
+  journal: [    3.256931] GENERIC-X64-15ca systemd[1]: raofflineproxy.service skipped, unmet condition check ConditionPathExists=/storage/.cache/services/raofflineproxy.conf
+  journal: -- Boot 3ad6fdbfb95e4c3da07a04b495dee111 --
+  journal: [    3.351117] GENERIC-X64-15ca systemd[1]: raofflineproxy.service skipped, unmet condition check ConditionPathExists=/storage/.cache/services/raofflineproxy.conf
+  journal: [   57.859043] GENERIC-X64-15ca systemd[1]: Started raofflineproxy-lifecycle-owner.service.
+  journal: [   58.009847] GENERIC-X64-15ca systemd[1]: Starting raofflineproxy.service...
+  journal: [   59.039429] GENERIC-X64-15ca systemd[1]: Started raofflineproxy.service.
+  journal: [   59.363572] GENERIC-X64-15ca systemd[1]: raofflineproxy-lifecycle-owner.service: Deactivated successfully.
+  journal: [   59.649696] GENERIC-X64-15ca systemd[1]: Started raofflineproxy-lifecycle-owner.service.
+  journal: [   59.773908] GENERIC-X64-15ca systemd[1]: raofflineproxy-lifecycle-owner.service: Deactivated successfully.
+  journal: [   60.132604] GENERIC-X64-15ca systemd[1]: Started raofflineproxy-lifecycle-owner.service.
+  journal: [   60.805905] GENERIC-X64-15ca systemd[1]: raofflineproxy.service: Deactivated successfully.
+  journal: [   60.870322] GENERIC-X64-15ca systemd[1]: raofflineproxy-lifecycle-owner.service: Main process exited, code=exited, status=1/FAILURE
+  journal: [   61.105526] GENERIC-X64-15ca systemd[1]: raofflineproxy-lifecycle-owner.service: Failed with result 'exit-code'.
+  journal: [   61.337001] GENERIC-X64-15ca systemd[1]: Started raofflineproxy-lifecycle-owner.service.
+  journal: [   61.477972] GENERIC-X64-15ca systemd[1]: Starting raofflineproxy.service...
+  journal: [   62.509836] GENERIC-X64-15ca systemd[1]: Started raofflineproxy.service.
+  journal: [   62.798288] GENERIC-X64-15ca systemd[1]: raofflineproxy-lifecycle-owner.service: Deactivated successfully.
+  journal: [   62.998507] GENERIC-X64-15ca systemd[1]: Started raofflineproxy-lifecycle-owner.service.
+  journal: [   63.607295] GENERIC-X64-15ca systemd[1]: raofflineproxy.service: Deactivated successfully.
+  journal: [   63.727094] GENERIC-X64-15ca systemd[1]: raofflineproxy-lifecycle-owner.service: Main process exited, code=exited, status=1/FAILURE
+  journal: [   63.858804] GENERIC-X64-15ca systemd[1]: Starting raofflineproxy.service...
+  journal: [   64.885088] GENERIC-X64-15ca systemd[1]: Started raofflineproxy.service.
+  journal: [   65.044910] GENERIC-X64-15ca systemd[1]: raofflineproxy-lifecycle-owner.service: Failed with result 'exit-code'.
+  journal: [   65.326354] GENERIC-X64-15ca systemd[1]: Started raofflineproxy-lifecycle-owner.service.
+  journal: [   65.440354] GENERIC-X64-15ca systemd[1]: raofflineproxy-lifecycle-owner.service: Deactivated successfully.
+  journal: [   65.657168] GENERIC-X64-15ca systemd[1]: Started raofflineproxy-lifecycle-owner.service.
+  journal: [   65.748481] GENERIC-X64-15ca systemd[1]: raofflineproxy-lifecycle-owner.service: Deactivated successfully.
+FAILED

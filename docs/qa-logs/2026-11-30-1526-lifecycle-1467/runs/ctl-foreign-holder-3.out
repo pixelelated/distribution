@@ -1,0 +1,13 @@
+05:00:52 boot before: b2c3f853-8e4a-4e49-9d36-84f9fd2b8b56; rebooting guest a
+05:01:09 boot after: 3bac89c2-d58d-4c35-aeec-33ffe98717a8; system running; uptime 6.99
+05:01:09 guest: flags enabled=- hardcore=0 was=- inactive
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+lock mode 600 uid 0 links 1
+foreign holder unit active pid 1488
+19: FLOCK  ADVISORY  READ 1490 00:16:9106 0 EOF
+05:01:10 tree 7be4c16e28 (feature/m7-lifecycle-1467); vm-qa --skip-up --only lifecycle
+05:01:42 vm-qa rc=1 report=/workspace/artifacts/rocknix-images/qa-e0ed92c019-webdav-a-20261130-0501/report.md
+FAIL  enable starts the installed unit (rc 75)
+RESTORED  original flags -|0|- and service inactive
+FAILED
+**VERDICT: FAIL** -- unlisted: lifecycle; known (still failing): none.

@@ -1,0 +1,25 @@
+04:41:59 boot before: 536dfb4a-7fc8-4c29-9af2-e990429b8911; rebooting guest a
+04:42:17 boot after: bfe78845-0904-4f53-b7f0-208f23464d79; system running; uptime 7.45
+04:42:17 guest: flags enabled=1 hardcore=0 was=0 active
+nameserver 10.0.2.200
+04:42:17 tree 7be4c16e28 (feature/m7-lifecycle-1467); vm-qa --skip-up --only lifecycle
+04:42:20 vm-qa rc=1 report=/workspace/artifacts/rocknix-images/qa-e0ed92c019-webdav-a-20261130-0442/report.md
+PASS  G2-D-01: installed ctl sees the service listener on 8080
+PASS  G2-D-01: installed PPSSPP reader sees the listener
+PASS  S-26: the service owns 127.0.0.1:8080 and no IPv6 listener on 8080
+PASS  PL-013: running pass publishes route=images
+PASS  PL-30: disable during admitted work returns 75 (rc 75)
+FAIL  PL-30: refusal came from this request reaching BUSY in the owner
+PASS  PL-30: busy refusal keeps the service PID, marker and three flags
+PASS  PL-013: the image helper retains the admission descriptor across refusal
+PASS  PL-013: progress is still present after refusal
+PASS  PL-30: busy refusal publishes no completion stamp
+PASS  PL-013: releasing the image helper completes the installed images command
+PASS  PL-013: finished images removes progress and releases both locks
+FAIL  F-RA-18: this disable recorded a failed write before a successful recovery write
+FAIL  F-RA-18: disable reports completion only after recovery (rc 75)
+FAIL  F-RA-18: disable restores saved hardcore, then leaves no saved flag
+FAIL  F-RA-18: committed disable retires the marker and service
+RESTORED  original flags 1|0|0 and service active
+FAILED
+**VERDICT: FAIL** -- unlisted: lifecycle; known (still failing): none.

@@ -1,0 +1,12 @@
+enabled=0 hardcore=0 was=- 
+inactive
+/tmp/raofflineproxy-lifecycle-test.R0QS6n
+{"action":"disable","phase":"DISABLED","terminal":false,"outcome":"pending"}
+7.283729489 {"m":"enable","phase":"ENABLED","refusal":null,"dv":null}
+9.145964665 {"m":"disable","phase":"BUSY","refusal":"busy","dv":null}
+9.633638621 {"m":"disable","phase":"DISABLED","refusal":null,"dv":{"enabled":"0","hardcore":"0","was":"-"}}
+11.20913014 {"m":"enable","phase":"ENABLED","refusal":null,"dv":null}
+12.915742574 {"m":"disable","phase":"RESTORED","refusal":null,"dv":null}
+15.26308906 {"m":"disable","phase":"DISABLED","refusal":null,"dv":{"enabled":"0","hardcore":"0","was":"-"}}
+16.448724076 {"m":"enable","phase":"ENABLED","refusal":null,"dv":null}
+18.163191201 {"m":"disable","phase":"DISABLED","refusal":null,"dv":{"enabled":"0","hardcore":"1","was":"-"}}

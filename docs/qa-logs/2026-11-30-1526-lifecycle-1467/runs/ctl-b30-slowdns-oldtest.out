@@ -1,0 +1,25 @@
+04:33:52 boot before: 250f83dc-0627-4930-b732-2c1bd6d403cd; rebooting guest a
+04:34:09 boot after: d195c9e0-764a-4557-89ab-4aa5473e4943; system running; uptime 6.58
+04:34:09 tree e0ed92c019 (build/m7-round-x64-30); vm-qa --skip-up --only lifecycle
+04:34:26 vm-qa rc=1 report=/workspace/artifacts/rocknix-images/qa-e0ed92c019-webdav-a-20261130-0434/report.md
+PASS  enable starts the installed unit (rc 0)
+PASS  enable saved the guest hardcore value
+PASS  G2-D-01: installed ctl sees the service listener on 8080
+PASS  G2-D-01: installed PPSSPP reader sees the listener
+PASS  S-26: the service owns 127.0.0.1:8080 and no IPv6 listener on 8080
+PASS  PL-013: running pass publishes route=images
+PASS  PL-30: disable during admitted work returns 75 (rc 75)
+PASS  PL-30: refusal came from this request reaching BUSY in the owner
+PASS  PL-30: busy refusal keeps the service PID, marker and three flags
+PASS  PL-013: the image helper retains the admission descriptor across refusal
+PASS  PL-013: progress is still present after refusal
+PASS  PL-30: busy refusal publishes no completion stamp
+PASS  PL-013: releasing the image helper completes the installed images command
+FAIL  PL-013: finished images removes progress and releases both locks
+FAIL  F-RA-18: this disable recorded a failed write before a successful recovery write
+FAIL  F-RA-18: disable reports completion only after recovery (rc 75)
+FAIL  F-RA-18: disable restores saved hardcore, then leaves no saved flag
+FAIL  F-RA-18: committed disable retires the marker and service
+CANNOT RESTORE  guest fixture or lifecycle state needs attention (/tmp/raofflineproxy-lifecycle-test.GLU4T8)
+FAILED
+**VERDICT: FAIL** -- unlisted: lifecycle; known (still failing): none.
