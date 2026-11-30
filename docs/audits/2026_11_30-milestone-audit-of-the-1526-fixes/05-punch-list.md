@@ -324,7 +324,7 @@ punch_index:
 - id: PL-205
   of: "--"
   source_finding: "the standing Lows the fix round does not close"
-  outcome: open
+  outcome: deferred
 
 - id: PL-206
   of: "--"
@@ -383,7 +383,7 @@ Distribution commits are on `feature/m7-fixes-of-fixes-20261130`, ES commits on 
 | PL-202 | Resolved | `af1b3b7034`; suite `aD`; #1538 |
 | PL-203 | Resolved | `5330d6a70f`; #1539 |
 | PL-204 | Resolved | `614a128c67`, `95b5221e64`; suites `aB`, `aC`; #1536 |
-| PL-205 | Open | the tracking issue, filed when agent C's commits are in |
+| PL-205 | Deferred | #1544 (99 Lows, each with its id and fix; D-QA-072) |
 | PL-206 | Resolved | `83f475271a` (#1526's punch list amended); register rows D-SYS-016, D-SYS-017 |
 | PL-207 | Resolved | `ecfc5d55b3` (agent A); #1541 |
 | PL-208 | Open | #1542 |
