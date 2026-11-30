@@ -31,3 +31,17 @@
 - **Review plan.** `second-opinions/review-plan.json` was written before any call, in the release audit's shape (#1525).
 - **Probes started 03:42:53 UTC:** `fx-dist-02:gpt` and `fx-dist-07f:claude`, through `/workspace/tmp/rocknix-session/audit-fixes/dispatch.sh`. Harness waiter `baxmg9kwy`. The other 11 calls go once each probe's provenance names the pinned model.
 - **Beside the audit.** The standard `vm-qa` run on build 30's image (`e0ed92c019`) started 03:43:33 UTC from that build's worktree. Results go to `/workspace/tmp/rocknix-session/vmqa30/`; waiter `b7mas3cfs`.
+
+### [Phase 1 / 2] 04:28 -- the probes passed; 11 calls running; build 30's standard run failed five suites, two of them real
+
+- **The probes passed identity.** `fx-dist-02:gpt`: `openai/gpt-6-astra`, served by OpenAI at max effort, 28,974 reasoning tokens. `fx-dist-07f:claude`: `anthropic/claude-fable-5.2` at xhigh, 47,674 reasoning tokens. The other 11 calls were dispatched at 03:58:36 UTC (waiter `bxry4bds4`).
+- **Read so far:**
+  - `fx-dist-02-gpt`: 8 findings (6 Medium, 2 Low). Its 32 "Partly met: test-only" verdicts come from the packet split: the production changes are in `fx-dist-01`.
+  - `fx-dist-07f-claude`: 15 findings (6 Medium, 9 Low), on the rehearsal and lifecycle tests.
+- **Build 30's standard `vm-qa` run** (`qa-e0ed92c019-webdav-a-20261130-0344`): VERDICT FAIL. Eleven suites passed, the scripts suite and the walks among them; five failed.
+  - **register:** the fix branch's copy of the register lacks D-CLOUD-200. The final head takes `next`'s register.
+  - **round-trip:** the test's ghost name was refused by PL-002's fix. The test is fixed (`e7545eaeed`) and passes on guest b.
+  - **frame-diff:** PL-066's intended change on the systems page. Claimed (`e7545eaeed`).
+  - **P-1, lifecycle, a regression:** #1467's retry disable is refused `busy` while the previous owner is still deactivating, and the guest stays stuck until a reboot. The round passed this case. An agent is bisecting patches 040 to 044 on guest a.
+  - **P-2, time-to-play, a regression:** the exit sync's stamp takes 5.04 / 5.04 / 5.05 s over five runs on guest b, against D-CLOUD-119's 3 s; build 29 measured about 1.6 s. The sync itself takes about 1 s, so the time is spent before it starts. An agent is finding the step on guest b.
+- **The host ES suites had read another tree.** Lifetime, french, quoting and menumap read `qa-integration` at `16dbac521`, because the build's copy of `vm-qa` predates #1513's gate. Rerun with `ES_SRC` at the shipped ES `c2b04fb0e`: all six PASS (`qa-e0ed92c019-webdav-a-20261130-0420`).
