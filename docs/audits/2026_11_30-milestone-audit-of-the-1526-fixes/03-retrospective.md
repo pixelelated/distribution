@@ -67,7 +67,7 @@ Both are reversed by register rows (D-SYS-017, D-SYS-016). A hold is safe only w
 
 ## 3.5 What survived reading, in numbers
 
-Of 198 findings: 71 confirmed, 72 partly, 33 duplicates and 18 refuted. Distinct defects that stand, by item:
+Of 198 findings: 75 confirmed (the 4 Highs and 71 graded), 72 partly, 33 duplicates and 18 refuted. Distinct defects that stand, by item (`04-analysis.md`'s scorecard counts the record items too, so its totals are larger):
 - **4 items hold a High.** Three are the proof gap C-ES1-01 (PL-007, PL-011, PL-012, with PL-066 in part); the fourth is G-DIST1-01's MATCH (PL-003), the only code defect graded High.
 - **15 items hold a Medium.**
 - **43 items hold only Lows.**
