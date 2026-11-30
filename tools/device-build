@@ -176,6 +176,34 @@ def recipe_route(mk):
     return url.group(1), url.group(2), want.group(1), root.group(1)
 
 
+ES_DIR = 'projects/ROCKNIX/packages/ui/emulationstation'
+
+
+def receipt_pins(mk):
+    """The (receipt file, sha256) pairs configure_package pins (#1532)."""
+    return re.findall(r'receipt_name="([^"/]+)"\s*\n\s*expected_receipt_sha256="([0-9a-f]{64})"', mk)
+
+
+def check_receipt_pins(primary, commit, mk):
+    """Refuse a custody recipe whose receipt pins are not its receipts' bytes, at that commit.
+    Build 30's first launch died four seconds in on exactly that: route 18 rewrote the receipts and
+    the recipe kept route 17's pins, so configure_package refused and pkgjson skipped the package
+    (#1532). A recipe with no pin at all would refuse every build the same way."""
+    pins = receipt_pins(mk)
+    if not pins:
+        raise Stop('the emulationstation recipe pins no SOURCE-ACTIVATION receipt in configure_package', 2)
+    for name, pin in pins:
+        r = subprocess.run(['git', '-C', str(primary), 'show', f'{commit}:{ES_DIR}/{name}'],
+                           capture_output=True, timeout=60)
+        if r.returncode != 0:
+            raise Stop(f'the emulationstation recipe pins {name}, which {commit[:10]} does not have', 2)
+        got = hashlib.sha256(r.stdout).hexdigest()
+        if got != pin:
+            raise Stop(f'{name} at {commit[:10]} is {got[:16]}..., the recipe pins {pin[:16]}... '
+                       '(configure_package would refuse it and the build plan drop emulationstation)', 2)
+    return len(pins)
+
+
 def es_git_route(mk):
     """A recipe that fetches EmulationStation from git at a pinned commit (the October builds,
     bcc866f1 among them, #1455): no custody tar and no mount. Returns (site, pin) or None."""
@@ -568,6 +596,8 @@ def main():
         mounts = [f'-v {a.primary}/.git:{a.primary}/.git', f'-v {a.sources}:{alias}/sources', f'-v {a.es_supplier}:{mount}:ro', '-e TMPDIR=/tmp']
         exports = {'DOCKER_WORK_DIR': alias, 'DOCKER_EXTRA_OPTS': ' '.join(mounts)}
         say(f'{tag}ES supplier {supplier_tar} sha256 matches the recipe ({want[:16]}...)')
+        n = check_receipt_pins(a.primary, full, mk)
+        say(f'{tag}the recipe\'s {n} receipt pins match the receipts at {full[:10]} (#1532)')
     if len(ARCHES[a.device]) > 1:
         exports.update({'PROJECT': 'ROCKNIX', 'DEVICE': a.device, 'ARCH': ARCHES[a.device][0]})
     # Every source the plan would fetch, judged by the build's own rules (#1509). Minutes, where the
