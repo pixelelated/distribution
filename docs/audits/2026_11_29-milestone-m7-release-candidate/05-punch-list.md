@@ -239,7 +239,7 @@ The order inside a group matters where an item says so (G-02: the match's safegu
 
 - **Severity:** High
 - **Category:** Security
-- **Source Finding:** F-E4b-02 (gpt), F-E5b-06 (claude); D-NET-017
+- **Source Finding:** F-E4b-02 (claude), F-E5b-06 (claude); D-NET-017
 - **Owner area:** scraper
 - **What:** Every media download sets `allowUnverifiedPeer`; ScreenScraper's documented API echoes the developer pair and `ssid`/`sspassword` in media URLs (not verified offline; ES masks this URL in its own log).
 - **Where:** ES `es-app/src/scrapers/Scraper.cpp:532,550`; `HttpReq.cpp:192-203`; `ScreenScraper.cpp:722-928`
@@ -1089,7 +1089,7 @@ punch_index:
 - id: PL-019
   severity: High
   category: Security
-  source_finding: "F-E4b-02 (gpt), F-E5b-06 (claude); D-NET-017"
+  source_finding: "F-E4b-02 (claude), F-E5b-06 (claude); D-NET-017"
   owner_area: "scraper"
   where: "ES `es-app/src/scrapers/Scraper.cpp:532,550`"
   acceptance: "One recorded scrape (QA account, sentinel values) shows whether media URLs carry credentials; if they do, verification stays on for ScreenScraper's media hosts (or the credentials are stripped) and D-NET-017 gains a row saying so."
@@ -1588,7 +1588,7 @@ punch_index:
   owner_area: "documentation and sweep"
   where: "see What"
   acceptance: "A follow-up issue lists them by area with a disposition for each; none blocks the call."
-  outcome: open
+  outcome: resolved (#1534)
 ```
 
 ## Phase 7 resolution gate
@@ -1670,4 +1670,4 @@ Read from commands on 2026-11-29 (`git log --grep` over `ab3dc40407..feature/m7-
 | PL-071 | Open | Fixed, in no image yet. Commits naming it: `c0fc1885a3`. QA log: `2026-11-29-1526-pl025-028-050-071-launch-ra`. |
 | PL-072 | Open | Fixed, in no image yet. Commits naming it: `6d2adc15ed` (the sign-in header; the two retired Tools entries and their icons); ES `681ee2ad4` (GuiMenu's two backuptool comments, MaskSecretsTests' quoting comment); the rule lines (`rclone-cloud-sync.md` Tools and MinIO, `handheld-evidence.md` hung tasks) and `.gitignore`'s full packets on `next` in the commit that carries this row. `rclone-cloud-sync.md`'s one-level refusal line was already corrected by PL-015's fix. |
 | PL-073 | Deferred | #322, the PR series: its acceptance is an answer in `docs/pr-series/map.txt` before each PR is cut; the four items are carried there (comment 7265059627). None changes the candidate. |
-| PL-074 | Open | Phase 7 not started. |
+| PL-074 | Resolved | #1534 lists the 1,210 remaining seat items by area, each with a disposition (covered 72, fixed-by 6, refuted 12, upstream-fit 8, verified-low 94, to-verify 1,018); the rows are `pl074-items.tsv` beside this file, `ae9bebd51a`. None blocks the call. |
