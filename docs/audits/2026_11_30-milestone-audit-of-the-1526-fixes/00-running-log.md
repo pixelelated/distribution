@@ -81,3 +81,14 @@
 - **Not blocking.** PL-048's line-end cut (C-DIST6-05): follow-up.
 - **Filed.** #1537, the audit's own issue (D-WORKFLOW-132: the fix round's work needs it before it starts); #1538, the gamepad calibration's quit hotkey running `killall python3`.
 - **Running.** Two read-only graders for the remaining 147: 30 Mediums with the 35 test-gap Lows, and the 82 code Lows. They read the `e7545eaeed` worktree, so the fix round works in a worktree of its own.
+
+### [Phases 1, 3, 4] 06:39 -- all 198 graded; the fix round under way; 01, 03 and 04 written
+
+- **Grading done.** The two remaining graders: 65 test-gap rows (one blocks, C-ES1-01: PL-007, 011, 012 and 066 proven by syntax checks only) and 82 code Lows (none blocks). Recorded in `02-forward-audit.md` and `verification/`.
+- **The fix round.** It runs on `feature/m7-fixes-of-fixes-20261130` from `e7545eaeed`, issue #1537.
+  - OS coordination's fixes so far: PL-016, 053, 003, 047, 004, 029, 035, 015, 049, 059, 017, 001, #1535 and #1539, each with a case that fails on the audited head.
+  - Agent B's five ES fixes (PL-011, 062, 065, 067, C-ES1-07) were re-checked by OS coordination. PL-011's test was rerun against both heads, and es-syntax-check passed on all six changed sources. The ES fix branch was fast-forwarded to `4a439148c`.
+  - Agent A (the offline-achievements service, #1536, #1538, PL-006, PL-029's ctl half) and agent C (the quit hotkey's kill set, PL-008's typing) are running.
+- **The scripts suite.** `a851deda02` failed seven checks, all the tests' own; `ee4ba88e3b` corrected them and passes (rc 0).
+- **Register.** D-CLOUD-201..203, D-SYS-016, D-SYS-017.
+- **Next.** Merge A and C; run the suite on the fix head; the second opinion (Phase 4.6) over 02, 03, 04 and the fix round's diff; then 05, the issue's checklist, and Phase 7.
