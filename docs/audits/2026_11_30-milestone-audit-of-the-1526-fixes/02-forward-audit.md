@@ -260,3 +260,46 @@ None is Critical or High. Without duplicates, 18 are Medium and 22 Low.
 ### Outside the 47
 
 `GPcal.sh:12` runs `set_kill set "python3"`, so quitting gamepad calibration runs `killall python3`, which stops the offline-achievements proxy (`/usr/bin/python3 -m raofflineproxy.main`); since PL-013 a `kill -9` follows five seconds later. Its own issue.
+
+## Verification (Phase 4.5): the remaining 147, read against the fix branch
+
+Two read-only grading agents, at the same heads; rows in `verification/rest-testgaps-graded.tsv` (the 30 remaining Mediums, 29 of them test gaps, with the 35 test-gap Lows) and `verification/lows-code-graded.tsv` (the 82 code Lows). OS coordination re-read the blocking row's record at 05:48 UTC.
+
+| Pass | Rows | confirmed | partly | duplicate | refuted |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| test gaps | 65 | 22 | 32 | 9 | 2 |
+| code Lows | 82 | 26 | 24 | 17 | 15 |
+
+Without duplicates: the test gaps are 1 High, 2 Medium and 53 Low; the code Lows are 65 Low, none raised once read.
+
+### Blocking
+
+- **C-ES1-01 (High as a gap): PL-007, PL-011, PL-012, and PL-066 in part, have no proof that can fail on the round.** Their Phase 7 rows (`05-punch-list.md` lines 1606, 1610, 1611, 1665) name only an ES commit, and each commit's proof is `tools/es-syntax-check: PASS` with the VM walk owed; a syntax check passes on the round's code too. The worst untested failure is PL-011's: the next game starts on a save a running restore is about to replace. The walks are already planned on the final image (`docs/qa-logs/2026-11-30-1526-image-proofs/PLAN.md`, rows PL-007, PL-011, PL-012, PL-066); they run with frames before the call, and PL-011's flag gets a host test.
+
+### Folded into the blocking fixes
+
+- **C-DIST3-17 (PL-016):** `accept` writes the marker and then the record with no sync between, so a power cut can keep the record and lose the marker.
+- **C-DIST4-10 (PL-053):** the wifictl sweep matches only the network being joined, so a killed attempt for another network keeps its typed key, autoconnectable.
+- **C-DIST2-10 (PL-003):** the populated check listed every `ROMs/<sys>` folder; it now lists only declared systems, which also bounds its cost.
+
+### Close to blocking, graded follow-up
+
+- **C-DIST6-15 = G-DIST2-03 (PL-029):** the suite's only PL-029 case passes on the round (`902ce6a999` says so); the proof that fails on the round is a session script outside the tree. It becomes a committed case.
+- **C-DIST7-03 (PL-004):** the acceptance names `tools/vm-upgrade-rehearsal`, which cannot launch Dolphin on an image that ships none; the proof is the host harness. The acceptance is amended.
+- **C-DIST7-02 (PL-006):** with C-DIST1-01, the terminal state is still re-derived outside admission; a register row or an amended acceptance.
+
+### Where the code contradicts a seat
+
+Seventeen rows are refuted (C-DIST1-07, C-DIST3-02, and the fifteen code Lows the second grader names). Four re-argue decided rows: D-CLOUD-200 (ten replaced folders, counted by name), D-SYS-015 (the consume window), D-RA-058 (HARDCORE on, then off), and D-WORKFLOW-243 (a managed launch refused while a capture runs).
+
+### The record
+
+- PL-010's Phase 7 row still reads "to merge"; `c2b04fb0e` holds the race test and the stop flags.
+- PL-059's same-boot hold and PL-014's "left in place" are deliberate but match neither acceptance and have no register row.
+- `770ee5db1d` says a failed flush leaves no restore mark; a failed folder flush after the rename leaves one (`backuptool:1644`, `:1649`; C-DIST6-08), and `backuptool:1775` removes the mark before `:1788` syncs the extracted tree.
+- PL-005's acceptance asks for an empty diff against upstream that cannot hold beside the fork's own DuckStation lines; PL-004's names a tool that cannot launch Dolphin.
+- `vm-upgrade-rehearsal`'s comment says it keeps the provider and `cut -f1-3` drops it; its #1518 boot-game check (`:305`) cannot fail; `raofflineproxy-ctl:2113` says the backoff is at most four times and the cap is eight.
+
+### Not settled by reading
+
+C-DIST1-14 (avahi's SIGHUP window), C-DIST3-09 (whether a crypt or alias remote over a bucket reports `BucketBased`), C-DIST3-13 (a probe behind a long paste), C-ES1-11 (killing a helper stuck in I/O), C-DIST1-06 (a card's bytes after fsync), C-ES2-03 (the emitter test, which needs an ES build root), C-DIST7-11 (whether ES rewrites `system.cfg` when it stops). Each row names what would settle it.
