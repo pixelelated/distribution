@@ -45,3 +45,11 @@
   - **P-1, lifecycle, a regression:** #1467's retry disable is refused `busy` while the previous owner is still deactivating, and the guest stays stuck until a reboot. The round passed this case. An agent is bisecting patches 040 to 044 on guest a.
   - **P-2, time-to-play, a regression:** the exit sync's stamp takes 5.04 / 5.04 / 5.05 s over five runs on guest b, against D-CLOUD-119's 3 s; build 29 measured about 1.6 s. The sync itself takes about 1 s, so the time is spent before it starts. An agent is finding the step on guest b.
 - **The host ES suites had read another tree.** Lifetime, french, quoting and menumap read `qa-integration` at `16dbac521`, because the build's copy of `vm-qa` predates #1513's gate. Rerun with `ES_SRC` at the shipped ES `c2b04fb0e`: all six PASS (`qa-e0ed92c019-webdav-a-20261130-0420`).
+
+### [Phase 2 / 4.5] 04:47 -- 13 of 13 calls in; 198 findings; the four Highs verified
+
+- **All 13 calls ended rc 0**, the last at 04:45:36 UTC. Every provenance file shows `outcome=success`, identity PASS and effort PASS: `openai/gpt-6-astra` and `anthropic/claude-fable-5.2`.
+- **198 findings: 4 High, 77 Medium, 117 Low** (`02-forward-audit.md` § Findings index).
+- **The four Highs were read against the fix branch.** G-DIST1-01 (PL-003) is confirmed High. G-DIST1-02 (PL-047), G-DIST1-03 (PL-008) and G-DIST1-04 (PL-004) are confirmed at Medium.
+- **Findings both seats made:** PL-016's first-run guard; PL-033 implemented the opposite way to its acceptance; PL-059's legacy Steam start record; `wifictl`'s cleanup deleting the profile that just connected (`97996b9d84`'s follow-up).
+- **Next.** The 48 code Mediums are graded in batches by read-only agents once the two regression agents return, with the decisive lines re-read here. The 28 test-gap Mediums and the Lows come after.
