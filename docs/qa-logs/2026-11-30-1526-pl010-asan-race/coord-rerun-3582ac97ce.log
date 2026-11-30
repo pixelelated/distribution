@@ -1,0 +1,582 @@
+hasher-scraper-lifetime: sources from git revision 3582ac97ce
+  CheevosIndex.cpp               sha256 5b5dde137534f943
+  CheevosIndex.h                 sha256 2267c9eedb53eba1
+  ThreadedHasher.cpp             sha256 74d6f5ef623235fa
+  ThreadedHasher.h               sha256 9500f96250fef761
+  scrapers/ThreadedScraper.cpp   sha256 0af189b2d6b39799
+  scrapers/ThreadedScraper.h     sha256 6ce81593348c4ba2
+address: built in 11 s
+FAIL address hasher plain        300 iterations,   1.4 s, rc 1
+       HARNESS hasher plain: 300 iterations, seed 15260, the hasher starts 12 threads, 1 thread(s) at rest, address sanitizer
+       VIOLATION iteration 0: c: the run's destructor ran while the instance still named it -- displayNotificationMessage
+       VIOLATION iteration 0: c: the run's destructor ran while the instance still named it -- topUpAfterIndex
+       VIOLATION iteration 0: c: the run's destructor ran while the instance still named it -- card close
+       VIOLATION iteration 7: c: a worker of the run worked while the instance was null (threads started before it was installed) -- FileData::getSystemName
+       VIOLATION iteration 9: c: a worker of the run worked while the instance was null (threads started before it was installed) -- FileData::getSystemName
+       VIOLATION iteration 9: c: a worker of the run worked while the instance was null (threads started before it was installed) -- FileData::getSystemName
+         violations 720 x c: a worker of the run worked while the instance was null (threads started before it was installed)
+         violations 900 x c: the run's destructor ran while the instance still named it
+         runs completed 300, cancelled 0, stopped before they began 0
+FAIL address hasher jitter       400 iterations,   0.5 s, rc 23
+       HARNESS hasher jitter: 400 iterations, seed 15261, the hasher starts 12 threads, 1 thread(s) at rest, address sanitizer
+       VIOLATION iteration 0: c: a worker of the run worked while the instance was null (threads started before it was installed) -- FileData::getSystemName
+       VIOLATION iteration 0: c: a worker of the run worked while the instance was null (threads started before it was installed) -- FileData::getSystemName
+       VIOLATION iteration 0: c: a worker of the run worked while the instance was null (threads started before it was installed) -- card updateText
+       VIOLATION iteration 0: c: the run's destructor ran while the instance still named it -- displayNotificationMessage
+       VIOLATION iteration 0: c: the run's destructor ran while the instance still named it -- topUpAfterIndex
+       VIOLATION iteration 0: c: the run's destructor ran while the instance still named it -- card close
+       DIED in iteration 51
+       | ==1922662==ERROR: AddressSanitizer: heap-use-after-free on address 0x6fafdede4de4 at pc 0x606d45d27fd4 bp 0x7fffb6f88290 sp 0x7fffb6f88280
+       | READ of size 4 at 0x6fafdede4de4 thread T0
+       |     #0 0x606d45d27fd3 in ThreadedHasher::start(Window*, ThreadedHasher::HasherType, bool, bool, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*) /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:373
+       |     #1 0x606d45cfabd2 in hasherIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:556
+       |     #2 0x606d45d06584 in main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:704
+       |     #3 0x728fdfa2a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #4 0x728fdfa2a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #5 0x606d45ce7fa4 in _start (/tmp/hasher-scraper-lifetime-axyoyr9i/lifetime-address+0x9fa4) (BuildId: 128967b75da66304fc133702053a3b22bfa10916)
+       | 
+       | 0x6fafdede4de4 is located 292 bytes inside of 304-byte region [0x6fafdede4cc0,0x6fafdede4df0)
+       | freed by thread T644 here:
+       |     #0 0x728fe032d89f in operator delete(void*, unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:190
+       |     #1 0x606d45d1e0da in ThreadedHasher::run() /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:251
+       |     #2 0x606d45d28ce5 in void std::__invoke_impl<void, void (ThreadedHasher::*)(), ThreadedHasher*>(std::__invoke_memfun_deref, void (ThreadedHasher::*&&)(), ThreadedHasher*&&) /usr/include/c++/15/bits/invoke.h:76
+       |     #3 0x606d45d28ce5 in std::__invoke_result<void (ThreadedHasher::*)(), ThreadedHasher*>::type std::__invoke<void (ThreadedHasher::*)(), ThreadedHasher*>(void (ThreadedHasher::*&&)(), ThreadedHasher*&&) /usr/include/c++/15/bits/invoke.h:98
+       |     #4 0x606d45d28ce5 in void std::thread::_Invoker<std::tuple<void (ThreadedHasher::*)(), ThreadedHasher*> >::_M_invoke<0ul, 1ul>(std::_Index_tuple<0ul, 1ul>) /usr/include/c++/15/bits/std_thread.h:303
+       |     #5 0x606d45d28ce5 in std::thread::_Invoker<std::tuple<void (ThreadedHasher::*)(), ThreadedHasher*> >::operator()() /usr/include/c++/15/bits/std_thread.h:310
+       |     #6 0x606d45d28ce5 in std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (ThreadedHasher::*)(), ThreadedHasher*> > >::_M_run() /usr/include/c++/15/bits/std_thread.h:255
+       |     #7 0x728fdfef5ef8  (/usr/lib/x86_64-linux-gnu/libstdc++.so.6+0xf5ef8) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #8 0x728fe0263a80 in asan_thread_start ../../../../src/libsanitizer/asan/asan_interceptors.cpp:246
+       |     #9 0x728fdfaa3db9  (/usr/lib/x86_64-linux-gnu/libc.so.6+0xa3db9) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       | 
+       | previously allocated by thread T0 here:
+       |     #0 0x728fe032c73f in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:109
+       |     #1 0x606d45d251f3 in ThreadedHasher::start(Window*, ThreadedHasher::HasherType, bool, bool, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*) /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:365
+       |     #2 0x606d45cfabd2 in hasherIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:556
+       |     #3 0x606d45d06584 in main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:704
+       |     #4 0x728fdfa2a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #5 0x728fdfa2a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #6 0x606d45ce7fa4 in _start (/tmp/hasher-scraper-lifetime-axyoyr9i/lifetime-address+0x9fa4) (BuildId: 128967b75da66304fc133702053a3b22bfa10916)
+       | 
+       | Thread T644 created by T0 here:
+       |     #0 0x728fe0321f80 in pthread_create ../../../../src/libsanitizer/asan/asan_interceptors.cpp:257
+       |     #1 0x728fdfef5ff0 in std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (/usr/lib/x86_64-linux-gnu/libstdc++.so.6+0xf5ff0) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #2 0x606d45d21e34 in std::thread::thread<void (ThreadedHasher::*)(), ThreadedHasher*, void>(void (ThreadedHasher::*&&)(), ThreadedHasher*&&) /usr/include/c++/15/bits/std_thread.h:175
+       |     #3 0x606d45d21e34 in ThreadedHasher::ThreadedHasher(Window*, ThreadedHasher::HasherType, std::queue<FileData*, std::deque<FileData*, std::allocator<FileData*> > >, std::vector<FileData*, std::allocator<FileData*> > const&, bool) /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:125
+       |     #4 0x606d45d26e3e in ThreadedHasher::start(Window*, ThreadedHasher::HasherType, bool, bool, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*) /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:365
+       |     #5 0x606d45cfabd2 in hasherIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:556
+       |     #6 0x606d45d06584 in main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:704
+       |     #7 0x728fdfa2a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #8 0x728fdfa2a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #9 0x606d45ce7fa4 in _start (/tmp/hasher-scraper-lifetime-axyoyr9i/lifetime-address+0x9fa4) (BuildId: 128967b75da66304fc133702053a3b22bfa10916)
+       | 
+       | SUMMARY: AddressSanitizer: heap-use-after-free /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:373 in ThreadedHasher::start(Window*, ThreadedHasher::HasherType, bool, bool, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*)
+       | Shadow bytes around the buggy address:
+       |   0x6fafdede4b00: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+       |   0x6fafdede4b80: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+       |   0x6fafdede4c00: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fa fa
+       |   0x6fafdede4c80: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+       |   0x6fafdede4d00: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+       | =>0x6fafdede4d80: fd fd fd fd fd fd fd fd fd fd fd fd[fd]fd fa fa
+       |   0x6fafdede4e00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+       |   0x6fafdede4e80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+       |   0x6fafdede4f00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+       |   0x6fafdede4f80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+       |   0x6fafdede5000: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+       | Shadow byte legend (one shadow byte represents 8 application bytes):
+       |   Addressable:           00
+       |   Partially addressable: 01 02 03 04 05 06 07 
+       |   Heap left redzone:       fa
+       | ... 16 more line(s)
+FAIL address hasher forced       200 iterations,   0.2 s, rc 23
+       HARNESS hasher forced: 200 iterations, seed 15262, the hasher starts 12 threads, 1 thread(s) at rest, address sanitizer
+       VIOLATION iteration 0: c: a worker of the run worked while the instance was null (threads started before it was installed) -- FileData::getSystemName
+       VIOLATION iteration 0: c: a worker of the run worked while the instance was null (threads started before it was installed) -- FileData::getSystemName
+       VIOLATION iteration 0: c: a worker of the run worked while the instance was null (threads started before it was installed) -- card updateText
+       DIED in iteration 0
+       | ==1923545==ERROR: AddressSanitizer: heap-use-after-free on address 0x7408ff9e0164 at pc 0x55e13e284fd4 bp 0x7ffea070f400 sp 0x7ffea070f3f0
+       | READ of size 4 at 0x7408ff9e0164 thread T0
+       |     #0 0x55e13e284fd3 in ThreadedHasher::start(Window*, ThreadedHasher::HasherType, bool, bool, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*) /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:373
+       |     #1 0x55e13e257bd2 in hasherIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:556
+       |     #2 0x55e13e263584 in main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:704
+       |     #3 0x76e90062a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #4 0x76e90062a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #5 0x55e13e244fa4 in _start (/tmp/hasher-scraper-lifetime-axyoyr9i/lifetime-address+0x9fa4) (BuildId: 128967b75da66304fc133702053a3b22bfa10916)
+       | 
+       | 0x7408ff9e0164 is located 292 bytes inside of 304-byte region [0x7408ff9e0040,0x7408ff9e0170)
+       | freed by thread T10 here:
+       |     #0 0x76e900f2d89f in operator delete(void*, unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:190
+       |     #1 0x55e13e27b0da in ThreadedHasher::run() /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:251
+       |     #2 0x55e13e285ce5 in void std::__invoke_impl<void, void (ThreadedHasher::*)(), ThreadedHasher*>(std::__invoke_memfun_deref, void (ThreadedHasher::*&&)(), ThreadedHasher*&&) /usr/include/c++/15/bits/invoke.h:76
+       |     #3 0x55e13e285ce5 in std::__invoke_result<void (ThreadedHasher::*)(), ThreadedHasher*>::type std::__invoke<void (ThreadedHasher::*)(), ThreadedHasher*>(void (ThreadedHasher::*&&)(), ThreadedHasher*&&) /usr/include/c++/15/bits/invoke.h:98
+       |     #4 0x55e13e285ce5 in void std::thread::_Invoker<std::tuple<void (ThreadedHasher::*)(), ThreadedHasher*> >::_M_invoke<0ul, 1ul>(std::_Index_tuple<0ul, 1ul>) /usr/include/c++/15/bits/std_thread.h:303
+       |     #5 0x55e13e285ce5 in std::thread::_Invoker<std::tuple<void (ThreadedHasher::*)(), ThreadedHasher*> >::operator()() /usr/include/c++/15/bits/std_thread.h:310
+       |     #6 0x55e13e285ce5 in std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (ThreadedHasher::*)(), ThreadedHasher*> > >::_M_run() /usr/include/c++/15/bits/std_thread.h:255
+       |     #7 0x76e900af5ef8  (/usr/lib/x86_64-linux-gnu/libstdc++.so.6+0xf5ef8) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #8 0x76e900e63a80 in asan_thread_start ../../../../src/libsanitizer/asan/asan_interceptors.cpp:246
+       |     #9 0x76e9006a3db9  (/usr/lib/x86_64-linux-gnu/libc.so.6+0xa3db9) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       | 
+       | previously allocated by thread T0 here:
+       |     #0 0x76e900f2c73f in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:109
+       |     #1 0x55e13e2821f3 in ThreadedHasher::start(Window*, ThreadedHasher::HasherType, bool, bool, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*) /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:365
+       |     #2 0x55e13e257bd2 in hasherIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:556
+       |     #3 0x55e13e263584 in main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:704
+       |     #4 0x76e90062a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #5 0x76e90062a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #6 0x55e13e244fa4 in _start (/tmp/hasher-scraper-lifetime-axyoyr9i/lifetime-address+0x9fa4) (BuildId: 128967b75da66304fc133702053a3b22bfa10916)
+       | 
+       | Thread T10 created by T0 here:
+       |     #0 0x76e900f21f80 in pthread_create ../../../../src/libsanitizer/asan/asan_interceptors.cpp:257
+       |     #1 0x76e900af5ff0 in std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (/usr/lib/x86_64-linux-gnu/libstdc++.so.6+0xf5ff0) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #2 0x55e13e27ee34 in std::thread::thread<void (ThreadedHasher::*)(), ThreadedHasher*, void>(void (ThreadedHasher::*&&)(), ThreadedHasher*&&) /usr/include/c++/15/bits/std_thread.h:175
+       |     #3 0x55e13e27ee34 in ThreadedHasher::ThreadedHasher(Window*, ThreadedHasher::HasherType, std::queue<FileData*, std::deque<FileData*, std::allocator<FileData*> > >, std::vector<FileData*, std::allocator<FileData*> > const&, bool) /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:125
+       |     #4 0x55e13e283e3e in ThreadedHasher::start(Window*, ThreadedHasher::HasherType, bool, bool, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*) /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:365
+       |     #5 0x55e13e257bd2 in hasherIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:556
+       |     #6 0x55e13e263584 in main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:704
+       |     #7 0x76e90062a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #8 0x76e90062a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #9 0x55e13e244fa4 in _start (/tmp/hasher-scraper-lifetime-axyoyr9i/lifetime-address+0x9fa4) (BuildId: 128967b75da66304fc133702053a3b22bfa10916)
+       | 
+       | SUMMARY: AddressSanitizer: heap-use-after-free /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:373 in ThreadedHasher::start(Window*, ThreadedHasher::HasherType, bool, bool, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*)
+       | Shadow bytes around the buggy address:
+       |   0x7408ff9dfe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+       |   0x7408ff9dff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+       |   0x7408ff9dff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+       |   0x7408ff9e0000: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+       |   0x7408ff9e0080: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+       | =>0x7408ff9e0100: fd fd fd fd fd fd fd fd fd fd fd fd[fd]fd fa fa
+       |   0x7408ff9e0180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+       |   0x7408ff9e0200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+       |   0x7408ff9e0280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+       |   0x7408ff9e0300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+       |   0x7408ff9e0380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+       | Shadow byte legend (one shadow byte represents 8 application bytes):
+       |   Addressable:           00
+       |   Partially addressable: 01 02 03 04 05 06 07 
+       |   Heap left redzone:       fa
+       | ... 16 more line(s)
+FAIL address scraper plain       300 iterations,   0.1 s, rc 23
+       HARNESS scraper plain: 300 iterations, seed 15263, the hasher starts 12 threads, 1 thread(s) at rest, address sanitizer
+       DIED in iteration 71
+       | ==1923620==ERROR: AddressSanitizer: heap-use-after-free on address 0x6ee0961e4780 at pc 0x57f82f3773b6 bp 0x7ffea5b24870 sp 0x7ffea5b24860
+       | WRITE of size 8 at 0x6ee0961e4780 thread T0
+       |     #0 0x57f82f3773b5 in ThreadedScraper::Process() scrapers/ThreadedScraper.cpp:53
+       |     #1 0x57f82f379054 in ThreadedScraper::start(Window*, std::queue<ScraperSearchParams, std::deque<ScraperSearchParams, std::allocator<ScraperSearchParams> > > const&) scrapers/ThreadedScraper.cpp:312
+       |     #2 0x57f82f32b9c9 in scraperIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:633
+       |     #3 0x57f82f32b9c9 in main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:706
+       |     #4 0x71e096e2a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #5 0x71e096e2a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #6 0x57f82f30efa4 in _start (/tmp/hasher-scraper-lifetime-axyoyr9i/lifetime-address+0x9fa4) (BuildId: 128967b75da66304fc133702053a3b22bfa10916)
+       | 
+       | 0x6ee0961e4780 is located 64 bytes inside of 192-byte region [0x6ee0961e4740,0x6ee0961e4800)
+       | freed by thread T145 here:
+       |     #0 0x71e09772d89f in operator delete(void*, unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:190
+       |     #1 0x57f82f380393 in ThreadedScraper::run() scrapers/ThreadedScraper.cpp:249
+       |     #2 0x57f82f380b79 in void std::__invoke_impl<void, void (ThreadedScraper::*)(), ThreadedScraper*>(std::__invoke_memfun_deref, void (ThreadedScraper::*&&)(), ThreadedScraper*&&) /usr/include/c++/15/bits/invoke.h:76
+       |     #3 0x57f82f380b79 in std::__invoke_result<void (ThreadedScraper::*)(), ThreadedScraper*>::type std::__invoke<void (ThreadedScraper::*)(), ThreadedScraper*>(void (ThreadedScraper::*&&)(), ThreadedScraper*&&) /usr/include/c++/15/bits/invoke.h:98
+       |     #4 0x57f82f380b79 in void std::thread::_Invoker<std::tuple<void (ThreadedScraper::*)(), ThreadedScraper*> >::_M_invoke<0ul, 1ul>(std::_Index_tuple<0ul, 1ul>) /usr/include/c++/15/bits/std_thread.h:303
+       |     #5 0x57f82f380b79 in std::thread::_Invoker<std::tuple<void (ThreadedScraper::*)(), ThreadedScraper*> >::operator()() /usr/include/c++/15/bits/std_thread.h:310
+       |     #6 0x57f82f380b79 in std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (ThreadedScraper::*)(), ThreadedScraper*> > >::_M_run() /usr/include/c++/15/bits/std_thread.h:255
+       |     #7 0x71e0972f5ef8  (/usr/lib/x86_64-linux-gnu/libstdc++.so.6+0xf5ef8) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #8 0x71e097663a80 in asan_thread_start ../../../../src/libsanitizer/asan/asan_interceptors.cpp:246
+       |     #9 0x71e096ea3db9  (/usr/lib/x86_64-linux-gnu/libc.so.6+0xa3db9) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       | 
+       | previously allocated by thread T0 here:
+       |     #0 0x71e09772c73f in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:109
+       |     #1 0x57f82f3781ff in ThreadedScraper::start(Window*, std::queue<ScraperSearchParams, std::deque<ScraperSearchParams, std::allocator<ScraperSearchParams> > > const&) scrapers/ThreadedScraper.cpp:308
+       |     #2 0x57f82f32b9c9 in scraperIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:633
+       |     #3 0x57f82f32b9c9 in main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:706
+       |     #4 0x71e096e2a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #5 0x71e096e2a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #6 0x57f82f30efa4 in _start (/tmp/hasher-scraper-lifetime-axyoyr9i/lifetime-address+0x9fa4) (BuildId: 128967b75da66304fc133702053a3b22bfa10916)
+       | 
+       | Thread T145 created by T0 here:
+       |     #0 0x71e097721f80 in pthread_create ../../../../src/libsanitizer/asan/asan_interceptors.cpp:257
+       |     #1 0x71e0972f5ff0 in std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (/usr/lib/x86_64-linux-gnu/libstdc++.so.6+0xf5ff0) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #2 0x57f82f37729f in std::thread::thread<void (ThreadedScraper::*)(), ThreadedScraper*, void>(void (ThreadedScraper::*&&)(), ThreadedScraper*&&) /usr/include/c++/15/bits/std_thread.h:175
+       |     #3 0x57f82f37729f in ThreadedScraper::Process() scrapers/ThreadedScraper.cpp:53
+       |     #4 0x57f82f379054 in ThreadedScraper::start(Window*, std::queue<ScraperSearchParams, std::deque<ScraperSearchParams, std::allocator<ScraperSearchParams> > > const&) scrapers/ThreadedScraper.cpp:312
+       |     #5 0x57f82f32b9c9 in scraperIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:633
+       |     #6 0x57f82f32b9c9 in main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:706
+       |     #7 0x71e096e2a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #8 0x71e096e2a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #9 0x57f82f30efa4 in _start (/tmp/hasher-scraper-lifetime-axyoyr9i/lifetime-address+0x9fa4) (BuildId: 128967b75da66304fc133702053a3b22bfa10916)
+       | 
+       | SUMMARY: AddressSanitizer: heap-use-after-free scrapers/ThreadedScraper.cpp:53 in ThreadedScraper::Process()
+       | Shadow bytes around the buggy address:
+       |   0x6ee0961e4500: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+       |   0x6ee0961e4580: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+       |   0x6ee0961e4600: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+       |   0x6ee0961e4680: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+       |   0x6ee0961e4700: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+       | =>0x6ee0961e4780:[fd]fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+       |   0x6ee0961e4800: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+       |   0x6ee0961e4880: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+       |   0x6ee0961e4900: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+       |   0x6ee0961e4980: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+       |   0x6ee0961e4a00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+       | Shadow byte legend (one shadow byte represents 8 application bytes):
+       |   Addressable:           00
+       |   Partially addressable: 01 02 03 04 05 06 07 
+       | ... 17 more line(s)
+FAIL address scraper jitter      400 iterations,   0.1 s, rc 23
+       HARNESS scraper jitter: 400 iterations, seed 15264, the hasher starts 12 threads, 1 thread(s) at rest, address sanitizer
+       DIED in iteration 12
+       | ==1923806==ERROR: AddressSanitizer: heap-use-after-free on address 0x773942de0cf8 at pc 0x5ae41a13f0bd bp 0x763940ffaf40 sp 0x763940ffaf30
+       | WRITE of size 4 at 0x773942de0cf8 thread T26
+       |     #0 0x5ae41a13f0bc in ThreadedScraper::stop() scrapers/ThreadedScraper.cpp:337
+       |     #1 0x5ae41a0e4326 in cancellerScraper /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:529
+       |     #2 0x5ae41a0e4326 in operator() /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:629
+       |     #3 0x5ae41a0e4326 in __invoke_impl<void, scraperIteration(int)::<lambda()> > /usr/include/c++/15/bits/invoke.h:63
+       |     #4 0x5ae41a0e4326 in __invoke<scraperIteration(int)::<lambda()> > /usr/include/c++/15/bits/invoke.h:98
+       |     #5 0x5ae41a0e4326 in _M_invoke<0> /usr/include/c++/15/bits/std_thread.h:303
+       |     #6 0x5ae41a0e4326 in operator() /usr/include/c++/15/bits/std_thread.h:310
+       |     #7 0x5ae41a0e4326 in _M_run /usr/include/c++/15/bits/std_thread.h:255
+       |     #8 0x7a3943ef5ef8  (/usr/lib/x86_64-linux-gnu/libstdc++.so.6+0xf5ef8) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #9 0x7a3944263a80 in asan_thread_start ../../../../src/libsanitizer/asan/asan_interceptors.cpp:246
+       |     #10 0x7a3943aa3db9  (/usr/lib/x86_64-linux-gnu/libc.so.6+0xa3db9) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #11 0x7a3943b3758b  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x13758b) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       | 
+       | 0x773942de0cf8 is located 184 bytes inside of 192-byte region [0x773942de0c40,0x773942de0d00)
+       | freed by thread T27 here:
+       |     #0 0x7a394432d89f in operator delete(void*, unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:190
+       |     #1 0x5ae41a153393 in ThreadedScraper::run() scrapers/ThreadedScraper.cpp:249
+       |     #2 0x5ae41a153b79 in void std::__invoke_impl<void, void (ThreadedScraper::*)(), ThreadedScraper*>(std::__invoke_memfun_deref, void (ThreadedScraper::*&&)(), ThreadedScraper*&&) /usr/include/c++/15/bits/invoke.h:76
+       |     #3 0x5ae41a153b79 in std::__invoke_result<void (ThreadedScraper::*)(), ThreadedScraper*>::type std::__invoke<void (ThreadedScraper::*)(), ThreadedScraper*>(void (ThreadedScraper::*&&)(), ThreadedScraper*&&) /usr/include/c++/15/bits/invoke.h:98
+       |     #4 0x5ae41a153b79 in void std::thread::_Invoker<std::tuple<void (ThreadedScraper::*)(), ThreadedScraper*> >::_M_invoke<0ul, 1ul>(std::_Index_tuple<0ul, 1ul>) /usr/include/c++/15/bits/std_thread.h:303
+       |     #5 0x5ae41a153b79 in std::thread::_Invoker<std::tuple<void (ThreadedScraper::*)(), ThreadedScraper*> >::operator()() /usr/include/c++/15/bits/std_thread.h:310
+       |     #6 0x5ae41a153b79 in std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (ThreadedScraper::*)(), ThreadedScraper*> > >::_M_run() /usr/include/c++/15/bits/std_thread.h:255
+       |     #7 0x7a3943ef5ef8  (/usr/lib/x86_64-linux-gnu/libstdc++.so.6+0xf5ef8) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #8 0x7a3944263a80 in asan_thread_start ../../../../src/libsanitizer/asan/asan_interceptors.cpp:246
+       |     #9 0x7a3943aa3db9  (/usr/lib/x86_64-linux-gnu/libc.so.6+0xa3db9) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       | 
+       | previously allocated by thread T0 here:
+       |     #0 0x7a394432c73f in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:109
+       |     #1 0x5ae41a14b1ff in ThreadedScraper::start(Window*, std::queue<ScraperSearchParams, std::deque<ScraperSearchParams, std::allocator<ScraperSearchParams> > > const&) scrapers/ThreadedScraper.cpp:308
+       |     #2 0x5ae41a0fe9c9 in scraperIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:633
+       |     #3 0x5ae41a0fe9c9 in main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:706
+       |     #4 0x7a3943a2a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #5 0x7a3943a2a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #6 0x5ae41a0e1fa4 in _start (/tmp/hasher-scraper-lifetime-axyoyr9i/lifetime-address+0x9fa4) (BuildId: 128967b75da66304fc133702053a3b22bfa10916)
+       | 
+       | Thread T26 created by T0 here:
+       |     #0 0x7a3944321f80 in pthread_create ../../../../src/libsanitizer/asan/asan_interceptors.cpp:257
+       |     #1 0x7a3943ef5ff0 in std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (/usr/lib/x86_64-linux-gnu/libstdc++.so.6+0xf5ff0) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #2 0x5ae41a0fe8c7 in thread<scraperIteration(int)::<lambda()> > /usr/include/c++/15/bits/std_thread.h:175
+       |     #3 0x5ae41a0fe8c7 in scraperIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:629
+       |     #4 0x5ae41a0fe8c7 in main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:706
+       |     #5 0x7a3943a2a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #6 0x7a3943a2a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #7 0x5ae41a0e1fa4 in _start (/tmp/hasher-scraper-lifetime-axyoyr9i/lifetime-address+0x9fa4) (BuildId: 128967b75da66304fc133702053a3b22bfa10916)
+       | 
+       | Thread T27 created by T0 here:
+       |     #0 0x7a3944321f80 in pthread_create ../../../../src/libsanitizer/asan/asan_interceptors.cpp:257
+       |     #1 0x7a3943ef5ff0 in std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (/usr/lib/x86_64-linux-gnu/libstdc++.so.6+0xf5ff0) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #2 0x5ae41a14a29f in std::thread::thread<void (ThreadedScraper::*)(), ThreadedScraper*, void>(void (ThreadedScraper::*&&)(), ThreadedScraper*&&) /usr/include/c++/15/bits/std_thread.h:175
+       |     #3 0x5ae41a14a29f in ThreadedScraper::Process() scrapers/ThreadedScraper.cpp:53
+       |     #4 0x5ae41a14c054 in ThreadedScraper::start(Window*, std::queue<ScraperSearchParams, std::deque<ScraperSearchParams, std::allocator<ScraperSearchParams> > > const&) scrapers/ThreadedScraper.cpp:312
+       |     #5 0x5ae41a0fe9c9 in scraperIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:633
+       |     #6 0x5ae41a0fe9c9 in main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:706
+       |     #7 0x7a3943a2a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #8 0x7a3943a2a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #9 0x5ae41a0e1fa4 in _start (/tmp/hasher-scraper-lifetime-axyoyr9i/lifetime-address+0x9fa4) (BuildId: 128967b75da66304fc133702053a3b22bfa10916)
+       | 
+       | SUMMARY: AddressSanitizer: heap-use-after-free scrapers/ThreadedScraper.cpp:337 in ThreadedScraper::stop()
+       | ... 32 more line(s)
+FAIL address scraper forced      300 iterations,   0.1 s, rc 23
+       HARNESS scraper forced: 300 iterations, seed 15265, the hasher starts 12 threads, 1 thread(s) at rest, address sanitizer
+       DIED in iteration 0
+       | ==1923900==ERROR: AddressSanitizer: heap-use-after-free on address 0x735b57de00f8 at pc 0x5b3794b770bd bp 0x725b55ffaf40 sp 0x725b55ffaf30
+       | WRITE of size 4 at 0x735b57de00f8 thread T2
+       |     #0 0x5b3794b770bc in ThreadedScraper::stop() scrapers/ThreadedScraper.cpp:337
+       |     #1 0x5b3794b1c326 in cancellerScraper /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:529
+       |     #2 0x5b3794b1c326 in operator() /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:629
+       |     #3 0x5b3794b1c326 in __invoke_impl<void, scraperIteration(int)::<lambda()> > /usr/include/c++/15/bits/invoke.h:63
+       |     #4 0x5b3794b1c326 in __invoke<scraperIteration(int)::<lambda()> > /usr/include/c++/15/bits/invoke.h:98
+       |     #5 0x5b3794b1c326 in _M_invoke<0> /usr/include/c++/15/bits/std_thread.h:303
+       |     #6 0x5b3794b1c326 in operator() /usr/include/c++/15/bits/std_thread.h:310
+       |     #7 0x5b3794b1c326 in _M_run /usr/include/c++/15/bits/std_thread.h:255
+       |     #8 0x765b58ef5ef8  (/usr/lib/x86_64-linux-gnu/libstdc++.so.6+0xf5ef8) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #9 0x765b59263a80 in asan_thread_start ../../../../src/libsanitizer/asan/asan_interceptors.cpp:246
+       |     #10 0x765b58aa3db9  (/usr/lib/x86_64-linux-gnu/libc.so.6+0xa3db9) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #11 0x765b58b3758b  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x13758b) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       | 
+       | 0x735b57de00f8 is located 184 bytes inside of 192-byte region [0x735b57de0040,0x735b57de0100)
+       | freed by thread T3 here:
+       |     #0 0x765b5932d89f in operator delete(void*, unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:190
+       |     #1 0x5b3794b8b393 in ThreadedScraper::run() scrapers/ThreadedScraper.cpp:249
+       |     #2 0x5b3794b8bb79 in void std::__invoke_impl<void, void (ThreadedScraper::*)(), ThreadedScraper*>(std::__invoke_memfun_deref, void (ThreadedScraper::*&&)(), ThreadedScraper*&&) /usr/include/c++/15/bits/invoke.h:76
+       |     #3 0x5b3794b8bb79 in std::__invoke_result<void (ThreadedScraper::*)(), ThreadedScraper*>::type std::__invoke<void (ThreadedScraper::*)(), ThreadedScraper*>(void (ThreadedScraper::*&&)(), ThreadedScraper*&&) /usr/include/c++/15/bits/invoke.h:98
+       |     #4 0x5b3794b8bb79 in void std::thread::_Invoker<std::tuple<void (ThreadedScraper::*)(), ThreadedScraper*> >::_M_invoke<0ul, 1ul>(std::_Index_tuple<0ul, 1ul>) /usr/include/c++/15/bits/std_thread.h:303
+       |     #5 0x5b3794b8bb79 in std::thread::_Invoker<std::tuple<void (ThreadedScraper::*)(), ThreadedScraper*> >::operator()() /usr/include/c++/15/bits/std_thread.h:310
+       |     #6 0x5b3794b8bb79 in std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (ThreadedScraper::*)(), ThreadedScraper*> > >::_M_run() /usr/include/c++/15/bits/std_thread.h:255
+       |     #7 0x765b58ef5ef8  (/usr/lib/x86_64-linux-gnu/libstdc++.so.6+0xf5ef8) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #8 0x765b59263a80 in asan_thread_start ../../../../src/libsanitizer/asan/asan_interceptors.cpp:246
+       |     #9 0x765b58aa3db9  (/usr/lib/x86_64-linux-gnu/libc.so.6+0xa3db9) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       | 
+       | previously allocated by thread T0 here:
+       |     #0 0x765b5932c73f in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:109
+       |     #1 0x5b3794b831ff in ThreadedScraper::start(Window*, std::queue<ScraperSearchParams, std::deque<ScraperSearchParams, std::allocator<ScraperSearchParams> > > const&) scrapers/ThreadedScraper.cpp:308
+       |     #2 0x5b3794b369c9 in scraperIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:633
+       |     #3 0x5b3794b369c9 in main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:706
+       |     #4 0x765b58a2a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #5 0x765b58a2a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #6 0x5b3794b19fa4 in _start (/tmp/hasher-scraper-lifetime-axyoyr9i/lifetime-address+0x9fa4) (BuildId: 128967b75da66304fc133702053a3b22bfa10916)
+       | 
+       | Thread T2 created by T0 here:
+       |     #0 0x765b59321f80 in pthread_create ../../../../src/libsanitizer/asan/asan_interceptors.cpp:257
+       |     #1 0x765b58ef5ff0 in std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (/usr/lib/x86_64-linux-gnu/libstdc++.so.6+0xf5ff0) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #2 0x5b3794b368c7 in thread<scraperIteration(int)::<lambda()> > /usr/include/c++/15/bits/std_thread.h:175
+       |     #3 0x5b3794b368c7 in scraperIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:629
+       |     #4 0x5b3794b368c7 in main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:706
+       |     #5 0x765b58a2a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #6 0x765b58a2a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #7 0x5b3794b19fa4 in _start (/tmp/hasher-scraper-lifetime-axyoyr9i/lifetime-address+0x9fa4) (BuildId: 128967b75da66304fc133702053a3b22bfa10916)
+       | 
+       | Thread T3 created by T0 here:
+       |     #0 0x765b59321f80 in pthread_create ../../../../src/libsanitizer/asan/asan_interceptors.cpp:257
+       |     #1 0x765b58ef5ff0 in std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (/usr/lib/x86_64-linux-gnu/libstdc++.so.6+0xf5ff0) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #2 0x5b3794b8229f in std::thread::thread<void (ThreadedScraper::*)(), ThreadedScraper*, void>(void (ThreadedScraper::*&&)(), ThreadedScraper*&&) /usr/include/c++/15/bits/std_thread.h:175
+       |     #3 0x5b3794b8229f in ThreadedScraper::Process() scrapers/ThreadedScraper.cpp:53
+       |     #4 0x5b3794b84054 in ThreadedScraper::start(Window*, std::queue<ScraperSearchParams, std::deque<ScraperSearchParams, std::allocator<ScraperSearchParams> > > const&) scrapers/ThreadedScraper.cpp:312
+       |     #5 0x5b3794b369c9 in scraperIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:633
+       |     #6 0x5b3794b369c9 in main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:706
+       |     #7 0x765b58a2a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #8 0x765b58a2a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       |     #9 0x5b3794b19fa4 in _start (/tmp/hasher-scraper-lifetime-axyoyr9i/lifetime-address+0x9fa4) (BuildId: 128967b75da66304fc133702053a3b22bfa10916)
+       | 
+       | SUMMARY: AddressSanitizer: heap-use-after-free scrapers/ThreadedScraper.cpp:337 in ThreadedScraper::stop()
+       | ... 32 more line(s)
+thread: built in 7 s
+FAIL thread hasher plain         300 iterations,   0.2 s, rc 66
+       HARNESS hasher plain: 300 iterations, seed 15260, the hasher starts 12 threads, 2 thread(s) at rest, thread sanitizer
+       VIOLATION iteration 0: c: a worker of the run worked while the instance was null (threads started before it was installed) -- FileData::getSystemName
+       VIOLATION iteration 0: c: a worker of the run worked while the instance was null (threads started before it was installed) -- FileData::getSystemName
+       VIOLATION iteration 0: c: a worker of the run worked while the instance was null (threads started before it was installed) -- card updateText
+       DIED in iteration 0
+       | WARNING: ThreadSanitizer: data race (pid=1927209)
+       |   Write of size 8 at 0x555555588788 by main thread:
+       |     #0 ThreadedHasher::start(Window*, ThreadedHasher::HasherType, bool, bool, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*) /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:382 (lifetime-thread+0x1b749) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #1 hasherIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:556 (lifetime-thread+0xa83b) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #2 main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:704 (lifetime-thread+0xefbd) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       | 
+       |   Previous read of size 8 at 0x555555588788 by thread T2:
+       |     #0 hasherInstance /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:180 (lifetime-thread+0x69a1) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #1 hasherPoint /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:238 (lifetime-thread+0x69a1)
+       |     #2 hooks::at(hooks::Point) /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:321 (lifetime-thread+0x69a1)
+       |     #3 saveToGamelistRecovery(FileData*) /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:360 (lifetime-thread+0x7564) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #4 ThreadedHasher::run() /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:234 (lifetime-thread+0x17455) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #5 void std::__invoke_impl<void, void (ThreadedHasher::*)(), ThreadedHasher*>(std::__invoke_memfun_deref, void (ThreadedHasher::*&&)(), ThreadedHasher*&&) /usr/include/c++/15/bits/invoke.h:76 (lifetime-thread+0x1c350) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #6 std::__invoke_result<void (ThreadedHasher::*)(), ThreadedHasher*>::type std::__invoke<void (ThreadedHasher::*)(), ThreadedHasher*>(void (ThreadedHasher::*&&)(), ThreadedHasher*&&) /usr/include/c++/15/bits/invoke.h:98 (lifetime-thread+0x1c350)
+       |     #7 void std::thread::_Invoker<std::tuple<void (ThreadedHasher::*)(), ThreadedHasher*> >::_M_invoke<0ul, 1ul>(std::_Index_tuple<0ul, 1ul>) /usr/include/c++/15/bits/std_thread.h:303 (lifetime-thread+0x1c350)
+       |     #8 std::thread::_Invoker<std::tuple<void (ThreadedHasher::*)(), ThreadedHasher*> >::operator()() /usr/include/c++/15/bits/std_thread.h:310 (lifetime-thread+0x1c350)
+       |     #9 std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (ThreadedHasher::*)(), ThreadedHasher*> > >::_M_run() /usr/include/c++/15/bits/std_thread.h:255 (lifetime-thread+0x1c350)
+       |     #10 <null> <null> (libstdc++.so.6+0xf5ef8) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       | 
+       |   Location is global 'ThreadedHasher::mInstance' of size 8 at 0x555555588788 (lifetime-thread+0x34788)
+       | 
+       |   Thread T2 (tid=1927224, finished) created by main thread at:
+       |     #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1078 (libtsan.so.2+0x5cb02) (BuildId: 66d37dc704b813df6c813b77217284deb43a0042)
+       |     #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xf5ff0) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #2 ThreadedHasher::start(Window*, ThreadedHasher::HasherType, bool, bool, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*) /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:365 (lifetime-thread+0x1b6f9) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #3 hasherIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:556 (lifetime-thread+0xa83b) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #4 main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:704 (lifetime-thread+0xefbd) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       | 
+       | SUMMARY: ThreadSanitizer: data race /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:382 in ThreadedHasher::start(Window*, ThreadedHasher::HasherType, bool, bool, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*)
+       | ==================
+FAIL thread hasher jitter        400 iterations,   0.2 s, rc 66
+       HARNESS hasher jitter: 400 iterations, seed 15261, the hasher starts 12 threads, 2 thread(s) at rest, thread sanitizer
+       VIOLATION iteration 0: c: a worker of the run worked while the instance was null (threads started before it was installed) -- FileData::getSystemName
+       VIOLATION iteration 0: c: a worker of the run worked while the instance was null (threads started before it was installed) -- FileData::getSystemName
+       VIOLATION iteration 0: c: a worker of the run worked while the instance was null (threads started before it was installed) -- card updateText
+       DIED in iteration 0
+       | WARNING: ThreadSanitizer: data race (pid=1927266)
+       |   Write of size 8 at 0x568af0769788 by main thread:
+       |     #0 ThreadedHasher::start(Window*, ThreadedHasher::HasherType, bool, bool, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*) /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:382 (lifetime-thread+0x1b749) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #1 hasherIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:556 (lifetime-thread+0xa83b) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #2 main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:704 (lifetime-thread+0xefbd) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       | 
+       |   Previous read of size 8 at 0x568af0769788 by thread T3:
+       |     #0 hasherInstance /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:180 (lifetime-thread+0x69a1) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #1 hasherPoint /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:238 (lifetime-thread+0x69a1)
+       |     #2 hooks::at(hooks::Point) /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:321 (lifetime-thread+0x69a1)
+       |     #3 saveToGamelistRecovery(FileData*) /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:360 (lifetime-thread+0x7564) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #4 ThreadedHasher::run() /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:234 (lifetime-thread+0x17455) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #5 void std::__invoke_impl<void, void (ThreadedHasher::*)(), ThreadedHasher*>(std::__invoke_memfun_deref, void (ThreadedHasher::*&&)(), ThreadedHasher*&&) /usr/include/c++/15/bits/invoke.h:76 (lifetime-thread+0x1c350) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #6 std::__invoke_result<void (ThreadedHasher::*)(), ThreadedHasher*>::type std::__invoke<void (ThreadedHasher::*)(), ThreadedHasher*>(void (ThreadedHasher::*&&)(), ThreadedHasher*&&) /usr/include/c++/15/bits/invoke.h:98 (lifetime-thread+0x1c350)
+       |     #7 void std::thread::_Invoker<std::tuple<void (ThreadedHasher::*)(), ThreadedHasher*> >::_M_invoke<0ul, 1ul>(std::_Index_tuple<0ul, 1ul>) /usr/include/c++/15/bits/std_thread.h:303 (lifetime-thread+0x1c350)
+       |     #8 std::thread::_Invoker<std::tuple<void (ThreadedHasher::*)(), ThreadedHasher*> >::operator()() /usr/include/c++/15/bits/std_thread.h:310 (lifetime-thread+0x1c350)
+       |     #9 std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (ThreadedHasher::*)(), ThreadedHasher*> > >::_M_run() /usr/include/c++/15/bits/std_thread.h:255 (lifetime-thread+0x1c350)
+       |     #10 <null> <null> (libstdc++.so.6+0xf5ef8) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       | 
+       |   Location is global 'ThreadedHasher::mInstance' of size 8 at 0x568af0769788 (lifetime-thread+0x34788)
+       | 
+       |   Thread T3 (tid=1927284, finished) created by main thread at:
+       |     #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1078 (libtsan.so.2+0x5cb02) (BuildId: 66d37dc704b813df6c813b77217284deb43a0042)
+       |     #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xf5ff0) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #2 ThreadedHasher::start(Window*, ThreadedHasher::HasherType, bool, bool, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*) /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:365 (lifetime-thread+0x1b6f9) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #3 hasherIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:556 (lifetime-thread+0xa83b) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #4 main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:704 (lifetime-thread+0xefbd) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       | 
+       | SUMMARY: ThreadSanitizer: data race /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:382 in ThreadedHasher::start(Window*, ThreadedHasher::HasherType, bool, bool, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*)
+       | ==================
+FAIL thread hasher forced        200 iterations,   0.1 s, rc 66
+       HARNESS hasher forced: 200 iterations, seed 15262, the hasher starts 12 threads, 2 thread(s) at rest, thread sanitizer
+       VIOLATION iteration 0: c: a worker of the run worked while the instance was null (threads started before it was installed) -- FileData::getSystemName
+       VIOLATION iteration 0: c: a worker of the run worked while the instance was null (threads started before it was installed) -- FileData::getSystemName
+       VIOLATION iteration 0: c: a worker of the run worked while the instance was null (threads started before it was installed) -- card updateText
+       DIED in iteration 0
+       | WARNING: ThreadSanitizer: heap-use-after-free (pid=1927320)
+       |   Read of size 8 at 0x724400000110 by main thread:
+       |     #0 std::thread*& std::vector<std::thread*, std::allocator<std::thread*> >::emplace_back<std::thread*>(std::thread*&&) /usr/include/c++/15/bits/vector.tcc:114 (lifetime-thread+0x19c7a) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #1 std::vector<std::thread*, std::allocator<std::thread*> >::push_back(std::thread*&&) /usr/include/c++/15/bits/stl_vector.h:1434 (lifetime-thread+0x19c7a)
+       |     #2 ThreadedHasher::ThreadedHasher(Window*, ThreadedHasher::HasherType, std::queue<FileData*, std::deque<FileData*, std::allocator<FileData*> > >, std::vector<FileData*, std::allocator<FileData*> > const&, bool) /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:125 (lifetime-thread+0x19c7a)
+       |     #3 ThreadedHasher::start(Window*, ThreadedHasher::HasherType, bool, bool, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*) /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:365 (lifetime-thread+0x1b6f9) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #4 hasherIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:556 (lifetime-thread+0xa83b) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #5 main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:704 (lifetime-thread+0xefbd) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       | 
+       |   Previous write of size 8 at 0x724400000110 by thread T13:
+       |     #0 operator delete(void*, unsigned long) ../../../../src/libsanitizer/tsan/tsan_new_delete.cpp:150 (libtsan.so.2+0xab037) (BuildId: 66d37dc704b813df6c813b77217284deb43a0042)
+       |     #1 ThreadedHasher::run() /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:251 (lifetime-thread+0x18435) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #2 void std::__invoke_impl<void, void (ThreadedHasher::*)(), ThreadedHasher*>(std::__invoke_memfun_deref, void (ThreadedHasher::*&&)(), ThreadedHasher*&&) /usr/include/c++/15/bits/invoke.h:76 (lifetime-thread+0x1c350) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #3 std::__invoke_result<void (ThreadedHasher::*)(), ThreadedHasher*>::type std::__invoke<void (ThreadedHasher::*)(), ThreadedHasher*>(void (ThreadedHasher::*&&)(), ThreadedHasher*&&) /usr/include/c++/15/bits/invoke.h:98 (lifetime-thread+0x1c350)
+       |     #4 void std::thread::_Invoker<std::tuple<void (ThreadedHasher::*)(), ThreadedHasher*> >::_M_invoke<0ul, 1ul>(std::_Index_tuple<0ul, 1ul>) /usr/include/c++/15/bits/std_thread.h:303 (lifetime-thread+0x1c350)
+       |     #5 std::thread::_Invoker<std::tuple<void (ThreadedHasher::*)(), ThreadedHasher*> >::operator()() /usr/include/c++/15/bits/std_thread.h:310 (lifetime-thread+0x1c350)
+       |     #6 std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (ThreadedHasher::*)(), ThreadedHasher*> > >::_M_run() /usr/include/c++/15/bits/std_thread.h:255 (lifetime-thread+0x1c350)
+       |     #7 <null> <null> (libstdc++.so.6+0xf5ef8) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       | 
+       |   Thread T13 (tid=1927338, finished) created by main thread at:
+       |     #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1078 (libtsan.so.2+0x5cb02) (BuildId: 66d37dc704b813df6c813b77217284deb43a0042)
+       |     #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xf5ff0) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #2 ThreadedHasher::start(Window*, ThreadedHasher::HasherType, bool, bool, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*) /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:365 (lifetime-thread+0x1b6f9) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #3 hasherIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:556 (lifetime-thread+0xa83b) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #4 main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:704 (lifetime-thread+0xefbd) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       | 
+       | SUMMARY: ThreadSanitizer: heap-use-after-free /tmp/hasher-scraper-lifetime-axyoyr9i/ThreadedHasher.cpp:125 in ThreadedHasher::ThreadedHasher(Window*, ThreadedHasher::HasherType, std::queue<FileData*, std::deque<FileData*, std::allocator<FileData*> > >, std::vector<FileData*, std::allocator<FileData*> > const&, bool)
+       | ==================
+FAIL thread scraper plain        300 iterations,   0.1 s, rc 66
+       HARNESS scraper plain: 300 iterations, seed 15263, the hasher starts 12 threads, 2 thread(s) at rest, thread sanitizer
+       DIED in iteration 0
+       | WARNING: ThreadSanitizer: data race (pid=1927352)
+       |   Write of size 8 at 0x555555588890 by main thread:
+       |     #0 ThreadedScraper::start(Window*, std::queue<ScraperSearchParams, std::deque<ScraperSearchParams, std::allocator<ScraperSearchParams> > > const&) scrapers/ThreadedScraper.cpp:308 (lifetime-thread+0x27e4a) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #1 scraperIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:633 (lifetime-thread+0xe30a) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #2 main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:706 (lifetime-thread+0xe30a)
+       | 
+       |   Previous read of size 8 at 0x555555588890 by thread T2:
+       |     #0 ThreadedScraper::stop() scrapers/ThreadedScraper.cpp:327 (lifetime-thread+0x21577) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #1 cancellerScraper /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:529 (lifetime-thread+0x5f2b) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #2 operator() /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:629 (lifetime-thread+0x5f2b)
+       |     #3 __invoke_impl<void, scraperIteration(int)::<lambda()> > /usr/include/c++/15/bits/invoke.h:63 (lifetime-thread+0x5f2b)
+       |     #4 __invoke<scraperIteration(int)::<lambda()> > /usr/include/c++/15/bits/invoke.h:98 (lifetime-thread+0x5f2b)
+       |     #5 _M_invoke<0> /usr/include/c++/15/bits/std_thread.h:303 (lifetime-thread+0x5f2b)
+       |     #6 operator() /usr/include/c++/15/bits/std_thread.h:310 (lifetime-thread+0x5f2b)
+       |     #7 _M_run /usr/include/c++/15/bits/std_thread.h:255 (lifetime-thread+0x5f2b)
+       |     #8 <null> <null> (libstdc++.so.6+0xf5ef8) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       | 
+       |   Location is global 'ThreadedScraper::mInstance' of size 8 at 0x555555588890 (lifetime-thread+0x34890)
+       | 
+       |   Thread T2 (tid=1927368, finished) created by main thread at:
+       |     #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1078 (libtsan.so.2+0x5cb02) (BuildId: 66d37dc704b813df6c813b77217284deb43a0042)
+       |     #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xf5ff0) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #2 <null> <null> (libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       | 
+       | SUMMARY: ThreadSanitizer: data race scrapers/ThreadedScraper.cpp:308 in ThreadedScraper::start(Window*, std::queue<ScraperSearchParams, std::deque<ScraperSearchParams, std::allocator<ScraperSearchParams> > > const&)
+       | ==================
+FAIL thread scraper jitter       400 iterations,   0.1 s, rc 66
+       HARNESS scraper jitter: 400 iterations, seed 15264, the hasher starts 12 threads, 2 thread(s) at rest, thread sanitizer
+       DIED in iteration 0
+       | WARNING: ThreadSanitizer: data race (pid=1927405)
+       |   Read of size 8 at 0x56ac44870890 by thread T2:
+       |     #0 ThreadedScraper::stop() scrapers/ThreadedScraper.cpp:327 (lifetime-thread+0x21577) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #1 cancellerScraper /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:529 (lifetime-thread+0x5f2b) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #2 operator() /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:629 (lifetime-thread+0x5f2b)
+       |     #3 __invoke_impl<void, scraperIteration(int)::<lambda()> > /usr/include/c++/15/bits/invoke.h:63 (lifetime-thread+0x5f2b)
+       |     #4 __invoke<scraperIteration(int)::<lambda()> > /usr/include/c++/15/bits/invoke.h:98 (lifetime-thread+0x5f2b)
+       |     #5 _M_invoke<0> /usr/include/c++/15/bits/std_thread.h:303 (lifetime-thread+0x5f2b)
+       |     #6 operator() /usr/include/c++/15/bits/std_thread.h:310 (lifetime-thread+0x5f2b)
+       |     #7 _M_run /usr/include/c++/15/bits/std_thread.h:255 (lifetime-thread+0x5f2b)
+       |     #8 <null> <null> (libstdc++.so.6+0xf5ef8) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       | 
+       |   Previous write of size 8 at 0x56ac44870890 by main thread:
+       |     #0 ThreadedScraper::start(Window*, std::queue<ScraperSearchParams, std::deque<ScraperSearchParams, std::allocator<ScraperSearchParams> > > const&) scrapers/ThreadedScraper.cpp:308 (lifetime-thread+0x27e4a) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #1 scraperIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:633 (lifetime-thread+0xe30a) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #2 main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:706 (lifetime-thread+0xe30a)
+       | 
+       |   As if synchronized via sleep:
+       |     #0 nanosleep ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:396 (libtsan.so.2+0x59dcf) (BuildId: 66d37dc704b813df6c813b77217284deb43a0042)
+       |     #1 void std::this_thread::sleep_for<long, std::ratio<1l, 1000000l> >(std::chrono::duration<long, std::ratio<1l, 1000000l> > const&) /usr/include/c++/15/bits/this_thread_sleep.h:82 (lifetime-thread+0x5f4e) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #2 cancellerScraper /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:526 (lifetime-thread+0x5f4e)
+       |     #3 operator() /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:629 (lifetime-thread+0x5f4e)
+       |     #4 __invoke_impl<void, scraperIteration(int)::<lambda()> > /usr/include/c++/15/bits/invoke.h:63 (lifetime-thread+0x5f4e)
+       |     #5 __invoke<scraperIteration(int)::<lambda()> > /usr/include/c++/15/bits/invoke.h:98 (lifetime-thread+0x5f4e)
+       |     #6 _M_invoke<0> /usr/include/c++/15/bits/std_thread.h:303 (lifetime-thread+0x5f4e)
+       |     #7 operator() /usr/include/c++/15/bits/std_thread.h:310 (lifetime-thread+0x5f4e)
+       |     #8 _M_run /usr/include/c++/15/bits/std_thread.h:255 (lifetime-thread+0x5f4e)
+       |     #9 <null> <null> (libstdc++.so.6+0xf5ef8) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       | 
+       |   Location is global 'ThreadedScraper::mInstance' of size 8 at 0x56ac44870890 (lifetime-thread+0x34890)
+       | 
+       |   Thread T2 (tid=1927422, running) created by main thread at:
+       |     #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1078 (libtsan.so.2+0x5cb02) (BuildId: 66d37dc704b813df6c813b77217284deb43a0042)
+       |     #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xf5ff0) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #2 <null> <null> (libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       | 
+       | SUMMARY: ThreadSanitizer: data race scrapers/ThreadedScraper.cpp:327 in ThreadedScraper::stop()
+       | ==================
+FAIL thread scraper forced       300 iterations,   0.1 s, rc 66
+       HARNESS scraper forced: 300 iterations, seed 15265, the hasher starts 12 threads, 2 thread(s) at rest, thread sanitizer
+       DIED in iteration 0
+       | WARNING: ThreadSanitizer: data race (pid=1927466)
+       |   Write of size 8 at 0x555555588890 by thread T3:
+       |     #0 ThreadedScraper::~ThreadedScraper() scrapers/ThreadedScraper.cpp:76 (lifetime-thread+0x266a8) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #1 ThreadedScraper::run() scrapers/ThreadedScraper.cpp:249 (lifetime-thread+0x2aebb) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #2 void std::__invoke_impl<void, void (ThreadedScraper::*)(), ThreadedScraper*>(std::__invoke_memfun_deref, void (ThreadedScraper::*&&)(), ThreadedScraper*&&) /usr/include/c++/15/bits/invoke.h:76 (lifetime-thread+0x2b154) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #3 std::__invoke_result<void (ThreadedScraper::*)(), ThreadedScraper*>::type std::__invoke<void (ThreadedScraper::*)(), ThreadedScraper*>(void (ThreadedScraper::*&&)(), ThreadedScraper*&&) /usr/include/c++/15/bits/invoke.h:98 (lifetime-thread+0x2b154)
+       |     #4 void std::thread::_Invoker<std::tuple<void (ThreadedScraper::*)(), ThreadedScraper*> >::_M_invoke<0ul, 1ul>(std::_Index_tuple<0ul, 1ul>) /usr/include/c++/15/bits/std_thread.h:303 (lifetime-thread+0x2b154)
+       |     #5 std::thread::_Invoker<std::tuple<void (ThreadedScraper::*)(), ThreadedScraper*> >::operator()() /usr/include/c++/15/bits/std_thread.h:310 (lifetime-thread+0x2b154)
+       |     #6 std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (ThreadedScraper::*)(), ThreadedScraper*> > >::_M_run() /usr/include/c++/15/bits/std_thread.h:255 (lifetime-thread+0x2b154)
+       |     #7 <null> <null> (libstdc++.so.6+0xf5ef8) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       | 
+       |   Previous read of size 8 at 0x555555588890 by thread T2:
+       |     #0 ThreadedScraper::stop() scrapers/ThreadedScraper.cpp:327 (lifetime-thread+0x21577) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #1 cancellerScraper /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:529 (lifetime-thread+0x5f2b) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #2 operator() /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:629 (lifetime-thread+0x5f2b)
+       |     #3 __invoke_impl<void, scraperIteration(int)::<lambda()> > /usr/include/c++/15/bits/invoke.h:63 (lifetime-thread+0x5f2b)
+       |     #4 __invoke<scraperIteration(int)::<lambda()> > /usr/include/c++/15/bits/invoke.h:98 (lifetime-thread+0x5f2b)
+       |     #5 _M_invoke<0> /usr/include/c++/15/bits/std_thread.h:303 (lifetime-thread+0x5f2b)
+       |     #6 operator() /usr/include/c++/15/bits/std_thread.h:310 (lifetime-thread+0x5f2b)
+       |     #7 _M_run /usr/include/c++/15/bits/std_thread.h:255 (lifetime-thread+0x5f2b)
+       |     #8 <null> <null> (libstdc++.so.6+0xf5ef8) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       | 
+       |   As if synchronized via sleep:
+       |     #0 nanosleep ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:396 (libtsan.so.2+0x59dcf) (BuildId: 66d37dc704b813df6c813b77217284deb43a0042)
+       |     #1 void std::this_thread::sleep_for<long, std::ratio<1l, 1000000l> >(std::chrono::duration<long, std::ratio<1l, 1000000l> > const&) /usr/include/c++/15/bits/this_thread_sleep.h:82 (lifetime-thread+0x8289) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #2 waitFor<cancelLandsAsTheRunEnds(IterState*)::<lambda()> > /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:159 (lifetime-thread+0x8289)
+       |     #3 cancelLandsAsTheRunEnds /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:295 (lifetime-thread+0x8289)
+       |     #4 hooks::log(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:335 (lifetime-thread+0x96be) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #5 LogLine::~LogLine() /tmp/hasher-scraper-lifetime-axyoyr9i/standins.h:49 (lifetime-thread+0x2ad66) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #6 ThreadedScraper::run() scrapers/ThreadedScraper.cpp:245 (lifetime-thread+0x2ad66)
+       |     #7 void std::__invoke_impl<void, void (ThreadedScraper::*)(), ThreadedScraper*>(std::__invoke_memfun_deref, void (ThreadedScraper::*&&)(), ThreadedScraper*&&) /usr/include/c++/15/bits/invoke.h:76 (lifetime-thread+0x2b154) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #8 std::__invoke_result<void (ThreadedScraper::*)(), ThreadedScraper*>::type std::__invoke<void (ThreadedScraper::*)(), ThreadedScraper*>(void (ThreadedScraper::*&&)(), ThreadedScraper*&&) /usr/include/c++/15/bits/invoke.h:98 (lifetime-thread+0x2b154)
+       |     #9 void std::thread::_Invoker<std::tuple<void (ThreadedScraper::*)(), ThreadedScraper*> >::_M_invoke<0ul, 1ul>(std::_Index_tuple<0ul, 1ul>) /usr/include/c++/15/bits/std_thread.h:303 (lifetime-thread+0x2b154)
+       |     #10 std::thread::_Invoker<std::tuple<void (ThreadedScraper::*)(), ThreadedScraper*> >::operator()() /usr/include/c++/15/bits/std_thread.h:310 (lifetime-thread+0x2b154)
+       |     #11 std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (ThreadedScraper::*)(), ThreadedScraper*> > >::_M_run() /usr/include/c++/15/bits/std_thread.h:255 (lifetime-thread+0x2b154)
+       |     #12 <null> <null> (libstdc++.so.6+0xf5ef8) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       | 
+       |   Location is global 'ThreadedScraper::mInstance' of size 8 at 0x555555588890 (lifetime-thread+0x34890)
+       | 
+       |   Thread T3 (tid=1927480, running) created by main thread at:
+       |     #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1078 (libtsan.so.2+0x5cb02) (BuildId: 66d37dc704b813df6c813b77217284deb43a0042)
+       |     #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xf5ff0) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #2 ThreadedScraper::start(Window*, std::queue<ScraperSearchParams, std::deque<ScraperSearchParams, std::allocator<ScraperSearchParams> > > const&) scrapers/ThreadedScraper.cpp:312 (lifetime-thread+0x27e59) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #3 scraperIteration /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:633 (lifetime-thread+0xe30a) (BuildId: 2937bdc64a9b5c623bf2c21de0cbaa38221bd8e2)
+       |     #4 main /tmp/hasher-scraper-lifetime-axyoyr9i/harness.cpp:706 (lifetime-thread+0xe30a)
+       | 
+       |   Thread T2 (tid=1927479, running) created by main thread at:
+       |     #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1078 (libtsan.so.2+0x5cb02) (BuildId: 66d37dc704b813df6c813b77217284deb43a0042)
+       |     #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xf5ff0) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+       |     #2 <null> <null> (libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+       | 
+       | SUMMARY: ThreadSanitizer: data race scrapers/ThreadedScraper.cpp:76 in ThreadedScraper::~ThreadedScraper()
+       | ==================
+hasher-scraper-lifetime: FAIL (12 case(s))

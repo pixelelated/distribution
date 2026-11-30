@@ -1,0 +1,50 @@
+hasher-scraper-lifetime: sources from /home/max/Development/emulationstation-next.worktrees/m7-pl010-asan-race
+  CheevosIndex.cpp               sha256 5b5dde137534f943
+  CheevosIndex.h                 sha256 2267c9eedb53eba1
+  ThreadedHasher.cpp             sha256 7d64cdbaeb4e3ac7
+  ThreadedHasher.h               sha256 5b64d62fe22dcb0c
+  scrapers/ThreadedScraper.cpp   sha256 d4e5f0883fb6ab1d
+  scrapers/ThreadedScraper.h     sha256 4db543d4de52f329
+address: built in 13 s
+ok   address hasher plain        300 iterations,   1.9 s, rc 0
+       HARNESS hasher plain: 300 iterations, seed 15260, the hasher starts 12 threads, 1 thread(s) at rest, address sanitizer
+         runs completed 300, cancelled 0, stopped before they began 0
+ok   address hasher jitter       400 iterations,   3.5 s, rc 0
+       HARNESS hasher jitter: 400 iterations, seed 15261, the hasher starts 12 threads, 1 thread(s) at rest, address sanitizer
+         runs completed 338, cancelled 30, stopped before they began 32
+ok   address hasher forced       200 iterations,   1.3 s, rc 0
+       HARNESS hasher forced: 200 iterations, seed 15262, the hasher starts 12 threads, 1 thread(s) at rest, address sanitizer
+         runs completed 200, cancelled 0, stopped before they began 0
+         forced (a): start() held until the run had ended 0 time(s); no thread of the run existed at the stamp 200 time(s)
+ok   address scraper plain       300 iterations,   0.6 s, rc 0
+       HARNESS scraper plain: 300 iterations, seed 15263, the hasher starts 12 threads, 1 thread(s) at rest, address sanitizer
+         runs completed 300, cancelled 244, stopped before they began 0
+ok   address scraper jitter      400 iterations,   1.4 s, rc 0
+       HARNESS scraper jitter: 400 iterations, seed 15264, the hasher starts 12 threads, 1 thread(s) at rest, address sanitizer
+         runs completed 400, cancelled 219, stopped before they began 0
+ok   address scraper forced      300 iterations,   0.8 s, rc 0
+       HARNESS scraper forced: 300 iterations, seed 15265, the hasher starts 12 threads, 1 thread(s) at rest, address sanitizer
+         runs completed 300, cancelled 300, stopped before they began 0
+         forced (b): stop() blocked on the progress lock as the run ended 300 time(s); canceller pinned behind the run 300, unpinned 0
+thread: built in 7 s
+ok   thread hasher plain         300 iterations,   4.0 s, rc 0
+       HARNESS hasher plain: 300 iterations, seed 15260, the hasher starts 12 threads, 2 thread(s) at rest, thread sanitizer
+         runs completed 300, cancelled 0, stopped before they began 0
+ok   thread hasher jitter        400 iterations,   5.2 s, rc 0
+       HARNESS hasher jitter: 400 iterations, seed 15261, the hasher starts 12 threads, 2 thread(s) at rest, thread sanitizer
+         runs completed 306, cancelled 36, stopped before they began 58
+ok   thread hasher forced        200 iterations,   2.4 s, rc 0
+       HARNESS hasher forced: 200 iterations, seed 15262, the hasher starts 12 threads, 2 thread(s) at rest, thread sanitizer
+         runs completed 200, cancelled 0, stopped before they began 0
+         forced (a): start() held until the run had ended 0 time(s); no thread of the run existed at the stamp 200 time(s)
+ok   thread scraper plain        300 iterations,   0.5 s, rc 0
+       HARNESS scraper plain: 300 iterations, seed 15263, the hasher starts 12 threads, 2 thread(s) at rest, thread sanitizer
+         runs completed 300, cancelled 163, stopped before they began 0
+ok   thread scraper jitter       400 iterations,   1.2 s, rc 0
+       HARNESS scraper jitter: 400 iterations, seed 15264, the hasher starts 12 threads, 2 thread(s) at rest, thread sanitizer
+         runs completed 400, cancelled 302, stopped before they began 0
+ok   thread scraper forced       300 iterations,   0.8 s, rc 0
+       HARNESS scraper forced: 300 iterations, seed 15265, the hasher starts 12 threads, 2 thread(s) at rest, thread sanitizer
+         runs completed 300, cancelled 300, stopped before they began 0
+         forced (b): stop() blocked on the progress lock as the run ended 300 time(s); canceller pinned behind the run 300, unpinned 0
+hasher-scraper-lifetime: PASS

@@ -1606,7 +1606,7 @@ Read from commands on 2026-11-29 (`git log --grep` over `ab3dc40407..feature/m7-
 | PL-007 | Open | Fixed, in no image yet. Commits naming it: ES `3eb03111b`. |
 | PL-008 | Open | Fixed, in no image yet. Commits naming it: `598ebe888f`. QA log: `2026-11-29-1526-pl008-009-phone-delivery`. |
 | PL-009 | Open | Fixed, in no image yet. Commits naming it: `a29c434cf9`, `2b2ffea653`. QA log: `2026-11-29-1526-pl008-009-phone-delivery`. |
-| PL-010 | Open | Fixed, in no image yet. Commits naming it: ES `48cbcab42`, `4f37b275e`. |
+| PL-010 | Open | Fixed, in no image yet. Commits naming it: ES `4f37b275e`, `48cbcab42`; the ASan/TSan race test ES `5a3c434a5` and the stop-flag fix it found ES `d708f2097` (branch `m7/pl010-asan-race`, to merge once es-syntax-check runs on build 30's tree). QA log: `2026-11-30-1526-pl010-asan-race`. |
 | PL-011 | Open | Fixed, in no image yet. Commits naming it: ES `3edf0bcfc`. |
 | PL-012 | Open | Fixed, in no image yet. Commits naming it: ES `94acd05ca`. |
 | PL-013 | Open | Fixed, in no image yet. Commits naming it: `6c7e8ebe51`, `1897cf2a43`. QA log: `2026-11-29-1526-pl013-exit-hotkey`. |
