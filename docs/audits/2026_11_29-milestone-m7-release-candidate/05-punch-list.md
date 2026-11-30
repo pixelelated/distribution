@@ -66,6 +66,7 @@ The order inside a group matters where an item says so (G-02: the match's safegu
 - **Why:** Every Dolphin launch refused after an update until files are moved by hand; the Nova runs this script, and upstream's Dolphin devices would.
 - **Evidence:** Batch J (J3) against the pinned Dolphin source and upstream's launcher.
 - **Acceptance:** A raw card left in the config folder is adopted (moved to `roms/bios/GC/`, the original kept under a second name until the move verifies) instead of refused; `tools/vm-upgrade-rehearsal` seeds a raw card and checks the next GC and Wii launch starts and the card's bytes are intact; F-D2b-03's leftover stage is cleaned or adopted at the next run.
+  - *Amended 2026-11-30 by the audit of the fixes (#1537, C-DIST7-03, PL-104): the image this is proven on ships no Dolphin, so `tools/vm-upgrade-rehearsal` cannot launch a GC or Wii game. The proof is the host harness `docs/qa-logs/2026-11-29-1526-pl004-dolphin-card/harness.py` run against the shipped script on each candidate, and the launch on a device that ships Dolphin (the Nova) is an open item to test. An identical card in both places is adopted, not refused (D-SYS-016).*
 
 ## PL-005: DuckStation's RK3566 config link is gone, so every RK3566 build fails
 
@@ -78,6 +79,7 @@ The order inside a group matters where an item says so (G-02: the match's safegu
 - **Why:** The upstream PR would break a whole device family's build.
 - **Evidence:** Batch J (J2): no `config/RK3566` in the round; upstream has the link; the other three deletions against the merge base are deliberate.
 - **Acceptance:** `config/RK3566` is the link upstream has; `git diff upstream/next -- projects/ROCKNIX/packages/emulators/standalone/duckstation-sa/config` is empty; a check (or a one-package RK3566 build) runs `makeinstall_target` for every device's config directory.
+  - *Amended 2026-11-30 by the audit of the fixes (#1537, PL-206): the diff against upstream cannot be empty beside the fork's own DuckStation settings lines; the check is that `config/RK3566` is upstream's link and the fork's lines are the only difference, named in the commit.*
 
 ## PL-006: After a sign-in or a toggle, a HARDCORE MODE change refuses every later sign-in and toggle until reboot
 
@@ -90,6 +92,7 @@ The order inside a group matters where an item says so (G-02: the match's safegu
 - **Why:** An ordinary sequence (sign in, change HARDCORE MODE, sign in again) leaves cloud sign-in unusable on the device.
 - **Evidence:** VM (N-1 attempt 2): S3 and S5 refused, S4 admitted; launches admitted throughout (G-01 refuted).
 - **Acceptance:** A finished operation stays terminal when the flags change afterwards (the terminal phase is recorded at completion, not re-derived), and a stale record cannot refuse a new operation; the N-1 run passes: every sign-in after a HARDCORE change is admitted, the toggle too, before and after a reboot.
+  - *Amended 2026-11-30 by the audit of the fixes (#1537, C-DIST1-01, C-DIST7-02): the terminal phase is recorded at completion under `operation.lock` and read from that record by every reader once the owner is gone (fix round `6b1aa74346`); the interface's parser half is #1542.*
 
 ## PL-007: The CREATE IT offer always fails
 
@@ -138,6 +141,7 @@ The order inside a group matters where an item says so (G-02: the match's safegu
 - **Why:** A use-after-free on a daily automatic pass; a dangling instance makes rescans, startup indexing and menus refuse for the session.
 - **Evidence:** Orchestrator read of both lifecycles; batch I (I7).
 - **Acceptance:** Each worker's lifetime is owned by one coordinator: the instance is installed before any thread starts and cleared only after every thread has joined, atomically; an ASan unit test races a one-game lookup pass against `start()` and a CANCEL against a finishing scrape.
+  - *Amended 2026-11-30 by the audit of the fixes (#1537, G-ES1-01): upstream's workers are detached and never joined, and the fix keeps that; the instance is installed before any thread starts and cleared by the last worker as its run ends, before its `delete this`. The race test checks the thread count rather than a join (`docs/qa-logs/2026-11-30-1526-pl010-asan-race/`).*
 
 ## PL-011: A launch's permission to play through a send leaks into the next launch
 
@@ -186,6 +190,7 @@ The order inside a group matters where an item says so (G-02: the match's safegu
 - **Why:** Credentials reach the owner's cloud on the adoption path the fork invites (ROCKNIX to pixelelated); upstream already uploads it, the fork's promise is not to.
 - **Evidence:** Batch I (I2) with upstream's `cloud_backup` and `backuptool` read.
 - **Acceptance:** Only archives this build wrote and stripped are uploaded; anything else at the root is moved aside, never sent; a VM run with a seeded legacy zip beside a dated archive uploads only the dated one.
+  - *Amended 2026-11-30 by the audit of the fixes (#1537, PL-206): archives the old code uploaded stay where they are in the owner's cloud, not moved aside: moving them is a change in the owner's cloud the round chose not to make (`432fdd044d`'s Already written line). Only new uploads are restricted.*
 
 ## PL-015: A one-component saves folder on a bucket remote reads as empty, and the exit backups then overwrite the cloud's saves
 
@@ -368,6 +373,7 @@ The order inside a group matters where an item says so (G-02: the match's safegu
 - **Why:** Verified at Phase 4.5 or 4.6; real, and narrower or more recoverable than High.
 - **Evidence:** 02-forward-audit.md § Verification (the row for the source finding).
 - **Acceptance:** Measure elapsed time from `/proc/uptime`. A test or VM run that fails against the round's code and passes with the fix.
+  - *Amended 2026-11-30 by the audit of the fixes (#1537, C-DIST2-01, C-DIST2-02, C-DIST6-15): the round's fix left `raofflineproxy-ctl`'s top-up budget and `cloud_content_transfer`'s guard on the wall clock; both read `/proc/uptime` since the fix round (`a9b6acef7f`, `114018c370`), and the clock-step case that fails on the round's code is suite section `as`.*
 
 ## PL-030: Failed journal writes read as a successful capture
 
@@ -416,6 +422,7 @@ The order inside a group matters where an item says so (G-02: the match's safegu
 - **Why:** Verified at Phase 4.5 or 4.6; real, and narrower or more recoverable than High.
 - **Evidence:** 02-forward-audit.md § Verification (the row for the source finding).
 - **Acceptance:** Keep the last occurrence. A test or VM run that fails against the round's code and passes with the fix.
+  - *Amended 2026-11-30 by the audit of the fixes (#1537, C-DIST2-04): the first occurrence is kept, D-CLOUD-149's rule that every reader shares; `bb837cd544` carries the Already written line for a device that ran on the last.*
 
 ## PL-034: A conf with `SAVES_REMOTE="/"` cannot be loaded or rewritten by the profile store
 
@@ -728,6 +735,7 @@ The order inside a group matters where an item says so (G-02: the match's safegu
 - **Why:** Verified at Phase 4.5 or 4.6; real, and narrower or more recoverable than High.
 - **Evidence:** 02-forward-audit.md § Verification (the row for the source finding).
 - **Acceptance:** Record pid, start time and boot id; retire a record whose process is gone. A test or VM run that fails against the round's code and passes with the fix.
+  - *Amended 2026-11-30 by the audit of the fixes (#1537, C-DIST5-01): in the same boot a gone owner does not prove its transfer is gone, so the player is told to restart (the October hold); a record from another boot, or one with no owner (written before PL-059, so by an earlier image), is retired (D-SYS-017).*
 
 ## PL-060: A tier change keeps the last system's label, so a settings failure is blamed on a system
 
@@ -1606,7 +1614,7 @@ Read from commands on 2026-11-29 (`git log --grep` over `ab3dc40407..feature/m7-
 | PL-007 | Open | Fixed, in no image yet. Commits naming it: ES `3eb03111b`. |
 | PL-008 | Open | Fixed, in no image yet. Commits naming it: `598ebe888f`. QA log: `2026-11-29-1526-pl008-009-phone-delivery`. |
 | PL-009 | Open | Fixed, in no image yet. Commits naming it: `a29c434cf9`, `2b2ffea653`. QA log: `2026-11-29-1526-pl008-009-phone-delivery`. |
-| PL-010 | Open | Fixed, in no image yet. Commits naming it: ES `4f37b275e`, `48cbcab42`; the ASan/TSan race test ES `5a3c434a5` and the stop-flag fix it found ES `d708f2097` (branch `m7/pl010-asan-race`, to merge once es-syntax-check runs on build 30's tree). QA log: `2026-11-30-1526-pl010-asan-race`. |
+| PL-010 | Open | Fixed, in no image yet. Commits naming it: ES `4f37b275e`, `48cbcab42`; the ASan/TSan race test ES `5a3c434a5` and the stop-flag fix it found ES `d708f2097` (merged into `m7/audit-fixes-es-20261129` at `c2b04fb0e` after es-syntax-check passed on build 30's tree; 2026-11-30, #1537 C-DIST4-14). QA log: `2026-11-30-1526-pl010-asan-race`. |
 | PL-011 | Open | Fixed, in no image yet. Commits naming it: ES `3edf0bcfc`. |
 | PL-012 | Open | Fixed, in no image yet. Commits naming it: ES `94acd05ca`. |
 | PL-013 | Open | Fixed, in no image yet. Commits naming it: `6c7e8ebe51`, `1897cf2a43`. QA log: `2026-11-29-1526-pl013-exit-hotkey`. |
@@ -1625,7 +1633,7 @@ Read from commands on 2026-11-29 (`git log --grep` over `ab3dc40407..feature/m7-
 | PL-026 | Open | Fixed, in no image yet. Commits naming it: `4d062da570`. QA log: `2026-11-29-1526-pl025-028-050-071-launch-ra`. |
 | PL-027 | Open | Fixed, in no image yet. Commits naming it: `2fef925c20`. QA log: `2026-11-29-1526-pl025-028-050-071-launch-ra`. |
 | PL-028 | Open | Fixed, in no image yet. Commits naming it: `252a813cee`. QA log: `2026-11-29-1526-pl025-028-050-071-launch-ra`. |
-| PL-029 | Open | Fixed, in no image yet. Commits naming it: `902ce6a999`, `e56ceff0df`. QA log: `2026-11-29-1526-pl029-035-cloud-saves`. |
+| PL-029 | Open | Fixed, in no image yet. Commits naming it: `902ce6a999`, `e56ceff0df`. Its ctl and content-transfer halves were left by `e56ceff0df` and fixed in the audit of the fixes' round, `a9b6acef7f`, `114018c370` (#1537, 2026-11-30). QA log: `2026-11-29-1526-pl029-035-cloud-saves`. |
 | PL-030 | Open | Fixed, in no image yet. Commits naming it: `8c0d480e5d`. QA log: `2026-11-29-1526-pl030-capture-journal`. |
 | PL-031 | Open | Fixed, in no image yet. The ES half (the reason passed through) by ES `1fa1c97d6`; the distribution half (the archive list, not the folder) by `432fdd044d`, PL-014's commit, which does not name it; its case `ea2fa7520f` fails on the round. QA log: `2026-11-29-1526-pl031-rotated-archives`. |
 | PL-032 | Open | Fixed, in no image yet. Commits naming it: `170f570d4a`. QA log: `2026-11-29-1526-pl029-035-cloud-saves`. |
