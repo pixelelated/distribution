@@ -1452,3 +1452,5 @@ The guest's busybox `mount -o private <file>` refuses a file bind
 wrapper over a helper that pins its own sha256 at a ticket's start, as
 `game_retirement` does, is mounted or rewritten only while no ticket is
 active.
+
+**A command run over ssh returns only when every process holding the connection has closed it.** PL-013's `execute_kill` leaves `( sleep 5; kill -9 ... ) &` behind, and `tools/time-to-play`'s kill call waited the five seconds; its exit cell started its clock after the call returned, and read 5.04 s for an exit the guest stamped at 1.58 s (#1526, `docs/qa-logs/2026-11-30-1526-exit-sync-time/` on `feature/m7-exit-sync-time`). A redirect on the call does not release it: bash keeps the originals on fds 10-12 and the child holds them. Run `exec </dev/null >/dev/null 2>&1` in the remote command first, and never time across a remote call that may leave a child behind.

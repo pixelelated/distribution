@@ -53,3 +53,12 @@
 - **The four Highs were read against the fix branch.** G-DIST1-01 (PL-003) is confirmed High. G-DIST1-02 (PL-047), G-DIST1-03 (PL-008) and G-DIST1-04 (PL-004) are confirmed at Medium.
 - **Findings both seats made:** PL-016's first-run guard; PL-033 implemented the opposite way to its acceptance; PL-059's legacy Steam start record; `wifictl`'s cleanup deleting the profile that just connected (`97996b9d84`'s follow-up).
 - **Next.** The 48 code Mediums are graded in batches by read-only agents once the two regression agents return, with the decisive lines re-read here. The 28 test-gap Mediums and the Lows come after.
+
+### [Phase 2.5] 05:00 -- P-2 withdrawn: the harness held the clock; #1535 filed for a race the timeline showed
+
+- **P-2 (exit sync 5.04 s) is not a product regression.** Guest b's own clock stamped the exit sync at +1.580 s, as in the round (1.59 s). PL-013's `execute_kill` (`input_sense:264-270`) leaves `( sleep 5; kill -9 ... ) &`, which held `tools/time-to-play`'s SSH call open for 5 s, and the exit cell starts its clock only after that call returns.
+  - Fixed on `feature/m7-exit-sync-time` (`80ec634bcc`, QA log `06358ca778`): five runs, stamp median 1.57 s.
+  - Verified here: the commits, the five-run report, and the `sleep 5` subshell in `input_sense`.
+- **#1535 (bug), found by the same timeline.** ES calls `LaunchRetirement::clear()` twice at once after an exit with a capture owed (`FileData.cpp:1411` and `:1463`). `clear_state()` takes `LOCK_EX|LOCK_NB`, and the losing call is refused: the capture is skipped and the player reads COULDN'T RECORD THIS SESSION'S SAVES.
+  - It happened on 1 of 29 exits on guest b.
+  - Both calls are in the round (`3582ac97ce`:1400, 1452), so it predates the fixes. It is one of PL-061's same-shape items.
