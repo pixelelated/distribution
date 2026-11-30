@@ -1,0 +1,195 @@
+{
+ "build": "e0ed92c019",
+ "backend": "webdav",
+ "port": "10023",
+ "repeat": 1,
+ "payload": "full",
+ "host_state": "guest b, build 30, diagnostic exit with Debug=true and a guest recorder (#1526)",
+ "started": "2026-11-30 04:36 UTC",
+ "rom": "/storage/roms/gb/TTProbe.gb",
+ "rom_seeded": false,
+ "interface_rebooted": false,
+ "settings_before": {
+  "gameexit": "1",
+  "startup": "0"
+ },
+ "cells": {
+  "launch": [
+   {
+    "tag": "r1-launch",
+    "http": "200",
+    "t_left_carousel": 0.307,
+    "t_screen_blank": 0.307,
+    "t_retroarch_seen": 0.655,
+    "t_first_game_frame": 1.348,
+    "frames": [
+     [
+      0.009,
+      0.0,
+      0.0
+     ],
+     [
+      0.1,
+      0.0,
+      0.0
+     ],
+     [
+      0.185,
+      0.0,
+      0.0
+     ],
+     [
+      0.245,
+      0.0,
+      0.0
+     ],
+     [
+      0.307,
+      0.724851,
+      0.724851
+     ],
+     [
+      0.396,
+      0.724851,
+      0.0
+     ],
+     [
+      0.466,
+      0.724851,
+      0.0
+     ],
+     [
+      0.557,
+      0.724851,
+      0.0
+     ],
+     [
+      0.621,
+      0.724853,
+      3.9e-05
+     ],
+     [
+      0.719,
+      0.724853,
+      0.0
+     ],
+     [
+      0.806,
+      0.724853,
+      0.0
+     ],
+     [
+      0.893,
+      0.724853,
+      0.0
+     ],
+     [
+      0.987,
+      0.724853,
+      0.0
+     ],
+     [
+      1.074,
+      0.724853,
+      0.0
+     ],
+     [
+      1.168,
+      0.724853,
+      0.0
+     ],
+     [
+      1.253,
+      0.724853,
+      0.0
+     ],
+     [
+      1.348,
+      0.92276,
+      0.696903
+     ]
+    ],
+    "png": [
+     "r1-launch-01-left-carousel.png",
+     "r1-launch-02-first-game-frame.png"
+    ],
+    "t_ticks200": 4.681,
+    "payload_kib": "612"
+   }
+  ],
+  "exit": [
+   {
+    "tag": "r1-exit",
+    "stamp_before": "1796013282 0 completed",
+    "relaunch": false,
+    "kill_rc": 0,
+    "stamp_after": "1796013435 0 completed",
+    "t_emulator_gone": 5.037,
+    "t_sync_stamp": 5.045,
+    "t_card_gone": 5.525,
+    "t_relaunch_sent": null,
+    "t_answer_input_sent": null,
+    "t_retroarch2_seen": null,
+    "t_second_game_frame": null,
+    "frames": [
+     [
+      5.024,
+      0.0,
+      1.0
+     ],
+     [
+      5.525,
+      0.0,
+      0.0
+     ]
+    ],
+    "png": [
+     "r1-exit-000.png",
+     "r1-exit-001.png"
+    ],
+    "stamp": {
+     "raw": "1796013435 0 completed",
+     "epoch": "1796013435",
+     "rc": "0",
+     "token": "completed",
+     "why": ""
+    },
+    "epoch0": "1796013433",
+    "t_sync_stamp_clock": 2,
+    "payload_kib": "612",
+    "log": "2026/11/29 23:37:15 INFO  : savestates/gb/TTProbe.state2: Moved (server-side)\n2026/11/29 23:37:15 INFO  : savestates/gb/TTProbe.state.auto.png: Moved (server-side)\n2026/11/29 23:37:15 INFO  : savestates/gb/TTProbe.state.auto: Copied (new)\n2026/11/29 23:37:15 INFO  : savestates/gb/TTProbe.state1: Copied (new)\n2026/11/29 23:37:15 INFO  : savestates/gb/TTProbe.state2.png: Copied (new)\n2026/11/29 23:37:15 INFO  : savestates/gb/TTProbe.state2: Copied (new)\n2026/11/29 23:37:15 INFO  : savestates/gb/TTProbe.state.auto.png: Copied (new)\n2026/11/29 23:37:15 INFO  : \nTransferred:   \t  408.465 KiB / 408.465 KiB, 100%, 0 B/s, ETA -\nChecks:                14 / 14, 100%, Listed 136\nRenamed:                7\nTransferred:            7 / 7, 100%\nServer Side Moves:      7 @ 408.463 KiB\nElapsed time:         0.4s\n\n[2026-11-29 23:37:15] [INFO] [cloud_backup] Backing up your saves: completed.\n[2026-11-29 23:37:15] [INFO] [cloud_backup] Skipped settings this time - saves only.\n[2026-11-29 23:37:15] [INFO] [cloud_backup] ====================================\n[2026-11-29 23:37:15] [INFO] [cloud_backup] BACKUP SUMMARY:\n[2026-11-29 23:37:15] [INFO] [cloud_backup] Game saves: COMPLETED\n[2026-11-29 23:37:15] [INFO] [cloud_backup] Settings backup: SKIPPED - SAVES ONLY\n[2026-11-29 23:37:15] [INFO] [cloud_backup] Completed.\n[2026-11-29 23:37:15] [INFO] [cloud_backup] Log file: /var/log/cloud_sync.log\n[2026-11-29 23:37:15] [INFO] [cloud_backup] ====================================\n[2026-11-29 23:37:15] [INFO] [cloud_backup] Script completed in 1 seconds with exit code 0"
+   }
+  ]
+ },
+ "ssh_rtt_median_s": 0.0052,
+ "frame_poll_median_s": 0.0615,
+ "remotes": "SAVES_REMOTE=\"/pixelelated/Saves\"\nSETTINGS_REMOTE=\"/pixelelated/Backups\"\nCONTENT_REMOTE=\"/pixelelated/Content\"",
+ "remote_reachable": "yes",
+ "surface": {
+  "surface": "889x800",
+  "source": "RetroArch's GPU screenshot",
+  "panel": "1280x800",
+  "scaled": false,
+  "evidence": [
+   "171:[INFO] [Content] Loading content file: \"/storage/roms/gb/TTProbe.gb\".",
+   "218:[INFO] [GL] Detecting screen resolution: 1280x800.",
+   "225:[INFO] [GL] Using resolution 1280x800.",
+   "23:37:06"
+  ]
+ },
+ "finished": "2026-11-30 04:37 UTC",
+ "benchmark": {
+  "exclusive": false,
+  "why": "no inherited host reservation (RASTERATOPS_BUILD_RUN=unset)",
+  "host_load_at_start": {
+   "loadavg": "1.47 1.42 1.76 2/2750 3523742",
+   "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.09 total=25804978854\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+   "memory_pressure": "some avg10=0.11 avg60=0.26 avg300=0.27 total=429477617\nfull avg10=0.11 avg60=0.26 avg300=0.27 total=408279708",
+   "io_pressure": "some avg10=0.08 avg60=0.24 avg300=0.12 total=1167207918\nfull avg10=0.08 avg60=0.22 avg300=0.11 total=938477741"
+  }
+ },
+ "headline_missing": [],
+ "over_budget": [
+  "the exit sync's stamp took 5.04 s (median of 1), over D-CLOUD-119's 3 s"
+ ]
+}

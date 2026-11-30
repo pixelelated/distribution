@@ -1,0 +1,236 @@
+{
+ "build": "e0ed92c019",
+ "backend": "webdav",
+ "port": "10023",
+ "repeat": 1,
+ "payload": "full",
+ "host_state": "guest b, build 30, exit x1 with the guest recorder, fixed tool 80ec634bcc (#1526)",
+ "started": "2026-11-30 04:56 UTC",
+ "rom": "/storage/roms/gb/TTProbe.gb",
+ "rom_seeded": false,
+ "interface_rebooted": false,
+ "settings_before": {
+  "gameexit": "1",
+  "startup": "0"
+ },
+ "cells": {
+  "launch": [
+   {
+    "tag": "r1-launch",
+    "http": "200",
+    "t_left_carousel": 0.304,
+    "t_screen_blank": 0.304,
+    "t_retroarch_seen": 0.668,
+    "t_first_game_frame": 1.312,
+    "frames": [
+     [
+      0.014,
+      0.0,
+      0.0
+     ],
+     [
+      0.096,
+      0.0,
+      0.0
+     ],
+     [
+      0.185,
+      0.0,
+      0.0
+     ],
+     [
+      0.243,
+      0.0,
+      0.0
+     ],
+     [
+      0.304,
+      0.724851,
+      0.724851
+     ],
+     [
+      0.391,
+      0.724851,
+      0.0
+     ],
+     [
+      0.464,
+      0.724851,
+      0.0
+     ],
+     [
+      0.555,
+      0.724853,
+      3.9e-05
+     ],
+     [
+      0.625,
+      0.724853,
+      0.0
+     ],
+     [
+      0.71,
+      0.724853,
+      0.0
+     ],
+     [
+      0.803,
+      0.724853,
+      0.0
+     ],
+     [
+      0.888,
+      0.724853,
+      0.0
+     ],
+     [
+      0.952,
+      0.724853,
+      0.0
+     ],
+     [
+      1.041,
+      0.724853,
+      0.0
+     ],
+     [
+      1.132,
+      0.724853,
+      0.0
+     ],
+     [
+      1.218,
+      0.724853,
+      0.0
+     ],
+     [
+      1.312,
+      0.924557,
+      0.698699
+     ]
+    ],
+    "png": [
+     "r1-launch-01-left-carousel.png",
+     "r1-launch-02-first-game-frame.png"
+    ],
+    "t_ticks200": 4.746,
+    "payload_kib": "612"
+   }
+  ],
+  "exit": [
+   {
+    "tag": "r1-exit",
+    "stamp_before": "1796014425 7 cloud-refused YOUR CLOUD STOPPED ANSWERING",
+    "relaunch": false,
+    "stamp_after": "1796014582 0 completed",
+    "kill_rc": 0,
+    "t_kill_returned": 0.024,
+    "t_emulator_gone": 0.146,
+    "t_sync_stamp": 1.688,
+    "t_card_gone": 4.002,
+    "t_relaunch_sent": null,
+    "t_answer_input_sent": null,
+    "t_retroarch2_seen": null,
+    "t_second_game_frame": null,
+    "frames": [
+     [
+      0.0,
+      0.920424,
+      1.0
+     ],
+     [
+      0.501,
+      9.1e-05,
+      0.920373
+     ],
+     [
+      1.001,
+      0.143229,
+      0.143138
+     ],
+     [
+      1.501,
+      0.143231,
+      0.136865
+     ],
+     [
+      2.001,
+      0.143239,
+      0.00661
+     ],
+     [
+      2.501,
+      0.143239,
+      0.0
+     ],
+     [
+      3.001,
+      0.143239,
+      0.0
+     ],
+     [
+      3.501,
+      0.011464,
+      0.154703
+     ],
+     [
+      4.002,
+      0.0,
+      0.011464
+     ]
+    ],
+    "png": [
+     "r1-exit-000.png",
+     "r1-exit-001.png",
+     "r1-exit-002.png",
+     "r1-exit-003.png",
+     "r1-exit-004.png",
+     "r1-exit-005.png",
+     "r1-exit-006.png",
+     "r1-exit-007.png",
+     "r1-exit-008.png"
+    ],
+    "stamp": {
+     "raw": "1796014582 0 completed",
+     "epoch": "1796014582",
+     "rc": "0",
+     "token": "completed",
+     "why": ""
+    },
+    "epoch0": "1796014581",
+    "t_sync_stamp_clock": 1,
+    "payload_kib": "612",
+    "log": "2026/11/29 23:56:22 INFO  : savestates/gb/TTProbe.state2.png: Moved (server-side)\n2026/11/29 23:56:22 INFO  : savestates/gb/TTProbe.state2: Moved (server-side)\n2026/11/29 23:56:22 INFO  : savestates/gb/TTProbe.state.auto: Copied (new)\n2026/11/29 23:56:22 INFO  : savestates/gb/TTProbe.state1.png: Copied (new)\n2026/11/29 23:56:22 INFO  : savestates/gb/TTProbe.state1: Copied (new)\n2026/11/29 23:56:22 INFO  : savestates/gb/TTProbe.state2.png: Copied (new)\n2026/11/29 23:56:22 INFO  : savestates/gb/TTProbe.state2: Copied (new)\n2026/11/29 23:56:22 INFO  : \nTransferred:   \t  408.461 KiB / 408.461 KiB, 100%, 0 B/s, ETA -\nChecks:                14 / 14, 100%, Listed 146\nRenamed:                7\nTransferred:            7 / 7, 100%\nServer Side Moves:      7 @ 408.466 KiB\nElapsed time:         0.5s\n\n[2026-11-29 23:56:22] [INFO] [cloud_backup] Backing up your saves: completed.\n[2026-11-29 23:56:22] [INFO] [cloud_backup] Skipped settings this time - saves only.\n[2026-11-29 23:56:22] [INFO] [cloud_backup] ====================================\n[2026-11-29 23:56:22] [INFO] [cloud_backup] BACKUP SUMMARY:\n[2026-11-29 23:56:22] [INFO] [cloud_backup] Game saves: COMPLETED\n[2026-11-29 23:56:22] [INFO] [cloud_backup] Settings backup: SKIPPED - SAVES ONLY\n[2026-11-29 23:56:22] [INFO] [cloud_backup] Completed.\n[2026-11-29 23:56:22] [INFO] [cloud_backup] Log file: /var/log/cloud_sync.log\n[2026-11-29 23:56:22] [INFO] [cloud_backup] ====================================\n[2026-11-29 23:56:22] [INFO] [cloud_backup] Script completed in 1 seconds with exit code 0"
+   }
+  ]
+ },
+ "ssh_rtt_median_s": 0.0051,
+ "frame_poll_median_s": 0.0634,
+ "remotes": "SAVES_REMOTE=\"/pixelelated/Saves\"\nSETTINGS_REMOTE=\"/pixelelated/Backups\"\nCONTENT_REMOTE=\"/pixelelated/Content\"",
+ "remote_reachable": "yes",
+ "surface": {
+  "surface": "889x800",
+  "source": "RetroArch's GPU screenshot",
+  "panel": "1280x800",
+  "scaled": false,
+  "evidence": [
+   "171:[INFO] [Content] Loading content file: \"/storage/roms/gb/TTProbe.gb\".",
+   "218:[INFO] [GL] Detecting screen resolution: 1280x800.",
+   "225:[INFO] [GL] Using resolution 1280x800.",
+   "23:56:13"
+  ]
+ },
+ "finished": "2026-11-30 04:56 UTC",
+ "benchmark": {
+  "exclusive": false,
+  "why": "no inherited host reservation (RASTERATOPS_BUILD_RUN=unset)",
+  "host_load_at_start": {
+   "loadavg": "0.99 1.53 2.28 3/2590 3624724",
+   "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.18 total=25827719953\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+   "memory_pressure": "some avg10=0.08 avg60=0.07 avg300=0.01 total=430983742\nfull avg10=0.08 avg60=0.07 avg300=0.01 total=409750479",
+   "io_pressure": "some avg10=0.03 avg60=0.07 avg300=0.02 total=1169180008\nfull avg10=0.03 avg60=0.07 avg300=0.02 total=940313511"
+  }
+ },
+ "headline_missing": [],
+ "over_budget": []
+}

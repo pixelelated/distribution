@@ -1,0 +1,232 @@
+=== anchor pid 2820 cmd '/bin/bash /tmp/ttp-kill' start 48.94 (seen 48.953)
+ -0.008  end    pid 2812  (started -0.030) sh
+ -0.008  end    pid 2813  (started -0.030) pgrep
+ -0.008  end    pid 2811  (started -0.030) sh
+ -0.008  end    pid 2814  (started -0.030) head
+ +0.000  start  pid 2820  ppid 1800  ttp-kill         /bin/bash /tmp/ttp-kill
+ +0.000  start  pid 2825  ppid 2820  pidof            pidof runemu.sh foot
+ +0.010  start  pid 2836  ppid 2835  sleep            sleep 5
+ +0.010  start  pid 2835  ppid 1     ttp-kill         /bin/bash /tmp/ttp-kill
+ +0.023  end    pid 2820  (started +0.000) ttp-kill
+ +0.023  end    pid 2825  (started +0.000) pidof
+ +0.100  start  pid 2838  ppid 2837  python3          /usr/bin/python3 -I /usr/bin/game_retirement retire e1680d4da5b77dda335466c290976c56 0
+ +0.090  start  pid 2837  ppid 1983  timeout          /usr/bin/timeout --kill-after=1s 7s /usr/bin/python3 -I /usr/bin/game_retirement retire e1680d4da5b77dda335466c290976c56 0
+ +0.105  end    pid 2372  (started -11.470) systemd-run
+ +0.130  start  pid 2845  ppid 1983  runemu.sh        
+ +0.130  start  pid 2846  ppid 1983  tee              tee -a /var/log/exec.log
+ +0.136  end    pid 2838  (started +0.100) python3
+ +0.136  end    pid 2837  (started +0.090) timeout
+ +0.140  start  pid 2853  ppid 1983  swaymsg          swaymsg seat * hide_cursor 1000
+ +0.147  end    pid 2845  (started +0.130) runemu.sh
+ +0.147  end    pid 2846  (started +0.130) tee
+ +0.150  start  pid 2855  ppid 1983  tee              tee -a /var/log/exec.log
+ +0.157  end    pid 2853  (started +0.140) swaymsg
+ +0.160  start  pid 2866  ppid 1983  runemu.sh        /bin/bash /usr/bin/runemu.sh /storage/roms/gb/TTProbe.gb -Pgb --core=gambatte --emulator=retroarch --controllers= -autosave 1 -state_file /storage/rom
+ +0.167  end    pid 2855  (started +0.150) tee
+ +0.160  start  pid 2868  ppid 1392  timeout          /usr/bin/timeout --kill-after=1s 3s /usr/bin/python3 -I /usr/bin/game_retirement consume 1392
+ +0.170  start  pid 2869  ppid 2868  python3          /usr/bin/python3 -I /usr/bin/game_retirement consume 1392
+ +0.177  end    pid 1980  (started -11.760) sh
+ +0.177  end    pid 1978  (started -11.760) sh
+ +0.177  end    pid 1979  (started -11.760) sh
+ +0.177  end    pid 1981  (started -11.760) sh
+ +0.177  end    pid 2866  (started +0.160) runemu.sh
+ +0.177  end    pid 1983  (started -11.760) runemu.sh
+ +0.177  end    pid 1982  (started -11.760) head
+ +0.177  end    pid 1976  (started -11.760) sh
+ +0.208  end    pid 2869  (started +0.170) python3
+ +0.208  end    pid 2868  (started +0.160) timeout
+ +0.280  end    pid 2766  (started -1.730) sleep
+ +0.330  start  pid 2882  ppid 1392  timeout          /usr/bin/timeout --kill-after=1s 3s /usr/bin/python3 -I /usr/bin/game_retirement clear 1392
+ +0.330  start  pid 2885  ppid 2884  python3          /usr/bin/python3 -I /usr/bin/game_retirement clear 1392
+ +0.330  start  pid 2884  ppid 1392  timeout          /usr/bin/timeout --kill-after=1s 3s /usr/bin/python3 -I /usr/bin/game_retirement clear 1392
+ +0.330  start  pid 2883  ppid 2882  python3          /usr/bin/python3 -I /usr/bin/game_retirement clear 1392
+ +0.363  end    pid 2885  (started +0.330) python3
+ +0.373  end    pid 2884  (started +0.330) timeout
+ +0.394  end    pid 2883  (started +0.330) python3
+ +0.400  start  pid 2892  ppid 2891  sed              sed -n s/^SAVESPATH="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p /storage/.config/cloud_sync.conf
+ +0.400  start  pid 2890  ppid 2886  cloud_capture    /bin/bash /usr/bin/cloud_capture --system gb --rom /storage/roms/gb/TTProbe.gb --emulator retroarch --core gambatte --started 1796013421 --exit 0
+ +0.390  start  pid 2886  ppid 1392  cloud_capture    /bin/bash /usr/bin/cloud_capture --system gb --rom /storage/roms/gb/TTProbe.gb --emulator retroarch --core gambatte --started 1796013421 --exit 0
+ +0.400  start  pid 2891  ppid 2890  cloud_capture    /bin/bash /usr/bin/cloud_capture --system gb --rom /storage/roms/gb/TTProbe.gb --emulator retroarch --core gambatte --started 1796013421 --exit 0
+ +0.404  end    pid 2882  (started +0.330) timeout
+ +0.410  start  pid 2905  ppid 2900  cloud_device_id  /bin/bash /usr/bin/cloud_device_id
+ +0.410  start  pid 2907  ppid 2905  md5sum           md5sum
+ +0.400  start  pid 2900  ppid 2899  cloud_device_id  /bin/bash /usr/bin/cloud_device_id
+ +0.400  start  pid 2901  ppid 2899  tr               tr -cd A-Za-z0-9_.-
+ +0.410  start  pid 2908  ppid 2905  cut              cut -c1-10
+ +0.400  start  pid 2899  ppid 2886  cloud_capture    /bin/bash /usr/bin/cloud_capture --system gb --rom /storage/roms/gb/TTProbe.gb --emulator retroarch --core gambatte --started 1796013421 --exit 0
+ +0.414  end    pid 2892  (started +0.400) sed
+ +0.414  end    pid 2893  (started +0.400) head
+ +0.414  end    pid 2890  (started +0.400) cloud_capture
+ +0.414  end    pid 2891  (started +0.400) cloud_capture
+ +0.420  start  pid 2915  ppid 2914  cloud_saves_roo  /bin/bash /usr/bin/cloud_saves_root check
+ +0.420  start  pid 2914  ppid 2913  cloud_saves_roo  /bin/bash /usr/bin/cloud_saves_root check
+ +0.420  start  pid 2913  ppid 2886  cloud_capture    /bin/bash /usr/bin/cloud_capture --system gb --rom /storage/roms/gb/TTProbe.gb --emulator retroarch --core gambatte --started 1796013421 --exit 0
+ +0.420  start  pid 2920  ppid 2915  cloud_saves_roo  /bin/bash /usr/bin/cloud_saves_root check
+ +0.425  end    pid 2905  (started +0.410) cloud_device_id
+ +0.425  end    pid 2907  (started +0.410) md5sum
+ +0.425  end    pid 2900  (started +0.400) cloud_device_id
+ +0.425  end    pid 2901  (started +0.400) tr
+ +0.425  end    pid 2908  (started +0.410) cut
+ +0.425  end    pid 2899  (started +0.400) cloud_capture
+ +0.430  start  pid 2931  ppid 2886  jq               /usr/bin/jq -e ((.units | type) == "object") and ((.retired | type) == "array") /storage/.cache/cloud_sync/manifest-GENERIC-X64-0964eed643.json
+ +0.435  end    pid 2915  (started +0.420) cloud_saves_roo
+ +0.435  end    pid 2914  (started +0.420) cloud_saves_roo
+ +0.435  end    pid 2913  (started +0.420) cloud_capture
+ +0.435  end    pid 2920  (started +0.420) cloud_saves_roo
+ +0.440  start  pid 2939  ppid 2938  timedatectl      timedatectl show -p NTPSynchronized --value
+ +0.440  start  pid 2938  ppid 2937  timeout          timeout -s KILL 2 timedatectl show -p NTPSynchronized --value
+ +0.440  start  pid 2937  ppid 2886  cloud_capture    /bin/bash /usr/bin/cloud_capture --system gb --rom /storage/roms/gb/TTProbe.gb --emulator retroarch --core gambatte --started 1796013421 --exit 0
+ +0.445  end    pid 2931  (started +0.430) jq
+ +0.440  start  pid 2940  ppid 1     (systemd-timed)  (systemd-timedated)
+ +0.470  start  pid 2941  ppid 2886  cloud_capture    /bin/bash /usr/bin/cloud_capture --system gb --rom /storage/roms/gb/TTProbe.gb --emulator retroarch --core gambatte --started 1796013421 --exit 0
+ +0.470  start  pid 2942  ppid 2941  cloud_device_id  /bin/bash /usr/bin/cloud_device_id --label
+ +0.470  start  pid 2943  ppid 2941  tr               tr -cd A-Za-z0-9_.-
+ +0.470  start  pid 2946  ppid 2942  sed              sed s/--*/-/g; s/^-//; s/-$//
+ +0.470  start  pid 2947  ppid 2942  cut              cut -c1 32
+ +0.476  end    pid 2939  (started +0.440) timedatectl
+ +0.476  end    pid 2938  (started +0.440) timeout
+ +0.476  end    pid 2937  (started +0.440) cloud_capture
+ +0.480  start  pid 2958  ppid 2957  awk              awk -v p=gambatte-lr $1 == p { print $2; exit } /usr/share/rocknix/core-pins
+ +0.480  start  pid 2957  ppid 2955  cloud_capture    /bin/bash /usr/bin/cloud_capture --system gb --rom /storage/roms/gb/TTProbe.gb --emulator retroarch --core gambatte --started 1796013421 --exit 0
+ +0.480  start  pid 2955  ppid 2886  cloud_capture    /bin/bash /usr/bin/cloud_capture --system gb --rom /storage/roms/gb/TTProbe.gb --emulator retroarch --core gambatte --started 1796013421 --exit 0
+ +0.487  end    pid 2941  (started +0.470) cloud_capture
+ +0.487  end    pid 2942  (started +0.470) cloud_device_id
+ +0.487  end    pid 2943  (started +0.470) tr
+ +0.487  end    pid 2946  (started +0.470) sed
+ +0.487  end    pid 2947  (started +0.470) cut
+ +0.490  start  pid 2962  ppid 2886  jq               /usr/bin/jq -r .entries // {} | to_entries[]
+        | [ .key,
+            (.value.sha256 // "-"),
+            ((.value.size // -1) | tostring),
+     
+ +0.497  end    pid 2958  (started +0.480) awk
+ +0.497  end    pid 2957  (started +0.480) cloud_capture
+ +0.497  end    pid 2955  (started +0.480) cloud_capture
+ +0.500  start  pid 2975  ppid 2886  cloud_capture    /bin/bash /usr/bin/cloud_capture --system gb --rom /storage/roms/gb/TTProbe.gb --emulator retroarch --core gambatte --started 1796013421 --exit 0
+ +0.500  start  pid 2976  ppid 2975  stat             stat -c %s %Y /storage/roms/savestates/gb/TTProbe.state2
+ +0.507  end    pid 2962  (started +0.490) jq
+ +0.510  start  pid 2988  ppid 2886  cloud_capture    /bin/bash /usr/bin/cloud_capture --system gb --rom /storage/roms/gb/TTProbe.gb --emulator retroarch --core gambatte --started 1796013421 --exit 0
+ +0.518  end    pid 2975  (started +0.500) cloud_capture
+ +0.518  end    pid 2976  (started +0.500) stat
+ +0.520  start  pid 2999  ppid 2886  jq               /usr/bin/jq -nc --arg kind auto --arg sha 968b8a09ff36e0dc78ebfc4eb41c39daaf5065081915aa5d218643c0fa9deb19 --argjson size 3961 --arg mtime 2026-11-30T
+ +0.528  end    pid 2988  (started +0.510) cloud_capture
+ +0.530  start  pid 3003  ppid 2886  jq               
+ +0.538  end    pid 2999  (started +0.520) jq
+ +0.540  start  pid 3011  ppid 2886  cloud_capture    /bin/bash /usr/bin/cloud_capture --system gb --rom /storage/roms/gb/TTProbe.gb --emulator retroarch --core gambatte --started 1796013421 --exit 0
+ +0.548  end    pid 3003  (started +0.530) jq
+ +0.550  start  pid 3022  ppid 3017  cloud_saves_roo  /bin/bash /usr/bin/cloud_saves_root identity
+ +0.550  start  pid 3016  ppid 2886  cloud_capture    /bin/bash /usr/bin/cloud_capture --system gb --rom /storage/roms/gb/TTProbe.gb --emulator retroarch --core gambatte --started 1796013421 --exit 0
+ +0.550  start  pid 3017  ppid 3016  cloud_saves_roo  /bin/bash /usr/bin/cloud_saves_root identity
+ +0.559  end    pid 3011  (started +0.540) cloud_capture
+ +0.569  end    pid 3022  (started +0.550) cloud_saves_roo
+ +0.569  end    pid 3016  (started +0.550) cloud_capture
+ +0.569  end    pid 3017  (started +0.550) cloud_saves_roo
+ +0.590  end    pid 2886  (started +0.390) cloud_capture
+ +0.590  start  pid 3042  ppid 1392  timeout          /usr/bin/timeout --kill-after=1s 3s /usr/bin/python3 -I /usr/bin/game_retirement clear 1392
+ +0.590  start  pid 3043  ppid 3042  python3          /usr/bin/python3 -I /usr/bin/game_retirement clear 1392
+ +0.631  end    pid 3043  (started +0.590) python3
+ +0.630  start  pid 3045  ppid 1392  sh               sh -c -- setsid sh -c 'echo ">>> pid $$"; /usr/bin/cloud_backup --yes --saves-only --recent --automatic' 2>&1
+ +0.641  end    pid 3042  (started +0.590) timeout
+ +0.640  start  pid 3046  ppid 3045  sh               sh -c echo ">>> pid $$"; /usr/bin/cloud_backup --yes --saves-only --recent --automatic
+ +0.660  start  pid 3049  ppid 3046  flock            flock -n 9
+ +0.660  start  pid 3053  ppid 3046  cloud_sync_help  /bin/bash /usr/bin/cloud_sync_helper /var/log/cloud_sync.log
+ +0.670  start  pid 3055  ppid 3054  stat             stat -c %s /var/log/cloud_sync.log
+ +0.670  start  pid 3054  ppid 3053  cloud_sync_help  /bin/bash /usr/bin/cloud_sync_helper /var/log/cloud_sync.log
+ +0.672  end    pid 3049  (started +0.660) flock
+ +0.680  start  pid 3060  ppid 3053  grep             grep -Fxq -e - /**/*.db-shm /usr/config/cloud_sync-rules.txt.defaults
+ +0.682  end    pid 3055  (started +0.670) stat
+ +0.682  end    pid 3054  (started +0.670) cloud_sync_help
+ +0.690  start  pid 3066  ppid 3053  grep             grep -Fxq -e + /screenshots/** /usr/config/cloud_sync-rules.txt.defaults
+ +0.693  end    pid 3060  (started +0.680) grep
+ +0.700  start  pid 3072  ppid 3053  grep             grep -Fxq -e + /**/*.dsv* /usr/config/cloud_sync-rules.txt.defaults
+ +0.703  end    pid 3066  (started +0.690) grep
+ +0.710  start  pid 3078  ppid 3053  grep             grep -Fxq -e + /n64/*.pj[0-9] /usr/config/cloud_sync-rules.txt.defaults
+ +0.713  end    pid 3072  (started +0.700) grep
+ +0.720  start  pid 3084  ppid 3053  grep             
+ +0.724  end    pid 3078  (started +0.710) grep
+ +0.730  start  pid 3089  ppid 3053  grep             
+ +0.734  end    pid 3084  (started +0.720) grep
+ +0.740  start  pid 3095  ppid 3053  grep             grep -Fxq -e - /downloads/** /usr/config/cloud_sync-rules.txt.defaults
+ +0.745  end    pid 3089  (started +0.730) grep
+ +0.750  start  pid 3101  ppid 3053  grep             grep -Fxq -e - /**/*.bin /usr/config/cloud_sync-rules.txt.defaults
+ +0.755  end    pid 3095  (started +0.740) grep
+ +0.760  start  pid 3106  ppid 3053  grep             grep -Fxq -e - /**/*.7z /usr/config/cloud_sync-rules.txt.defaults
+ +0.765  end    pid 3101  (started +0.750) grep
+ +0.770  start  pid 3112  ppid 3053  cloud_sync_help  /bin/bash /usr/bin/cloud_sync_helper /var/log/cloud_sync.log
+ +0.775  end    pid 3106  (started +0.760) grep
+ +0.786  end    pid 3112  (started +0.770) cloud_sync_help
+ +0.790  start  pid 3123  ppid 3053  cloud_sync_help  
+ +0.800  start  pid 3130  ppid 3053  grep             grep -q ^SYNCPATH= /storage/.config/cloud_sync.conf.new
+ +0.806  end    pid 3123  (started +0.790) cloud_sync_help
+ +0.810  start  pid 3138  ppid 3053  cloud_sync_help  /bin/bash /usr/bin/cloud_sync_helper /var/log/cloud_sync.log
+ +0.817  end    pid 3130  (started +0.800) grep
+ +0.820  start  pid 3145  ppid 3053  grep             grep -qF SETTINGS_REMOTE= /storage/.config/cloud_sync.conf.new
+ +0.827  end    pid 3138  (started +0.810) cloud_sync_help
+ +0.830  start  pid 3151  ppid 3053  grep             grep -qF SYNC_CEILING_SECONDS= /storage/.config/cloud_sync.conf.new
+ +0.837  end    pid 3145  (started +0.820) grep
+ +0.840  start  pid 3157  ppid 3053  grep             
+ +0.848  end    pid 3151  (started +0.830) grep
+ +0.850  start  pid 3164  ppid 3053  awk              awk 
+        function bad why) { if (!failed) print "line   NR ":   why; failed = 1; exit 1 }
+        # A double-quoted value from position i of s: th
+ +0.858  end    pid 3157  (started +0.840) grep
+ +0.860  start  pid 3170  ppid 3046  date             date +%Y-%m-%d %H:%M:%S
+ +0.868  end    pid 3053  (started +0.660) cloud_sync_help
+ +0.868  end    pid 3164  (started +0.850) awk
+ +0.870  start  pid 3178  ppid 3046  cloud_backup     /bin/bash /usr/bin/cloud_backup --yes --saves-only --recent --automatic
+ +0.879  end    pid 3170  (started +0.860) date
+ +0.880  start  pid 3186  ppid 3046  cloud_backup     /bin/bash /usr/bin/cloud_backup --yes --saves-only --recent --automatic
+ +0.889  end    pid 3178  (started +0.870) cloud_backup
+ +0.890  start  pid 3194  ppid 3046  date             date +%Y-%m-%d %H:%M:%S
+ +0.900  end    pid 3186  (started +0.880) cloud_backup
+ +0.900  start  pid 3204  ppid 3046  date             
+ +0.910  end    pid 3194  (started +0.890) date
+ +0.910  start  pid 3217  ppid 3046  date             date +%Y-%m-%d %H:%M:%S
+ +0.921  end    pid 3204  (started +0.900) date
+ +0.920  start  pid 3220  ppid 3218  python3          python3 /usr/bin/cloud_remote active
+ +0.920  start  pid 3218  ppid 3046  cloud_backup     /bin/bash /usr/bin/cloud_backup --yes --saves-only --recent --automatic
+ +0.931  end    pid 3217  (started +0.910) date
+ +1.010  start  pid 3224  ppid 3046  date             date +%Y-%m-%d %H:%M:%S
+ +1.013  end    pid 3220  (started +0.920) python3
+ +1.013  end    pid 3218  (started +0.920) cloud_backup
+ +1.020  start  pid 3230  ppid 3046  cloud_saves_roo  /bin/bash /usr/bin/cloud_saves_root check --wait 15
+ +1.024  end    pid 3224  (started +1.010) date
+ +1.030  start  pid 3240  ppid 3046  cloud_saves_roo  /bin/bash /usr/bin/cloud_saves_root first-run
+ +1.034  end    pid 3230  (started +1.020) cloud_saves_roo
+ +1.044  end    pid 3240  (started +1.030) cloud_saves_roo
+ +1.050  start  pid 3255  ppid 3046  date             date +%Y-%m-%d %H:%M:%S
+ +1.050  start  pid 3259  ppid 3046  timeout          timeout -k 3 90 rclone copy --progress --log-file /var/log/cloud_sync.log --filter-from /storage/.config/cloud_sync-rules.txt --log-level INFO --stats
+ +1.060  start  pid 3260  ppid 3259  rclone           rclone copy --progress --log-file /var/log/cloud_sync.log --filter-from /storage/.config/cloud_sync-rules.txt --log-level INFO --stats 1s --exclude=bi
+ +1.065  end    pid 3255  (started +1.050) date
+ +1.520  start  pid 3270  ppid 3046  grep             grep -qE : (Copied|Moved) \(|: Deleted$
+ +1.520  start  pid 3273  ppid 3269  tail             tail -c +308694 /var/log/cloud_sync.log
+ +1.520  start  pid 3269  ppid 3046  cloud_backup     /bin/bash /usr/bin/cloud_backup --yes --saves-only --recent --automatic
+ +1.529  end    pid 3259  (started +1.050) timeout
+ +1.529  end    pid 3260  (started +1.060) rclone
+ +1.530  start  pid 3282  ppid 3046  cloud_saves_roo  /bin/bash /usr/bin/cloud_saves_root record uuid:4b0057d5-eb93-46ef-9742-966f8f20bd3d
+ +1.539  end    pid 3270  (started +1.520) grep
+ +1.539  end    pid 3273  (started +1.520) tail
+ +1.539  end    pid 3269  (started +1.520) cloud_backup
+ +1.540  start  pid 3291  ppid 3282  dirname          dirname /storage/.cache/cloud_sync/saves-root
+ +1.550  start  pid 3300  ppid 3046  date             date +%Y-%m-%d %H:%M:%S
+ +1.560  end    pid 3291  (started +1.540) dirname
+ +1.560  end    pid 3282  (started +1.530) cloud_saves_roo
+ +1.560  start  pid 3308  ppid 3046  cloud_backup     /bin/bash /usr/bin/cloud_backup --yes --saves-only --recent --automatic
+ +1.570  end    pid 3300  (started +1.550) date
+ +1.580  end    pid 3046  (started +0.640) sh
+ +1.580  end    pid 3308  (started +1.560) cloud_backup
+ +1.580  end    pid 3045  (started +0.630) sh
+ +1.580  STAMP  1796013435 0 completed
+ +2.282  end    pid 2877  (started +0.270) sleep
+ +4.150  end    pid 2792  (started -0.860) sleep
+ +4.150  start  pid 3322  ppid 432   sleep            sleep 5
+ +4.295  end    pid 3319  (started +2.280) sleep
+ +5.025  end    pid 2835  (started +0.010) ttp-kill
+ +5.025  end    pid 2836  (started +0.010) sleep
+ +5.730  start  pid 3343  ppid 1800  sh               sh -c pgrep -f 'rclon[e]' >/dev/null && echo busy || echo idle
+ +5.738  end    pid 3339  (started +5.720) sh
+ +5.738  end    pid 3341  (started +5.720) pgrep
+ +5.738  end    pid 3340  (started +5.720) sh
+ +5.738  end    pid 3342  (started +5.720) head
+ +5.748  end    pid 3343  (started +5.730) sh
+ +6.298  end    pid 3329  (started +4.280) sleep

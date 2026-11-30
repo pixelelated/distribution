@@ -1,0 +1,169 @@
+{
+ "build": "e0ed92c019",
+ "backend": "webdav",
+ "port": "10023",
+ "repeat": 1,
+ "payload": "full",
+ "host_state": "guest b, build 30, blackhole x1, fixed tool (#1526)",
+ "started": "2026-11-30 04:53 UTC",
+ "rom": "/storage/roms/gb/TTProbe.gb",
+ "rom_seeded": false,
+ "interface_rebooted": false,
+ "settings_before": {
+  "gameexit": "1",
+  "startup": "0"
+ },
+ "cells": {
+  "conditions": {
+   "blackhole": {
+    "condition": "blackhole",
+    "routes_normalised": "default via 10.0.2.2 dev eth0  src 10.0.2.15  metric 100 \ndefault via fe80::2 dev eth0  metric 100",
+    "how": "a blackhole route to 10.0.2.2 added 0.4 s after the exit, so the connection can open and then the path to the cloud goes",
+    "routes_before": "default via 10.0.2.2 dev eth0  src 10.0.2.15  metric 100 \n10.0.2.0/24 dev eth0 scope link  src 10.0.2.15  metric 100",
+    "launch": {
+     "t_left_carousel": 0.274,
+     "t_retroarch_seen": 0.543,
+     "t_first_game_frame": 1.165,
+     "t_ticks200": 4.581
+    },
+    "exit": {
+     "tag": "cond-blackhole",
+     "stamp_before": "",
+     "relaunch": false,
+     "kill_rc": 0,
+     "t_kill_returned": 0.022,
+     "t_emulator_gone": null,
+     "t_sync_stamp": 1,
+     "t_card_gone": 7.002,
+     "t_relaunch_sent": null,
+     "t_answer_input_sent": null,
+     "t_retroarch2_seen": null,
+     "t_second_game_frame": null,
+     "frames": [
+      [
+       0.0,
+       0.920424,
+       1.0
+      ],
+      [
+       0.501,
+       9.1e-05,
+       0.920373
+      ],
+      [
+       1.001,
+       0.14323,
+       0.143139
+      ],
+      [
+       1.501,
+       0.143221,
+       0.126082
+      ],
+      [
+       2.001,
+       0.143221,
+       0.0
+      ],
+      [
+       2.501,
+       0.143221,
+       0.0
+      ],
+      [
+       3.002,
+       0.143221,
+       0.0
+      ],
+      [
+       3.502,
+       0.143221,
+       0.0
+      ],
+      [
+       4.002,
+       0.143221,
+       0.0
+      ],
+      [
+       4.502,
+       0.143221,
+       0.0
+      ],
+      [
+       5.002,
+       0.143221,
+       0.0
+      ],
+      [
+       5.502,
+       0.143221,
+       0.0
+      ],
+      [
+       6.002,
+       0.143221,
+       0.0
+      ],
+      [
+       6.502,
+       0.002691,
+       0.145912
+      ],
+      [
+       7.002,
+       0.0,
+       0.002691
+      ]
+     ],
+     "png": [
+      "cond-blackhole-000.png",
+      "cond-blackhole-001.png",
+      "cond-blackhole-002.png",
+      "cond-blackhole-003.png",
+      "cond-blackhole-004.png",
+      "cond-blackhole-005.png",
+      "cond-blackhole-006.png",
+      "cond-blackhole-007.png",
+      "cond-blackhole-008.png",
+      "cond-blackhole-009.png",
+      "cond-blackhole-010.png",
+      "cond-blackhole-011.png",
+      "cond-blackhole-012.png",
+      "cond-blackhole-013.png",
+      "cond-blackhole-014.png"
+     ],
+     "stamp": {
+      "raw": "1796014425 7 cloud-refused YOUR CLOUD STOPPED ANSWERING",
+      "epoch": "1796014425",
+      "rc": "7",
+      "token": "cloud-refused",
+      "why": "YOUR CLOUD STOPPED ANSWERING"
+     },
+     "epoch0": "1796014424",
+     "t_sync_stamp_clock": 1,
+     "stamp_after": "1796014425 7 cloud-refused YOUR CLOUD STOPPED ANSWERING",
+     "log": "[2026-11-29 23:53:45] [INFO] [cloud_backup] BACKING UP YOUR GAME SAVES\n[2026-11-29 23:53:45] [INFO] [cloud_backup] ====================================\n[2026-11-29 23:53:45] [INFO] [cloud_backup] Starting backup from /storage/roms to qa-cloud:/pixelelated/Saves\n[2026-11-29 23:53:45] [INFO] [cloud_backup] Backup started at Sun Nov 29 23:53:45 EST 2026\n[2026-11-29 23:53:45] [INFO] [cloud_backup] recent: no successful backup on record, doing a full pass\n[2026-11-29 23:53:45] [INFO] [cloud_backup] the remote compares by size alone (#315): the local mtime is compared with the cloud's upload time (--update)\n[2026-11-29 23:53:45] [INFO] [cloud_backup] anything replaced (or, in sync mode, removed) in the cloud goes to /pixelelated/Saves-replaced\n[2026-11-29 23:53:45] [INFO] [cloud_backup] About to execute: rclone copy --progress --log-file /var/log/cloud_sync.log --filter-from /storage/.config/cloud_sync-rules.txt --log-level INFO --stats 1s \n2026/11/29 23:53:45 INFO  : webdav root 'pixelelated/Saves': Transfer session HARD deadline: 2026/11/29 23:55:15\n2026/11/29 23:53:45 ERROR : Fatal error received - not attempting retries\n2026/11/29 23:53:45 INFO  : \nTransferred:   \t          0 B / 0 B, -, 0 B/s, ETA -\nErrors:                 1 (fatal error encountered)\nElapsed time:         0.0s\n\n2026/11/29 23:53:45 NOTICE: Failed to copy: failed to make fs for --backup-dir \"qa-cloud:/pixelelated/Saves-replaced/2026_11_29-235345\": read metadata failed: Propfind \"http://10.0.2.2:9010/pixelelate\n[2026-11-29 23:53:45] [ERROR] [cloud_backup] the cloud stopped responding during the saves backup (rclone exit 7); the internet answers\n[2026-11-29 23:53:45] [ERROR] [cloud_backup] Your cloud stopped answering during the saves backup.\\nYou may need to sign in again, then try again.\n[2026-11-29 23:53:45] [INFO] [cloud_backup] why: YOUR CLOUD STOPPED ANSWERING\n[2026-11-29 23:53:45] [ERROR] [cloud_backup] Backing up your saves: rclone exit 7\n[2026-11-29 23:53:45] [ERROR] [cloud_backup] Backing up your saves: your cloud wouldn't take the files.\n[2026-11-29 23:53:45] [INFO] [cloud_backup] Skipped settings this time - saves only.\n[2026-11-29 23:53:45] [INFO] [cloud_backup] ====================================\n[2026-11-29 23:53:45] [INFO] [cloud_backup] BACKUP SUMMARY:\n[2026-11-29 23:53:45] [INFO] [cloud_backup] Game saves: COULDN'T FINISH\n[2026-11-29 23:53:45] [INFO] [cloud_backup] Settings backup: SKIPPED - SAVES ONLY\n[2026-11-29 23:53:45] [ERROR] [cloud_backup] Couldn't finish: your cloud stopped answering. Try again.\n[2026-11-29 23:53:45] [INFO] [cloud_backup] Log file: /var/log/cloud_sync.log\n[2026-11-29 23:53:45] [INFO] [cloud_backup] ====================================\n[2026-11-29 23:53:45] [INFO] [cloud_backup] Script completed in 1 seconds with exit code 7"
+    },
+    "routes_after": "default via 10.0.2.2 dev eth0  src 10.0.2.15  metric 100 \n10.0.2.0/24 dev eth0 scope link  src 10.0.2.15  metric 100"
+   }
+  }
+ },
+ "ssh_rtt_median_s": 0.0052,
+ "frame_poll_median_s": 0.0593,
+ "remotes": "SAVES_REMOTE=\"/pixelelated/Saves\"\nSETTINGS_REMOTE=\"/pixelelated/Backups\"\nCONTENT_REMOTE=\"/pixelelated/Content\"",
+ "remote_reachable": "yes",
+ "finished": "2026-11-30 04:54 UTC",
+ "benchmark": {
+  "exclusive": false,
+  "why": "no inherited host reservation (RASTERATOPS_BUILD_RUN=unset)",
+  "host_load_at_start": {
+   "loadavg": "2.10 1.97 2.55 2/2578 3614198",
+   "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.32 total=25827471405\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+   "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=430901808\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=409668735",
+   "io_pressure": "some avg10=0.00 avg60=0.05 avg300=0.02 total=1168925745\nfull avg10=0.00 avg60=0.05 avg300=0.02 total=940062983"
+  }
+ },
+ "headline_missing": [],
+ "over_budget": []
+}
