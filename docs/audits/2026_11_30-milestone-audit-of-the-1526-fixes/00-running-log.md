@@ -62,3 +62,13 @@
 - **#1535 (bug), found by the same timeline.** ES calls `LaunchRetirement::clear()` twice at once after an exit with a capture owed (`FileData.cpp:1411` and `:1463`). `clear_state()` takes `LOCK_EX|LOCK_NB`, and the losing call is refused: the capture is skipped and the player reads COULDN'T RECORD THIS SESSION'S SAVES.
   - It happened on 1 of 29 exits on guest b.
   - Both calls are in the round (`3582ac97ce`:1400, 1452), so it predates the fixes. It is one of PL-061's same-shape items.
+
+### [Phase 2.5] 05:12 -- P-1 withdrawn: a race in the test and two defects in PL-006's case; #1536 filed
+
+- **P-1 (lifecycle) is not a product regression.** `raofflineproxy.service` holds the admission lock shared during its connection check, at every start and every 15 s. Build 30's retry was submitted 0.29 s after RESTORED and got a by-design `busy`. The same check failed once on build 23 (#1503), before patches 040 to 044 existed.
+  - With a resolver that never answers, the round's own test on the round's own modules fails too; build 30 passed 3 of 3 after reboots.
+  - Verified here: the fixed test's three runs (25 PASS, 0 FAIL each) and the round's slow-DNS control (7 FAIL).
+- **The rerun's stuck guest came from PL-006's test case** (`3dd7196865`). Its cleanup never ran, because `set_setting` in the test's own shell replaces the EXIT trap. Its last disable also left a record the test's own guard reads as pending. The product accepted the next toggle (04:26 UTC).
+- **The fix:** `aa898f1ec3` (the test) and `6a7080ae45` (QA log), on `feature/m7-lifecycle-1467`. #1503 is commented with the cause.
+- **#1536 (bug), three older product findings:** a toggle during the service's startup ends REFUSED; a busy toggle names the wrong reason; a stop during the startup check leaves the unit failed.
+- **Both P-1 and P-2 were harness defects.** Build 30's product regressions: none found by the standard run.
