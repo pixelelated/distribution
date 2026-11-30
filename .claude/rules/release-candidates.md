@@ -73,7 +73,30 @@ it has its artifact.
    question in the future"*). Nothing in step 3 or later starts on a set until
    `tools/rc-preflight --only build-set --build-set <target> ...` passes over
    every image's `target/` (`device-builds.md` § One build set, one commit).
-3. **Every test passes on the VM**: `tools/vm-qa` with every suite and
+3. **Every test passes on the VM.** From the release after 0.0.1 this step
+   runs in two parts around step 4 (D-WORKFLOW-258, #1533; Max, 2026-11-29:
+   *"I don't mind taking time to test if it's not duplicative"*):
+   - **3a, before the audit: the quick checks.** The host suites on the tree
+     to be audited, in minutes:
+     - `tools/vm-qa`'s host suites (lifetime, wrapper, vocabulary, french,
+       quoting, menumap, register);
+     - `tools/last-good-scripts-test`;
+     - EmulationStation's unit tests and `tests/*.py`, through
+       `tools/es-syntax-check`;
+     - `tools/pkgcheck` on every changed recipe.
+
+     The PC image is built so that EmulationStation meets its compiler and
+     the audit's runtime questions have a guest. Its long standard run is not
+     part of 3a.
+   - **3b, after step 4's fixes: the long qualification, once,** on the
+     whole set built from the final head (step 2). It is the rest of this
+     step, below. Every serious finding's test, the one Phase 7 asks for,
+     joins the suite this pass runs.
+
+   Until 0.0.1 is called, the order below stands as it was: the long pass
+   before the audit, and again after its fixes.
+
+   The long qualification: `tools/vm-qa` with every suite and
    `frame-diff` against the accepted baseline; the upgrade rehearsal from the
    build each test device runs (`tools/vm-upgrade-rehearsal`), read from the
    device or else from the device action log and kept in
@@ -106,6 +129,8 @@ it has its artifact.
    punch list is
    resolved (Phase 7) before step 5; a fix that changes the build goes back to
    step 2, and the VM proves the rebuilt cut again before the device sees it.
+   From the release after 0.0.1, that proof is step 3b, run once
+   (D-WORKFLOW-258).
 5. **Play-testing on the test device**: staged on the RG35XX SP with the
    maintainer's yes for the copy and a second for the reboot (D-QA-011) --
    asked only once steps 0 to 4 are complete, the audit of the fixes

@@ -15,7 +15,10 @@
 #                                            # step 2: one commit across the set
 #   tools/rc-preflight --tree <wt> --only ci # did GitHub check this head? (#1450)
 #   tools/rc-preflight --tree <wt> --only vm-qa --build-set <target> ...
-#                                            # step 3: the image's standard run PASSED (#1469)
+#                                            # step 3: the image's standard run PASSED (#1469);
+#                                            # from the release after 0.0.1 that is
+#                                            # step 3b, on the set built after step 4's
+#                                            # fixes (D-WORKFLOW-258, #1533)
 #   tools/rc-preflight --tree <wt> --only upgrade-start --build-set <target> ...
 #                                            # step 3: a rehearsal passed from each test
 #                                            # device's own build (#1455)
