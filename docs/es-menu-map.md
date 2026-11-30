@@ -297,7 +297,7 @@ flowchart TD
     BR --> MATCH[MATCH THIS DEVICE TO THE CLOUD<br/><i>the only action that deletes</i>] --> PREV[preview → confirm] --> XFER
 
     HUB --> SM[SAVE MANAGEMENT]
-    SM -.->|only while a saves run would refuse on this card| UTC[USE THIS CARD FOR SAVES<br/><i>YOUR SAVES ARE ON A DIFFERENT CARD THAN LAST TIME.</i>] --> UTCQ[CHECKING THIS CARD... → count → YES / NO<br/><i>the next sync deletes nothing; #1526 PL-016</i>]
+    SM -.->|only while a saves run would refuse on this card| UTC[USE THIS CARD FOR SAVES<br/><i>YOUR SAVES ARE ON A DIFFERENT CARD THAN LAST TIME.<br/>or, when the record is empty: CAN'T TELL WHICH CARD YOUR SAVES WERE ON LAST TIME.</i>] --> UTCQ[CHECKING THIS CARD... → count → YES / NO<br/><i>the next sync deletes nothing; #1526 PL-016</i>]
     SM --> ST[SYNC SAVES DURING STARTUP<br/><i>AT STARTUP - outcome</i>]
     SM --> GE[SYNC SAVES WHEN EXITING A GAME<br/><i>AFTER LAST GAME - outcome</i>]
 
@@ -387,7 +387,9 @@ MANAGE CLOUD STORAGE is the entry row; the page it opens is titled CLOUD.
 BACKUP AND RESTORE, SAVE MANAGEMENT and CLOUD STORAGE SETUP are groups on
 that page, not separate screens. USE THIS CARD FOR SAVES heads SAVE MANAGEMENT only
 while `cloud_saves_root pending` says a saves run would refuse on the card the
-saves folder is on now (D-CLOUD-054). The card's and the transfer page's fix
+saves folder is on now (D-CLOUD-054). Its line says YOUR SAVES ARE ON A DIFFERENT
+CARD THAN LAST TIME., or CAN'T TELL WHICH CARD YOUR SAVES WERE ON LAST TIME. when
+the card record is there and empty (#1537 C-ES1-07). The card's and the transfer page's fix
 line, USE THIS CARD: GAME SETTINGS > MANAGE CLOUD STORAGE, sends the player
 here. Its question counts this card's saves first, and says when there are
 none (#1526 PL-016). The empty-library finding names the selected
