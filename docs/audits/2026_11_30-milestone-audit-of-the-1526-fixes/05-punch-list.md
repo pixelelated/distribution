@@ -166,6 +166,11 @@ Items are numbered apart from #1526's own: PL-1xx is the fix round's work on #15
 - **Of:** #1542
 - **Findings:** C-DIST7-02's interface half (agent A)
 - **Acceptance:** The parser accepts it; a unit test fails on `4a439148c`.
+## PL-209: The quit hotkey's 5 s SIGKILL could cut a save still being written
+- **Of:** #1543
+- **Findings:** C-DIST4-03 re-graded Medium, RB-04 (the second opinion)
+- **Acceptance:** A watch item: the slowest emulator's exit save time measured on the VM; a register row decides if any exceeds 5 s.
+
 ## Index
 
 ```yaml
@@ -199,12 +204,12 @@ punch_index:
 - id: PL-108
   of: "PL-008"
   source_finding: "G-DIST1-03, with G-DIST1-12, C-DIST3-12, C-DIST3-13, C-DIST3-15"
-  outcome: open
+  outcome: resolved
 
 - id: PL-110
   of: "PL-010"
   source_finding: "G-ES1-01, C-DIST4-14"
-  outcome: open
+  outcome: resolved
 
 - id: PL-111
   of: "PL-011"
@@ -219,7 +224,7 @@ punch_index:
 - id: PL-113
   of: "PL-013"
   source_finding: "C-DIST4-01, C-DIST4-03, G-DIST1-07"
-  outcome: open
+  outcome: resolved
 
 - id: PL-115
   of: "PL-015"
@@ -244,7 +249,7 @@ punch_index:
 - id: PL-133
   of: "PL-033"
   source_finding: "C-DIST2-04, C-DIST3-03"
-  outcome: open
+  outcome: resolved
 
 - id: PL-135
   of: "PL-035"
@@ -324,17 +329,22 @@ punch_index:
 - id: PL-206
   of: "--"
   source_finding: "C-DIST7-03, G-ES1-01, C-DIST2-04, C-DIST4-14, PL-005's empty diff, PL-006's first clause, PL-014 and PL-059's holds, PL-029's row"
-  outcome: open
+  outcome: resolved
 
 - id: PL-207
   of: "#1541"
   source_finding: "(agent A)"
-  outcome: open
+  outcome: resolved
 
 - id: PL-208
   of: "#1542"
   source_finding: "C-DIST7-02's interface half (agent A)"
   outcome: open
+
+- id: PL-209
+  of: "#1543"
+  source_finding: "C-DIST4-03, RB-04"
+  outcome: deferred
 
 ```
 
@@ -345,25 +355,25 @@ Distribution commits are on `feature/m7-fixes-of-fixes-20261130`, ES commits on 
 | Item | Outcome | Evidence |
 | --- | --- | --- |
 | PL-101 | Open | fixed `7dbdbfd1a4`; the keyboard walk on the final image owed |
-| PL-103 | Resolved | `fa0ac3deb4`; suite `ap` fails on `e7545eaeed` |
-| PL-104 | Resolved | `50f5675542`, `6eeb8d3c35`; suite `ar`; D-SYS-016; the acceptance amendment is PL-206 |
-| PL-106 | Resolved | `6b1aa74346`; suite `aA`; the interface's half is PL-208 (#1542) |
+| PL-103 | Resolved | `fa0ac3deb4`, `1dc7d34368` (an empty tier left alone, the second opinion); suite `ap` fails on `e7545eaeed` |
+| PL-104 | Resolved | `50f5675542`, `6eeb8d3c35`; suite `ar`; D-SYS-016; the PL-004 harness 18 of 19 with c-equal's expectation the old one; acceptance amended `83f475271a` |
+| PL-106 | Resolved | `6b1aa74346`; suite `aA`; acceptance amended `83f475271a`; the interface's half is PL-208 (#1542) |
 | PL-107 | Open | the walk on the final image owed |
-| PL-108 | Open | agent C |
-| PL-110 | Open | the acceptance amendment (PL-206) |
+| PL-108 | Resolved | `025e442a88` (agent C); `tools/cloud-input-test` 52 tests, 6 new failing on `e7545eaeed`; C-DIST3-13 left to the Low backlog (a design change) |
+| PL-110 | Resolved | acceptance and Phase 7 row amended `83f475271a` |
 | PL-111 | Open | ES `162f3d1f4`; the walk on the final image owed |
 | PL-112 | Open | the walk on the final image owed |
-| PL-113 | Open | agent C |
+| PL-113 | Resolved | `40eee10a08` (agent C), `5a9e6edd5c` (agent A, RA-06); suites `cA`, `aD`; the slow-exit question is #1543 |
 | PL-115 | Resolved | `3b247925d4`; suite `au` |
-| PL-116 | Resolved | `c628a84eef`, `268891b419`, `d3a92fdcf5`, ES `4a439148c`; suite `ao`; D-CLOUD-201 |
+| PL-116 | Resolved | `c628a84eef`, `268891b419`, `d3a92fdcf5`, `bad975429e` (whole-tree runs only, the second opinion), ES `4a439148c`; suite `ao`; D-CLOUD-201 |
 | PL-117 | Resolved | `8006c74f5c`; the PL-017 harness, 83 outcomes and the new member |
-| PL-129 | Resolved | `a9b6acef7f`, `114018c370`; suites `aE`, `as` |
-| PL-133 | Open | the acceptance amendment (PL-206) |
+| PL-129 | Resolved | `a9b6acef7f`, `114018c370`, `bad975429e` (`wait_for`); suites `aE`, `as`; Phase 7 row of #1526 corrected `83f475271a` |
+| PL-133 | Resolved | acceptance amended `83f475271a` (D-CLOUD-149) |
 | PL-135 | Resolved | `af53340e4d`; suite `at`; D-CLOUD-203 |
-| PL-147 | Resolved | `98f9df40fe`; suite `aq` |
+| PL-147 | Resolved | `98f9df40fe`, `4c91351fe1` (copy at the root, the second opinion); suites `aq`, A22 |
 | PL-148 | Deferred | #1540 |
-| PL-149 | Resolved | `a851deda02`; suite `b`, three checks |
-| PL-153 | Resolved | `90aee23f37`, `078e701666`, `ee4ba88e3b`; suite `u` |
+| PL-149 | Resolved | `a851deda02`, `1668199a6c` (the removal flushed, the second opinion); suite `b` |
+| PL-153 | Resolved | `90aee23f37`, `078e701666`, `ee4ba88e3b`, `58ead26cbd` (duplicates and adoption order, the second opinion); suite `u` |
 | PL-159 | Resolved | `8006c74f5c`; the PL-059 harness extended; D-SYS-017 |
 | PL-162 | Resolved | ES `1e6e8553b` |
 | PL-165 | Resolved | ES `3c994187e` |
@@ -374,6 +384,7 @@ Distribution commits are on `feature/m7-fixes-of-fixes-20261130`, ES commits on 
 | PL-203 | Resolved | `5330d6a70f`; #1539 |
 | PL-204 | Resolved | `614a128c67`, `95b5221e64`; suites `aB`, `aC`; #1536 |
 | PL-205 | Open | the tracking issue, filed when agent C's commits are in |
-| PL-206 | Open | the record amendments |
-| PL-207 | Open | #1541 |
+| PL-206 | Resolved | `83f475271a` (#1526's punch list amended); register rows D-SYS-016, D-SYS-017 |
+| PL-207 | Resolved | `ecfc5d55b3` (agent A); #1541 |
 | PL-208 | Open | #1542 |
+| PL-209 | Deferred | #1543 (keep an eye on) |
