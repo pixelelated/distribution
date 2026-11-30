@@ -220,3 +220,43 @@ Generated from the 13 seat outputs (`/workspace/tmp/rocknix-session/audit-fixes/
 | G-DIST1-02 (PL-047) folders_nested strips a root to "" | High | **confirmed** | Medium | `cloud_setup` `folders_nested()`: `a="${a#/}"; b="${b#/}"; [ -n "$a" ] && [ -n "$b" ] \|\| return 1`, so a retained `SAVES_REMOTE="/"` (kept loadable by PL-034) passes any settings folder. Harm needs that legacy root and a mirror-mode saves phase with --delete-excluded. Fix: an empty (root) path is an ancestor of everything. |
 | G-DIST1-03 (PL-008) the first batch binds to the epoch at delivery | High | **confirmed** | Medium | `cloud_oauth` `deliver_batch()`: `if epoch is None or (record and epoch != record["epoch"])`. The first batch creates the record with whatever field record exists when it arrives, and typing checks only `input_alive`. A page change between the phone's keystrokes and the first POST puts the text in the new page's field: a narrow window, text in a visible field, no stored loss. Fix: a probe-issued field token in every batch. |
 | G-DIST1-04 (PL-004) the resumed adoption removes the original before the canonical is durable | High | **confirmed** | Medium | `dolphin-save-paths` `adopt()`: on resume (`kind(canonical) != "absent"`) `copy_card` and its `sync(canonical.parent)` are skipped, then `kept.unlink(); sync(source.parent)`. A kill between the publication and its directory sync, a resume, and a power loss before the canonical folder flushes lose the card. Fix: fsync the canonical file and sync its folder before removing the original, on both paths. |
+
+## Verification (Phase 4.5): the 47 code Mediums, read against the fix branch
+
+Graded at `e7545eaeed` (distribution) and `c2b04fb0e` (EmulationStation) by a read-only grading agent; its rows are in `verification/mediums-graded.tsv`, one per finding with the decisive line quoted. A grader's verdict is a lead. The rows below that block were re-read by OS coordination at 05:26 UTC on 2026-11-30, and the lines quoted are from that reading.
+
+| Verdict | Rows |
+| --- | ---: |
+| confirmed | 23 |
+| partly | 16 |
+| duplicate-of | 7 |
+| refuted | 1 |
+
+None is Critical or High. Without duplicates, 18 are Medium and 22 Low.
+
+### Blocking
+
+- **PL-053, C-DIST4-02 = G-DIST1-06: `wifictl` deletes the profile that just connected.** `connection delete id "${SSID}"` runs before `connection modify id "${tmp}" connection.id "${SSID}" ... || final="${tmp}"` (`wifictl:208-209`), and a later run's sweep (`:170-174`) deletes a `${SSID}.wifictl-<pid>` whose pid is no longer wifictl. Confirmed by both seats and by OS coordination before this pass. Fix: address profiles by UUID, rename before deleting the old profile, and adopt an active or ever-activated leftover rather than sweep it.
+- **PL-016, C-DIST3-01: the first-run copy protects one run, not the card.** `cloud_saves_root record` ends with `# A run completed on this card: the first run after an accept is done.` and `rm -f "${FIRST_RUN}"` (`:216-217`). `cloud_backup` calls `record` after any completed saves run (`:2097-2101`), the exit sync's `--recent` copy included. So with `BACKUPMETHOD=sync` (not the default, which is `copy` in `cloud_sync.conf.defaults:109`, but an option upgraded devices keep), a player who accepts an empty card, plays one game, and presses BACK UP SAVES TO THE CLOUD has the card mirrored over the cloud: every cloud save the card lacks moves to `<SAVES_REMOTE>-replaced`. That is what PL-016's acceptance says never happens, and what the dialog says (`GuiMenu.cpp:5950`, "YOUR CLOUD KEEPS ITS SAVES, AND THEY COME TO THIS CARD WHEN YOU RESTORE OR SYNC."). The grader proposed clearing the marker after a completed restore. That is not enough on a card that already had saves: after a restore copy, a `RESTOREMETHOD=sync` run would still remove the card's saves the cloud never had. **Fix: clear the marker only once a backup and a restore have each completed on the card**, so both trees have been joined before either method may delete.
+
+### Not blocking, OS coordination's call
+
+- **PL-048, C-DIST6-05.** `chksysconfig`'s `cut_start_of` treats a live file that ends in a line end as complete (`:98`), and `last-good-scripts-test:9355` holds that. A pre-#102 writer killed exactly at a line end, on the image before this one, leaves a prefix the boot keeps while sweeping the `.tmp`. The interface's `liveCut` (`AtomicFileUtil.cpp:335`) makes the same choice, so the two agree. It needs a torn write on a line boundary in the previous image that survives to the first boot of this one. Follow-up with its own issue.
+
+### Where the code or the record contradicts a seat
+
+- **PL-033 (C-DIST2-04, C-DIST3-03).** The trace is not missing: `bb837cd544` carries its Already written line, and the first-assignment rule is D-CLOUD-149's. The item's acceptance text is what is wrong; it is amended in the punch list.
+- **PL-047 (C-DIST3-05).** No saves run uses `--delete-excluded`; `cloud_backup:1495` strips it. The fix's comment at `cloud_setup:405-406` repeats the seat's premise and is corrected in the fix round.
+- **PL-063 (C-ES2-01, G-ES1-04).** Refuted: `isRunning()` counts the fetch (`ThreadedHasher.h:29`), the plan is remade after it (`ThreadedHasher.cpp:373-377`), and every start and stop runs on the interface thread.
+- **PL-013 (C-DIST4-01).** Worse than the seat said: ES's D-SYS-015 retry is a read-only `consume`, so a retirement killed by the second press is never recovered, and launches stay refused until a restart.
+- **The record, three places.** `e7545eaeed`'s message says `--set-systems` refuses an unknown system; it does not (`cloud_content_restore:1486`), and `match_run`'s filter (`:999-1009`) is what dropped the test's made-up system (G-DIST1-05). PL-029's Phase 7 row says fixed, but `e56ceff0df` left `raofflineproxy-ctl`'s top-up budget (`:1042`, `:2140`) "for their batch" and nothing touched it since (C-DIST2-01). PL-010's acceptance asks for the instance to be cleared only after every thread has joined; the shipped code clears it before the last worker's `delete this` and never joins, as upstream never joins (G-ES1-01).
+
+### Not settled by reading
+
+- **PL-001, C-DIST1-03.** `on_key` ignores the `send_event` mark `osk_type` sets; whether this build's WebKitGTK re-dispatches an unhandled key is unseen. The keyboard walk owed for PL-001 presses ENTER and DEL with no field focused.
+- **PL-006, C-DIST1-01.** Any proxy stop or restart leaves the last ENABLED operation unfinished. One concrete trigger was found outside the 47 (below).
+- **PL-015, C-DIST3-06.** Depends on whether the provider lets a bucket-scoped key list every bucket.
+
+### Outside the 47
+
+`GPcal.sh:12` runs `set_kill set "python3"`, so quitting gamepad calibration runs `killall python3`, which stops the offline-achievements proxy (`/usr/bin/python3 -m raofflineproxy.main`); since PL-013 a `kill -9` follows five seconds later. Its own issue.

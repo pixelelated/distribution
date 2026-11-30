@@ -72,3 +72,12 @@
 - **The fix:** `aa898f1ec3` (the test) and `6a7080ae45` (QA log), on `feature/m7-lifecycle-1467`. #1503 is commented with the cause.
 - **#1536 (bug), three older product findings:** a toggle during the service's startup ends REFUSED; a busy toggle names the wrong reason; a stop during the startup check leaves the unit failed.
 - **Both P-1 and P-2 were harness defects.** Build 30's product regressions: none found by the standard run.
+
+### [Phase 4.5] 05:27 -- the 47 code Mediums graded; two defects block; #1537 and #1538 filed
+
+- **The grading.** A read-only agent graded the 47 code Mediums at `e7545eaeed` and `c2b04fb0e`: 23 confirmed, 16 partly, 7 duplicates, 1 refuted; none Critical or High. Rows: `verification/mediums-graded.tsv`; verdicts: `02-forward-audit.md` § the 47 code Mediums.
+- **Re-read by OS coordination.** PL-016's first-run marker (`cloud_saves_root:216-217`, called from `cloud_backup:2100` after any completed run) and the defaults (`BACKUPMETHOD=copy`); the dialog's promise (`GuiMenu.cpp:5950`); `chksysconfig:98`; `GPcal.sh:12` with `set_kill` (`001-functions:484`) and `input_sense:197-269`.
+- **Blocking.** PL-053's wifictl defect (both seats) and PL-016's one-run marker (C-DIST3-01). The grader's fix for the second is not enough on a card that already had saves; the fix clears the marker only after both a backup and a restore have completed.
+- **Not blocking.** PL-048's line-end cut (C-DIST6-05): follow-up.
+- **Filed.** #1537, the audit's own issue (D-WORKFLOW-132: the fix round's work needs it before it starts); #1538, the gamepad calibration's quit hotkey running `killall python3`.
+- **Running.** Two read-only graders for the remaining 147: 30 Mediums with the 35 test-gap Lows, and the 82 code Lows. They read the `e7545eaeed` worktree, so the fix round works in a worktree of its own.
