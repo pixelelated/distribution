@@ -8,6 +8,27 @@ Read the [M7 milestone](https://github.com/pixelelated/distribution/milestone/7)
 
 ## Current focus
 
+**000000000000000000000000000000000000000000000000000. Newest (2026-11-30T00:03Z): Phase 7 of #1526 has every Critical, High and Medium fixed or deferred. Counted from the punch list's Phase 7 table, which now records each item's evidence from `git log --grep` and the QA logs: Critical 1 fixed, High 18 fixed, Medium 51 fixed and PL-070 deferred:#1531, Low 3 not started (PL-072, 073, 074). Every item stays Open until the rebuilt image.**
+- **Fix branch** `feature/m7-audit-fixes-20261129`, head `ea2fa7520f`. In order:
+  - PL-042 `1e42e0ef48`, PL-053 `2bff4c70ce`, PL-036 `effa9c61f7`, PL-037 `8af9bd4a9d`;
+  - the launch and achievements merge `62f4d5c5dd`, with PL-025, 026, 027, 028, 050 and 071;
+  - PL-053's killed-attempt follow-up `97996b9d84`;
+  - PL-037's same-size save fix `88572c9f51`;
+  - PL-031's rotated-archives case `ea2fa7520f`.
+- **Its suite:** 1360 PASS, 0 FAIL (batch 7, rc file 23:57:35Z, `/workspace/tmp/rocknix-session/batch7/lgst13.out`). The control at the round failed PL-031's case.
+- **ES fix branch** `m7/audit-fixes-es-20261129`, head `87ba812fc` (PL-061, D-SYS-015), fast-forwarded from `9f4a24fe1`.
+- **Removed:** the agents' worktrees (`m7-mediums-launch-ra`; ES `m7-pl061-retirement-reobserve`). Their branches are kept.
+- **Records** on `next`: `da1d552816` (D-CLOUD-200, D-RA-058, D-SYS-015, the QA logs, the gate table, five friction lines), then the PL-031 log.
+- **Comments posted:** #796 (PL-053 waits on a guest radio) and #967 (time-to-play's game-to-game rows had no exit-sync stamp on the round).
+- **Running:** the round control's remainder, which matters only for its PL-031 line, already read. Its waiter is `b5hvtzgh2`. No agents.
+- **Next, in order:**
+  1. The rebuilt image: a new ES route and pin (ES head `87ba812fc`) and a round head from the fix branch; swap the arm64 DuckStation copy back (#1511); a cold build of PC, H700 and SM8550 from one head.
+  2. vm-qa and frame-diff, the walks and frames for each QA log's owed list, the ASan test for PL-010, and the rehearsals.
+  3. The audit of the fixes; then `rc-preflight`, which notes raofflineproxy is 10 commits behind.
+  4. The Lows, scheduled after that path: PL-072 (rule and comment drift), PL-073 (answered in `docs/pr-series/map.txt` before any PR), PL-074 (a follow-up issue listing the remaining seat items by area).
+- **Same shape, for the audit of the fixes:** the agent's list of single 3 s helper calls (`clear`, `authorize`, `retire`, the startup path) is in the PL-061 QA log.
+- **The lint:** `tools/lint-audit-artifacts --phase pre-issue` fails only the review plan's shape (#1525, known).
+
 **00000000000000000000000000000000000000000000000000. Newest (2026-11-29T22:31Z): Phase 7 of #1526 nearly through the Mediums. Counted from the punch list at 22:31Z: 40 fixed, 4 in my hands (PL-036, 037, 042, 053), 6 with an agent (PL-025, 026, 027, 028, 050, 071), 1 accepted (PL-070, D-NET-020), 1 left (PL-061, after the agent).**
 - **Fix branch** `feature/m7-audit-fixes-20261129`, head `8c0d480e5d`: the phone keyboard, Steam and cloud saves merges, then PL-021, 039, 024 and 030. **ES** `m7/audit-fixes-es-20261129`, head `9f4a24fe1`: the ES Mediums merged with PL-064.
 - **Running at 22:31Z:**

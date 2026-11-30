@@ -25,6 +25,10 @@ Only systemd's answers, the cgroup root, `manager()` and the native hash are sto
 | Sections ai to an | 15 FAIL: ai 3, aj 4, ak 2, al 1, am 3, an 2. Each is a case the fix exists for. | 30 PASS |
 | The whole suite | 1331 PASS, 15 FAIL (`final-old.out`, 22:59:59 UTC) | 1346 PASS, 0 FAIL, PASSED (`final-fix.out`, 22:50:30 UTC) |
 
+**After the merge** (`62f4d5c5dd`):
+- Batch 6 on the merged head passed sections ai to an. Its one failure was PL-037's floor case, a same-size save flake fixed by `88572c9f51`.
+- Batch 7 on the fix branch's head `ea2fa7520f` ran the whole suite: 1360 PASS, 0 FAIL, rc 0, rc file 23:57:35 UTC. All 30 of these sections' checks passed.
+
 The guard cases pass on both:
 - ai: C, D and E;
 - aj: a finished run owes nothing;

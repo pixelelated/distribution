@@ -1,0 +1,5 @@
+batch 7, fix branch head ea2fa7520f (rc 0, rc file 2026-11-29T23:57:35Z, PASS 1360, FAIL 0)
+PASS  #1526 PL-031: a settings folder holding only rotated archives sends nothing and says SKIPPED - NOTHING TO SEND YET; the stamp is left as it was (rc 0)
+
+batch 7 control, BASE_REF=ab3dc40407 --old (the round)
+FAIL  #1526 PL-031: rc 0; summary: SENDING YOUR SETTINGS BACKUP; stamp now '1795996957 0' -- a run that sent nothing was recorded as one that did

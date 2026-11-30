@@ -1627,7 +1627,7 @@ Read from commands on 2026-11-29 (`git log --grep` over `ab3dc40407..feature/m7-
 | PL-028 | Open | Fixed, in no image yet. Commits naming it: `252a813cee`. QA log: `2026-11-29-1526-pl025-028-050-071-launch-ra`. |
 | PL-029 | Open | Fixed, in no image yet. Commits naming it: `902ce6a999`, `e56ceff0df`. QA log: `2026-11-29-1526-pl029-035-cloud-saves`. |
 | PL-030 | Open | Fixed, in no image yet. Commits naming it: `8c0d480e5d`. QA log: `2026-11-29-1526-pl030-capture-journal`. |
-| PL-031 | Open | The ES half (the reason passed through) by ES `1fa1c97d6`; the distribution half (the archive list, not the folder) by `432fdd044d`, PL-014's commit, which does not name it. A suite case for the rotated archives, with a control at the round, is being added. In no image yet. |
+| PL-031 | Open | Fixed, in no image yet. The ES half (the reason passed through) by ES `1fa1c97d6`; the distribution half (the archive list, not the folder) by `432fdd044d`, PL-014's commit, which does not name it; its case `ea2fa7520f` fails on the round. QA log: `2026-11-29-1526-pl031-rotated-archives`. |
 | PL-032 | Open | Fixed, in no image yet. Commits naming it: `170f570d4a`. QA log: `2026-11-29-1526-pl029-035-cloud-saves`. |
 | PL-033 | Open | Fixed, in no image yet. Commits naming it: `bb837cd544`. QA log: `2026-11-29-1526-pl029-035-cloud-saves`. |
 | PL-034 | Open | Fixed, in no image yet. Commits naming it: `a29c434cf9`. QA log: `2026-11-29-1526-pl029-035-cloud-saves`. |
