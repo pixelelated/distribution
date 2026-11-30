@@ -236,9 +236,13 @@ Hash failed`). Two things follow:
   library's two requests set 30 s (ES `9202ebed5`).
 - **A fetch on the interface thread freezes the screen for its bound**,
   so the bound is the freeze: 10 s of connect plus 30 s of stall with the
-  link down. Upstream's hasher fetches in its constructor and every
-  hasher starts on the interface thread; moving the fetch off it is #300's
-  follow-up, not a one-line change.
+  link down. Upstream's hasher fetched in its constructor and every
+  hasher starts on the interface thread. Since ES `012fe9693` (#1526
+  PL-063, #300; shipped from route 18, ES `681ee2ad4`) the library is
+  fetched on a worker, and the index card comes when it arrives. In the
+  host test against `bb07a6409`, `start()` had held the calling thread for
+  1,501 ms; with the fix it held it for 0 ms. A fetch added elsewhere on the interface thread still
+  freezes the screen for its bound.
 
 The tell in a log: a `LogError` from `HttpReq::onError` stamped the second
 the link returned, with nothing from that request in the minutes before.

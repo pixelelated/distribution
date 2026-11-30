@@ -1579,7 +1579,7 @@ punch_index:
   owner_area: "documentation and sweep"
   where: "see What"
   acceptance: "Each is answered in the PR series' map before its PR is cut (`docs/pr-series/map.txt`)."
-  outcome: open
+  outcome: deferred:#322
 
 - id: PL-074
   severity: Low
@@ -1669,5 +1669,5 @@ Read from commands on 2026-11-29 (`git log --grep` over `ab3dc40407..feature/m7-
 | PL-070 | Deferred | #1531, the owner's decision D-NET-020: the sign-in window ships in 0.0.1 as it is, and its hardening goes into the next release. |
 | PL-071 | Open | Fixed, in no image yet. Commits naming it: `c0fc1885a3`. QA log: `2026-11-29-1526-pl025-028-050-071-launch-ra`. |
 | PL-072 | Open | Fixed, in no image yet. Commits naming it: `6d2adc15ed` (the sign-in header; the two retired Tools entries and their icons); ES `681ee2ad4` (GuiMenu's two backuptool comments, MaskSecretsTests' quoting comment); the rule lines (`rclone-cloud-sync.md` Tools and MinIO, `handheld-evidence.md` hung tasks) and `.gitignore`'s full packets on `next` in the commit that carries this row. `rclone-cloud-sync.md`'s one-level refusal line was already corrected by PL-015's fix. |
-| PL-073 | Open | Phase 7 not started. |
+| PL-073 | Deferred | #322, the PR series: its acceptance is an answer in `docs/pr-series/map.txt` before each PR is cut; the four items are carried there (comment 7265059627). None changes the candidate. |
 | PL-074 | Open | Phase 7 not started. |
