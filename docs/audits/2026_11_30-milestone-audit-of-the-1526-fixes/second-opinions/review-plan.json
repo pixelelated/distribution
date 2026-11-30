@@ -1,0 +1,16 @@
+{
+ "schema_version": 1,
+ "depth": "independent",
+ "release_rule": "release-candidates.md step 4 and D-QA-048 require both Fable 5.2 and GPT-6 Astra over everything going upstream, so the Anthropic reviewer is kept although the primary is also Anthropic; GPT-6 Astra is the reviewer from a different lab (D-WORKFLOW-137).",
+ "primary": {
+  "harness": "Claude Code",
+  "model": "anthropic/claude-opus-5-5",
+  "lab": "anthropic",
+  "identity_source": "the session (Opus 5.5, OS work coordination)"
+ },
+ "written": "2026-11-30T03:42Z",
+ "written_note": "Written before any seat call of the audit of #1526's fixes.",
+ "reviewers": 2,
+ "blind_pass_shape": "13 packets of the fixes (ab3dc40407..7be4c16e28 and ES 3582ac97ce..c2b04fb0e): GPT-6 Astra reads 3 (about 330 KB of diff or less each), Fable 5.2 reads 10 sub-packets (90 KB or less each, the suite alone 105 KB). Each packet carries the punch list items' text and Phase 7 rows and the rule files. The first call per seat is its probe: its provenance names the served model before the others go.",
+ "lint_note": "Same shape as the release audit's plan, which the lint cannot describe (#1525)."
+}

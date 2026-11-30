@@ -19,3 +19,15 @@
   - GPT: two distribution packets and one ES packet, each about 380 KB or less (a GPT packet near 500 KB fails buffered).
   - Fable: sub-packets of about 130 KB or less (its full-size attempts spent the 128,000-token ceiling on reasoning).
 - **Waiting on:** build 30 compiling EmulationStation, so that P-03 (`GuiMenu.cpp`, uncommitted in the ES fix worktree) and `d708f2097` (two headers) can pass `es-syntax-check`. Packets are cut from the heads after that.
+
+### [Phase 0] 03:44 -- heads final; 13 packets cut; the probes started
+
+- **Final heads.** Distribution `7be4c16e28` is route 19 on the fix branch. ES `c2b04fb0e` adds the P-03 fix `c336f48e2` and PL-010's merge, which brings `5a3c434a5` and `d708f2097`. `es-syntax-check` passed on build 30's tree for GuiMenu.cpp, ThreadedHasher.cpp and ThreadedScraper.cpp.
+- **Scope.** Distribution `ab3dc40407..7be4c16e28`: 57 files, 507,829 bytes. ES `3582ac97ce..c2b04fb0e`: 39 files, 221,165 bytes. The fixes' own tests are included.
+- **Spec.** `seats/punch-list-items.md`, 52,500 bytes: every item's What, Where and Acceptance, with its Phase 7 row.
+- **Packets** (`/workspace/tmp/rocknix-session/audit-fixes/cut.py`; 0 wordlist hits):
+  - GPT: `fx-dist-01` (49 files, 313,997 bytes), `fx-dist-02` (8, 193,832) and `fx-es-01` (39, 221,165).
+  - Fable: `fx-dist-01f` to `07f` and `fx-es-01f` to `03f`, each at most 90 KB. The exception is `fx-dist-06f`, the scripts suite by itself at 105,472 bytes.
+- **Review plan.** `second-opinions/review-plan.json` was written before any call, in the release audit's shape (#1525).
+- **Probes started 03:42:53 UTC:** `fx-dist-02:gpt` and `fx-dist-07f:claude`, through `/workspace/tmp/rocknix-session/audit-fixes/dispatch.sh`. Harness waiter `baxmg9kwy`. The other 11 calls go once each probe's provenance names the pinned model.
+- **Beside the audit.** The standard `vm-qa` run on build 30's image (`e0ed92c019`) started 03:43:33 UTC from that build's worktree. Results go to `/workspace/tmp/rocknix-session/vmqa30/`; waiter `b7mas3cfs`.
