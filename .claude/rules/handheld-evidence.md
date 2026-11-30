@@ -65,7 +65,12 @@ watchdog within 15 s, a soft lockup panics after 20 s, and the kernel
 reboots ten seconds after a panic. A task stuck in the kernel for 120 s
 does not reboot the device since D-SYS-014: it is written to the journal
 and the device waits, because that stall is most often a slow card under
-a long write. A device that comes back on its own has left its trace
+a long write. That write is made only by kernels built with
+`CONFIG_DETECT_HUNG_TASK`: H700, RK3399, RK3566, RK3576, GENERIC_X64 and
+AMD64. RK3326, RK3588, S922X, SM4450, SM6115, SM8550, SM8650 and SM8750
+are built without it, and nothing notices the stall there; SM8250's config
+does not name it (the device configs, read 2026-11-30; the release audit,
+#1526 PL-072). A device that comes back on its own has left its trace
 where ramoops is built (every H700; not RK3399, RK3566 or RK3576); one
 that had to be power-cycled has left everything except the trace.
 

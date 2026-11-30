@@ -127,8 +127,11 @@ including successful fixture-start witnesses for old-source failing controls.
   **no `PKG_SHA256`** and no compile. `PKG_URL` is arch-mapped (`aarch64`→`arm64`, else
   `amd64`). To bump rclone, change `PKG_VERSION` only — the URL/unpack derive from it.
 - Scripts install to `/usr/bin`; config templates to `/usr/config`; the user's live config
-  is `/storage/.config/`. The EmulationStation **Tools** entries are the symlinks
-  `/usr/config/modules/{cloud_backup,cloud_restore}.sh` → `/usr/bin/...`.
+  is `/storage/.config/`. The EmulationStation **Tools** route is retired:
+  `package.mk` no longer installs `/usr/config/modules/{cloud_backup,cloud_restore}.sh`,
+  `post-update` removes the symlinks an upgraded device still has, and the modules
+  gamelist no longer lists them (#1526 PL-072). The cloud pages under GAME SETTINGS
+  are the only way in.
 - Pieces and their roles:
   - `cloud_backup` / `cloud_restore` — controller-driven TUI flows; each has two phases
     (game saves, then the settings-backup `.zip`). Keep these two scripts **structurally in
@@ -772,8 +775,10 @@ in a fourteen-case matrix, not inferred:
   a partial file at the endpoint, hash-equal to nothing.
 - **MinIO** keeps modtimes and offers hashes: the equal-size, equal-mtime
   change is transferred, and a killed upload leaves nothing behind. `rclone
-  cat` of a missing key exits 0 with no output — a missing key is an empty
-  prefix — so `cloud-test-backend cat` checks existence first.
+  cat` of a missing key exited 3 (not found) on build 29's rclone against the
+  host's MinIO (the release audit's VM run, 2026-11-29, F-D7-06). Until then
+  this line said it exits 0 with no output, from an earlier rclone.
+  `cloud-test-backend cat` checks existence first either way.
 - **bisync**, scored for Gate 11 (#9; verdict D-CLOUD-052 — not used): a
   tree where one change is "all files changed" — a one-file tree — aborts
   as a safety measure; `--files-from` cannot sit beside `--filters-file`, so

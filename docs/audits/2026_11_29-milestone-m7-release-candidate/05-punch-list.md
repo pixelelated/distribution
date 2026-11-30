@@ -1668,6 +1668,6 @@ Read from commands on 2026-11-29 (`git log --grep` over `ab3dc40407..feature/m7-
 | PL-069 | Open | Fixed, in no image yet. Commits naming it: ES `b54d91144`. QA log: `2026-11-29-1526-pl060-069-es`. |
 | PL-070 | Deferred | #1531, the owner's decision D-NET-020: the sign-in window ships in 0.0.1 as it is, and its hardening goes into the next release. |
 | PL-071 | Open | Fixed, in no image yet. Commits naming it: `c0fc1885a3`. QA log: `2026-11-29-1526-pl025-028-050-071-launch-ra`. |
-| PL-072 | Open | Phase 7 not started. |
+| PL-072 | Open | Fixed, in no image yet. Commits naming it: `6d2adc15ed` (the sign-in header; the two retired Tools entries and their icons); ES `681ee2ad4` (GuiMenu's two backuptool comments, MaskSecretsTests' quoting comment); the rule lines (`rclone-cloud-sync.md` Tools and MinIO, `handheld-evidence.md` hung tasks) and `.gitignore`'s full packets on `next` in the commit that carries this row. `rclone-cloud-sync.md`'s one-level refusal line was already corrected by PL-015's fix. |
 | PL-073 | Open | Phase 7 not started. |
 | PL-074 | Open | Phase 7 not started. |

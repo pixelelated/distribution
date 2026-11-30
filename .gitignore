@@ -73,6 +73,9 @@ __pycache__/
 # by line; the manifests' sha256 and the range are the record, and a packet is
 # regenerated from them (audit of the fix round PL-012)
 /docs/audits/*/seats/*.diff
+# the full packets sit one and two levels down (#1526 PL-072)
+/docs/audits/*/seats/full/*.diff
+/docs/audits/*/seats/*/full/*.diff
 
 # council toolchain (scaffold export): private execution evidence and a run's seal key, never source-controlled
 .council-attempts/
